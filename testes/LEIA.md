@@ -62,6 +62,7 @@ cada aviso no arquivo de `src/` de onde veio (`src/js/ficha/npcs.js:375`). As re
 | `arte-criaturas` | Arte das criaturas sem imagem: todo elemento desenha, cada nome dá uma criatura diferente |
 | `artes-em-lote` | Artes do bestiário: várias de uma vez pelo nome do arquivo; o backup leva as artes; mesa nova do mestre já começa com elas; o jogador só baixa a arte da criatura que entra em cena |
 | `pessoas-no-bestiario` | Pessoas e animais do bestiário entram como NPC; filtro "Pessoas e animais"; elementos misturados nos dois filtros |
+| `conteudo-valx` | Documentos do Protocolo, objetos de VALORANT na paleta (os de Ordem fora) e os mapas prontos do VALX |
 | `regras-da-ficha` | Travas da ficha (atributos, perícias, técnicas, kit, itens), extras do mestre e subir de NR |
 | `jogar-sozinho` | Jogar sozinho, combate rápido: monta a mesa com mapa, aliados bots e inimigos; alcance conferido no mapa; bots andam sem atravessar parede, atacam e passam a vez; resistências no dano; vitória e outro combate; bots fora de Meus personagens (e o que sobrou de versões antigas sai sozinho); "Tirar da lista" em Meus personagens |
 | `missao-sozinho` | Jogar sozinho, missão: dossiê, cartão do mestre, testes com ajuda do aliado, pista vira documento, falha custa, confronto com a criatura da pista, fim e nova missão; com IA (Gemini falso): texto da IA, Flash-Lite, ação escrita vira teste, limite do dia volta para o texto padrão |

@@ -18,7 +18,7 @@ const ME = {
   obj: "cama",
   objV: 0,
   objR: 0,
-  cat: "Casa",
+  cat: "Protocolo VALORANT",
   busca: "",
   borr: "tudo",
   sel: new Set(),
@@ -1007,9 +1007,11 @@ function meSide() {
     h = `<div class="me-grid w">${MA_ABERTURAS.map(p => `<button class="me-sw ${ME.abert === p.id ? "on" : ""}" data-abert="${p.id}"><img src="${meThumbAbert(p.id)}" alt=""><span>${esc(p.nome)}</span></button>`).join("")}</div>`;
   else if (T === "obj") {
     const q = ME.busca.trim().toLowerCase();
-    const lista = MA_OBJS.filter(o => (q ? o.nome.toLowerCase().includes(q) : o.cat === ME.cat));
+    const lista = MA_OBJS.filter(o =>
+      q ? MA_CATS.includes(o.cat) && o.nome.toLowerCase().includes(q) : o.cat === ME.cat
+    );
     const O = MA_OBJ[ME.obj];
-    h = `<input type="search" id="meBusca" placeholder="Buscar objeto (ex.: cama, sangue, carro)" value="${esc(ME.busca)}">
+    h = `<input type="search" id="meBusca" placeholder="Buscar objeto (ex.: spike, caixote, fumaça)" value="${esc(ME.busca)}">
      <div class="me-cats">${MA_CATS.map(c => `<button class="chip ${!q && ME.cat === c ? "on" : ""}" data-cat="${esc(c)}">${esc(c)}</button>`).join("")}</div>
      ${
        O

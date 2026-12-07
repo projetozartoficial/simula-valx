@@ -12,7 +12,7 @@ const DOC_MODELOS = [
     nome: "Relatório de missão",
     desc: "Papel oficial com carimbo de CONFIDENCIAL.",
     campos: [
-      ["org", "Organização", "Protocolo · Divisão de Campo"],
+      ["org", "Organização", "Protocolo VALORANT · Divisão de Campo"],
       ["numero", "Número", "Nº 0427/26"],
       ["agente", "Agente responsável", ""],
       ["data", "Data", ""],
@@ -21,11 +21,63 @@ const DOC_MODELOS = [
     img: true
   },
   {
+    id: "dossie",
+    nome: "Dossiê de agente",
+    desc: "Ficha do Protocolo sobre um agente ou alvo: foto, codinome, função, Terra de origem e nível de ameaça.",
+    campos: [
+      ["codinome", "Codinome", ""],
+      ["nomereal", "Nome real", ""],
+      ["funcao", "Função", "Duelista"],
+      ["terra", "Terra de origem", "Terra Alpha"],
+      ["ameaca", "Nível de ameaça", "Médio"],
+      ["situacao", "Situação", "Ativo"]
+    ],
+    img: true
+  },
+  {
+    id: "briefing",
+    nome: "Briefing de missão",
+    desc: "Tela tática do Protocolo: operação, local, objetivo, lado da equipe, tempo e ameaças conhecidas.",
+    campos: [
+      ["operacao", "Operação", "Operação Fenda"],
+      ["local", "Local", "Lisboa, Terra Alpha"],
+      ["objetivo", "Objetivo", "Plantar a Spike no Site A"],
+      ["lado", "Lado da equipe", "Ataque"],
+      ["tempo", "Tempo", "10 rodadas"],
+      ["ameacas", "Ameaças conhecidas", ""]
+    ],
+    img: true
+  },
+  {
+    id: "kingdom",
+    nome: "Memorando da Kingdom",
+    desc: "Papel timbrado da Kingdom Corporation, com classificação de sigilo.",
+    campos: [
+      ["setor", "Setor", "Divisão de Pesquisa em Radianita"],
+      ["de", "De", ""],
+      ["para", "Para", ""],
+      ["data", "Data", ""],
+      ["sigilo", "Classificação", "USO INTERNO"]
+    ],
+    img: true
+  },
+  {
+    id: "transmissao",
+    nome: "Transmissão da Terra Ômega",
+    desc: "Sinal interceptado do outro lado da fenda: terminal com chiado e trechos corrompidos.",
+    campos: [
+      ["origem", "Origem do sinal", "Terra Ômega · fenda 7"],
+      ["frequencia", "Frequência", "Ω-441.7"],
+      ["data", "Captado em", ""]
+    ],
+    img: false
+  },
+  {
     id: "carta",
     nome: "Carta à mão",
     desc: "Papel amarelado, letra cursiva.",
     campos: [
-      ["data", "Data / lugar", "São Paulo, 3 de março"],
+      ["data", "Data / lugar", "Lisboa, 3 de março"],
       ["assinatura", "Assinatura", ""]
     ],
     img: false
@@ -67,7 +119,7 @@ const DOC_MODELOS = [
     nome: "Laudo médico",
     desc: "Laudo de hospital ou necrópsia.",
     campos: [
-      ["hospital", "Instituição", "Hospital Santa Clara · IML"],
+      ["hospital", "Instituição", "Centro Médico Kingdom · Ala de radianita"],
       ["paciente", "Paciente", ""],
       ["data", "Data", ""],
       ["medico", "Médico(a)", ""],
@@ -92,8 +144,12 @@ const DOC_MODELOS = [
   {
     id: "amaldicoado",
     nome: "Arquivo radiante",
-    desc: "Ficha técnica escura sobre radianita, com a cor da vertente.",
-    campos: [["elemento", "Vertente (Vida, Sombra, Tecnologia, Fluxo, Radianita)", "Vida"]],
+    desc: "Leitura de um scanner de radianita: amostra, vertente, nível de instabilidade e anotações, na cor da vertente.",
+    campos: [
+      ["elemento", "Vertente (Vida, Sombra, Tecnologia, Fluxo, Radianita)", "Radianita"],
+      ["amostra", "Amostra", "Fragmento RX-12"],
+      ["instab", "Instabilidade (0 a 100)", "64"]
+    ],
     img: false
   },
   {
@@ -173,7 +229,7 @@ const TARJA_ESTILOS = {
   pixel: "Pixelado",
   corrompido: "Texto corrompido",
   estatica: "Chiado (inaudível)",
-  simbolos: "Símbolos que se mexem"
+  simbolos: "Glifos da fenda"
 };
 const TJ_OFICIAL = ["censura", "corretivo", "rasgado", "sangue", "queimado", "borrado"];
 const TJ_MAO = ["rabisco", "rasgado", "sangue", "borrado", "queimado"];
@@ -189,7 +245,11 @@ const DOC_TARJAS = {
   bilhete: ["rasgado", "rabisco", "sangue", "borrado", "queimado"],
   jornal: ["rasgado", "censura", "borrado", "sangue", "queimado"],
   cartaz: ["rasgado", "rabisco", "borrado", "sangue", "queimado"],
-  amaldicoado: ["simbolos", "sangue", "queimado"],
+  amaldicoado: ["corrompido", "simbolos", "censura"],
+  dossie: ["censura", "corretivo", "rasgado", "sangue", "queimado"],
+  briefing: ["corrompido", "pixel", "censura"],
+  kingdom: ["censura", "corretivo", "rasgado", "queimado", "borrado"],
+  transmissao: ["estatica", "corrompido", "simbolos"],
   celular: ["apagada", "pixel", "corrompido"],
   email: ["corrompido", "censura", "pixel"],
   audio: ["estatica", "corrompido"]
@@ -410,8 +470,58 @@ function docHtml(d, { mestre = false } = {}) {
     ${d.audio ? `<audio controls preload="metadata" src="${esc(d.audio)}"></audio>` : `<div class="a-vazio">Grave, suba ou cole o link do áudio</div>`}</div>
     ${temTxt ? `<div class="a-trans"><span class="f-vl">Transcrição</span><div class="d-txt">${txt}</div></div>` : ""}`;
   } else if (M.id === "amaldicoado") {
-    const cor = DOC_ELCOR[c.elemento] || DOC_ELCOR.Vida;
-    body = `<div class="sig" style="--el:${cor}"></div>${tit ? `<h2 style="color:${cor}">${tit}</h2>` : ""}<div class="d-txt" style="--el:${cor}">${txt}</div><div class="sig b" style="--el:${cor}"></div>`;
+    // leitura do scanner de radianita, na cor da vertente
+    const cor = DOC_ELCOR[c.elemento] || DOC_ELCOR.Radianita;
+    const inst = Math.max(0, Math.min(100, parseInt(c.instab, 10) || 0));
+    const Rs = maRng((c.amostra || "x").length * 17 + inst);
+    const onda = Array.from(
+      { length: 36 },
+      () => `<i style="height:${Math.round(15 + Rs() * 85)}%"></i>`
+    ).join("");
+    body = `<div class="rx-top" style="--el:${cor}"><span>SCANNER DE RADIANITA</span><span>${v("amostra")}</span></div>
+    <div class="rx-grid" style="--el:${cor}"><div><span class="rx-l">Vertente</span><b>${v("elemento") || "Radianita"}</b></div><div><span class="rx-l">Instabilidade</span><b>${inst}%</b><div class="rx-bar"><i style="width:${inst}%"></i></div></div></div>
+    <div class="rx-onda" style="--el:${cor}">${onda}</div>${tit ? `<h2 style="color:${cor}">${tit}</h2>` : ""}<div class="d-txt" style="--el:${cor}">${txt}</div>${img}`;
+  } else if (M.id === "dossie") {
+    body = `<div class="ds-top"><span class="ds-logo">V</span><span>PROTOCOLO VALORANT · ARQUIVO DE AGENTES</span></div>
+    <div class="ds-grid"><div class="ds-foto">${d.img ? `<img src="${d.img}" alt="">` : `<span>SEM FOTO</span>`}</div><div>
+    <div class="ds-cod">${v("codinome") || tit || "Codinome"}</div>${c.nomereal ? `<div class="ds-nome">${v("nomereal")}</div>` : ""}
+    <table class="d-tab">${[
+      ["Função", "funcao"],
+      ["Origem", "terra"],
+      ["Ameaça", "ameaca"],
+      ["Situação", "situacao"]
+    ]
+      .filter(([, k]) => c[k])
+      .map(([n, k]) => `<tr><th>${n}</th><td>${v(k)}</td></tr>`)
+      .join(
+        ""
+      )}</table></div></div>${tit && c.codinome ? `<h2>${tit}</h2>` : ""}<div class="d-txt">${txt}</div>`;
+  } else if (M.id === "briefing") {
+    body = `<div class="bf-top"><span>BRIEFING · PROTOCOLO</span><span>${v("lado") ? "LADO: " + v("lado").toUpperCase() : ""}</span></div>
+    <div class="bf-op">${v("operacao") || tit || "Operação"}</div>${tit && c.operacao ? `<h2>${tit}</h2>` : ""}
+    <div class="bf-grid">${[
+      ["Local", "local"],
+      ["Objetivo", "objetivo"],
+      ["Tempo", "tempo"],
+      ["Ameaças", "ameacas"]
+    ]
+      .filter(([, k]) => c[k])
+      .map(([n, k]) => `<div><span>${n}</span><b>${v(k)}</b></div>`)
+      .join("")}</div>${img}<div class="d-txt">${txt}</div><div class="bf-fim">BOA SORTE, AGENTES.</div>`;
+  } else if (M.id === "kingdom") {
+    body = `<div class="kg-top"><span class="kg-logo">KINGDOM</span><span class="kg-set">${v("setor")}</span></div>${c.sigilo ? `<div class="kg-sig">${v("sigilo")}</div>` : ""}
+    <table class="e-cab">${[
+      ["De", "de"],
+      ["Para", "para"],
+      ["Data", "data"]
+    ]
+      .filter(([, k]) => c[k])
+      .map(([n, k]) => `<tr><th>${n}:</th><td>${v(k)}</td></tr>`)
+      .join(
+        ""
+      )}</table>${tit ? `<h2>${tit}</h2>` : ""}${img}<div class="d-txt">${txt}</div><div class="kg-rod">Kingdom Corporation · Energia para um mundo melhor</div>`;
+  } else if (M.id === "transmissao") {
+    body = `<div class="tx-top"><span>◉ SINAL INTERCEPTADO</span><span>${v("frequencia")}</span></div><div class="tx-meta">${v("origem")}${c.data ? " · " + v("data") : ""}</div>${tit ? `<h2>&gt; ${tit}</h2>` : ""}<div class="d-txt">${txt}</div><div class="tx-fim">&gt; FIM DA TRANSMISSÃO_</div>`;
   } else if (M.id === "foto") {
     const temTxt = partes.some(p => (p.t || "").trim());
     body = `<div class="f-foto">${d.img ? `<img src="${d.img}" alt="${tit}">` : `<div class="f-vazia">Suba a imagem da foto</div>`}${c.data ? `<span class="f-data">${v("data")}</span>` : ""}</div>${tit ? `<div class="f-leg">${tit}</div>` : ""}${temTxt ? `<div class="f-verso"><span class="f-vl">Anotado no verso</span><div class="d-txt">${txt}</div></div>` : ""}`;

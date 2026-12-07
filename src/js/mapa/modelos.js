@@ -76,7 +76,7 @@ function mbNovo(w, h, piso = ".") {
   return B;
 }
 
-/* Base de Operações: biblioteca na superfície e, atrás do acervo raro, uma escada secreta até a base */
+/* Base do Protocolo: biblioteca na superfície e, atrás do acervo raro, uma escada secreta até a base */
 function mbBase() {
   const B = mbNovo(48, 41);
   // ---------- SUPERFÍCIE: rua e biblioteca ----------
@@ -136,7 +136,7 @@ function mbBase() {
   B.obj("vitrine", 37, 6);
   B.obj("vitrine", 40.5, 6);
   B.obj("mesa", 44.5, 5.5, { v: 0 });
-  B.obj("livro", 44.5, 5.4);
+  B.obj("papeis", 44.5, 5.4);
   B.obj("cadeira", 44.5, 6.3);
   B.obj("cofre", 46.5, 8.5);
   B.obj("estante", 45.5, 8.75, { r: 180 });
@@ -234,14 +234,13 @@ function mbBase() {
   B.obj("arquivo", 30.6, 17.5);
   B.obj("planta", 30.6, 22.4);
   B.obj("luzteto", 26, 20, { lr: 0.9 });
-  // sala de ritual
-  B.obj("circ_sangue", 35.5, 20);
-  B.obj("altar", 35.5, 17.5);
-  B.obj("livro", 35.5, 17.5);
-  B.obj("velas", 32, 18);
-  B.obj("velas", 39, 18);
-  B.obj("velas", 32, 22);
-  B.obj("velas", 39, 22);
+  // laboratório de radianita
+  B.obj("vx_fenda", 35.5, 20.2, { e: 0.8 });
+  B.obj("vx_terminal", 35.5, 17.4);
+  B.obj("vx_caixa_rad", 32, 18);
+  B.obj("vx_caixa_rad", 39, 18);
+  B.obj("vx_radianita", 32, 22);
+  B.obj("vx_radianita", 39, 22, { v: 1 });
   B.obj("sangue", 33.2, 21.4);
   B.obj("luzverm", 35.5, 20, { lr: 0.9 });
   // corredores
@@ -331,7 +330,7 @@ function mbBase() {
   B.txt("Laboratório", 5, 22.2, { tam: 0.36 });
   B.txt("Sala de reunião", 15, 17.5, { tam: 0.36 });
   B.txt("Escritório", 26, 22.2, { tam: 0.36 });
-  B.txt("Sala de ritual", 35.5, 22.5, { tam: 0.36 });
+  B.txt("Laboratório de radianita", 35.5, 22.5, { tam: 0.32 });
   B.txt("Chegada", 43.5, 21.4, { tam: 0.32 });
   B.txt("Banheiros", 4, 29.5, { tam: 0.32 });
   B.txt("Refeitório", 13.5, 30.6);
@@ -664,14 +663,14 @@ function mbClareira() {
       v: 1
     });
   }
-  B.obj("circ_sangue", 11, 11, { e: 1.4 });
+  B.obj("vx_fenda", 11, 11, { e: 1.4 });
   for (let i = 0; i < 6; i++) {
     const a = (i / 6) * 6.283;
-    B.obj("velas", 11 + Math.cos(a) * 3.3, 11 + Math.sin(a) * 3.3);
+    B.obj("vx_radianita", 11 + Math.cos(a) * 3.3, 11 + Math.sin(a) * 3.3, { v: i % 5 });
   }
-  B.obj("corpo", 11, 11);
-  B.obj("sigilo", 7, 15);
-  B.obj("sigilo", 15, 7, { r: 90 });
+  B.obj("corpo", 13.5, 9);
+  B.obj("vx_caixa_rad", 7, 15);
+  B.obj("vx_terminal", 15, 7, { r: 90 });
   B.obj("respingos", 12.5, 12);
   B.obj("ossos", 15.5, 14.5);
   B.obj("pegadas", 4, 11, { r: 90 });
@@ -682,7 +681,7 @@ function mbClareira() {
   return M;
 }
 
-/* Base de Operações 2: galpão de cargas no aeroporto (fachada) com elevador para o bunker */
+/* Base do Protocolo 2: galpão de cargas no aeroporto (fachada) com elevador para o bunker */
 function mbBunker() {
   const B = mbNovo(60, 48);
   // ---------- SUPERFÍCIE: galpão e pátio ----------
@@ -897,7 +896,7 @@ function mbBunker() {
   B.obj("mesa", 35.5, 30.5, { v: 0 });
   B.obj("cadeira", 35, 31.4);
   B.obj("cadeira", 36, 31.4);
-  B.obj("livro", 35.5, 30.4);
+  B.obj("papeis", 35.5, 30.4);
   B.obj("papeis", 33, 32);
   B.obj("luzteto", 35.5, 30, { lr: 1 });
   // coordenação
@@ -913,16 +912,14 @@ function mbBunker() {
   B.obj("planta", 41.6, 34.6);
   B.obj("quadrop", 45, 35.7, { r: 180 });
   B.obj("luzteto", 45, 30, { lr: 1 });
-  // sala de ritual
-  B.obj("circ_sangue", 54.5, 30.5);
-  B.obj("altar", 55, 26.5);
-  B.obj("livro", 55, 26.5);
-  B.obj("estante", 57.2, 25.3, { v: 3 });
-  B.obj("velas", 51, 28);
-  B.obj("velas", 58, 28);
-  B.obj("velas", 51, 33);
-  B.obj("velas", 58, 33);
-  B.obj("sigilo", 56.5, 34);
+  // contenção de radianita
+  B.obj("vx_fenda", 54.5, 30.5);
+  B.obj("vx_terminal", 55, 26.5);
+  B.obj("vx_caixa_rad", 51, 28);
+  B.obj("vx_caixa_rad", 58, 28);
+  B.obj("vx_radianita", 51, 33);
+  B.obj("vx_radianita", 58, 33, { v: 1 });
+  B.obj("vx_barreira", 54.5, 34, { e: 0.8 });
   B.obj("sangue", 52, 34.5);
   B.obj("luzverm", 54.5, 30.5, { lr: 1 });
   // contenção
@@ -994,7 +991,7 @@ function mbBunker() {
   B.txt("Enfermaria", 24, 31.6);
   B.txt("Arquivo e biblioteca", 35.5, 33.6, { tam: 0.36 });
   B.txt("Coordenação", 45, 33.4);
-  B.txt("Sala de ritual", 54.5, 35.2, { tam: 0.36 });
+  B.txt("Contenção de radianita", 54.5, 35.2, { tam: 0.32 });
   B.txt("Contenção", 5, 40.8);
   B.txt("Observação", 12, 43.8, { tam: 0.3 });
   B.txt("Interrogatório", 15.9, 45.2, { tam: 0.3 });
@@ -1895,14 +1892,14 @@ function mbMansao() {
   B.obj("estantebib", 28.5, 5);
   B.obj("globo", 22, 8);
   B.obj("escrivaninha", 29, 8, { r: 180 });
-  B.obj("livro", 29, 8);
-  B.obj("velas", 26, 8);
+  B.obj("papeis", 29, 8);
+  B.obj("vx_caixa_rad", 26, 8);
   // quarto fechado (trancado): a filha que sumiu
   B.obj("cama", 34, 3, { v: 2 });
   B.obj("comoda", 37, 1.3);
   B.obj("espelho", 41, 1.3);
-  B.obj("sigilo", 38.5, 6);
-  B.obj("velas", 36, 7.5);
+  B.obj("vx_radianita", 38.5, 6);
+  B.obj("vx_radianita", 36, 7.5, { v: 4 });
   B.obj("maos", 41, 5);
   B.obj("luzroxa", 38.5, 5.5, { lr: 0.7 });
   B.obj("luzteto", 10, 11, { lr: 0.6 });
@@ -1912,7 +1909,7 @@ function mbMansao() {
   B.door("h", 38, 27, "portat");
   B.obj("barril", 37, 33.5);
   B.obj("caixas", 41.5, 28);
-  B.obj("circ_sangue", 39.5, 31);
+  B.obj("vx_fenda", 39.5, 31);
   B.obj("corpo", 41.5, 32.5);
   B.obj("lampada", 39.5, 30, { lr: 0.5 });
   B.txt("Hall", 21.5, 24.6);
@@ -1982,8 +1979,8 @@ function mbMotel() {
   B.obj("respingos", 31, 2);
   B.obj("corpo", 29, 6.5);
   B.obj("rastro", 29, 9.5, { r: 90 });
-  B.obj("sigilo", 34, 5);
-  B.obj("velas", 33, 9.5);
+  B.obj("vx_radianita", 34, 5);
+  B.obj("vx_caixa_rad", 33, 9.5);
   B.obj("luzverm", 34, 5, { lr: 0.7 });
   // lavanderia e piscina
   B.room(1, 14, 9, 21, "c");
@@ -2014,7 +2011,7 @@ function mbMotel() {
   return M;
 }
 
-/* Outro Lado: ilhas de realidade quebrada ligadas por pontes, com os quatro elementos e um portal */
+/* Fenda Ômega: ilhas de realidade quebrada ligadas por pontes, com as quatro vertentes e um portal */
 function mbOutroLado() {
   const B = mbNovo(40, 32, "V");
   const ilha = (x0, y0, x1, y1, k) => {
@@ -2027,44 +2024,44 @@ function mbOutroLado() {
   // centro: o portal
   ilha(15, 12, 24, 20, "R");
   B.obj("portal", 19.5, 16, { lr: 1 });
-  B.obj("monolito", 16.5, 13.5);
-  B.obj("monolito", 22.5, 13.5);
-  B.obj("monolito", 16.5, 18.5);
-  B.obj("monolito", 22.5, 18.5);
-  // Sangue
+  B.obj("vx_caixa_rad", 16.5, 13.5);
+  B.obj("vx_caixa_rad", 22.5, 13.5);
+  B.obj("vx_caixa_rad", 16.5, 18.5);
+  B.obj("vx_caixa_rad", 22.5, 18.5);
+  // Vida
   ilha(2, 2, 12, 10, "Z");
   B.wall("h", 3, 2, 8, "carne");
   B.wall("v", 2, 3, 6, "carne");
-  B.obj("circ_sangue", 7, 6);
+  B.obj("vx_radianita", 7, 6, { v: 2, e: 2 });
   B.obj("raizes", 4, 8);
   B.obj("raizes", 10, 4);
   B.obj("casulo", 11, 8.5);
   B.obj("sangue", 8.5, 9);
   B.obj("luzverm", 7, 6, { lr: 1.2 });
-  // Morte
+  // Sombra
   ilha(27, 2, 37, 10, "X");
   B.wall("h", 28, 2, 8, "morte");
   B.wall("v", 38, 3, 6, "morte");
-  B.obj("circ_morte", 32, 6);
+  B.obj("vx_radianita", 32, 6, { v: 4, e: 2 });
   B.obj("ossos", 29, 8.5);
   B.obj("ossos", 35.5, 3.5);
   B.obj("morta", 35, 8.5);
   B.obj("cinzasd", 29.5, 4.5);
   B.obj("luzbranca", 32, 6, { lr: 1.1 });
-  // Conhecimento
+  // Tecnologia
   ilha(2, 22, 12, 30, "Y");
   B.wall("h", 3, 31, 8, "pedra");
-  B.obj("circ_conh", 7, 26);
+  B.obj("vx_terminal", 7, 26);
   B.obj("estantebib", 4.5, 22.6);
-  B.obj("livro", 10.5, 28.5);
-  B.obj("olhos", 3.5, 28.5);
-  B.obj("monolito", 10.5, 23.5);
+  B.obj("vx_drone", 10.5, 28.5);
+  B.obj("vx_camera", 3.5, 28.5);
+  B.obj("vx_terminal", 10.5, 23.5);
   B.obj("luzteto", 7, 26, { lr: 1.2 });
-  // Energia
+  // Fluxo
   ilha(27, 22, 37, 30, "z");
   B.wall("v", 38, 23, 6, "energia");
   B.wall("h", 28, 31, 8, "energia");
-  B.obj("circ_energia", 32, 26);
+  B.obj("vx_radianita", 32, 26, { v: 3, e: 2 });
   B.obj("cristal", 29, 23.5);
   B.obj("cristal", 35.5, 28.5);
   B.obj("cristal", 29.5, 29);
@@ -2079,15 +2076,15 @@ function mbOutroLado() {
   B.fill(16, 21, 16, 25, "L");
   B.fill(23, 25, 27, 25, "L");
   B.fill(23, 21, 23, 25, "L");
-  // Medo: o que sobra no meio do nada
+  // Radianita pura: o que sobra no meio do nada
   B.obj("tentaculos", 19.5, 4);
-  B.obj("circ_medo", 19.5, 27.5);
-  B.obj("olhos", 22, 29.5);
-  B.obj("olhos", 17, 25.5);
-  B.txt("Sangue", 7, 9.6, { tam: 0.34, cor: "#e06070" });
-  B.txt("Morte", 32, 9.6, { tam: 0.34, cor: "#b8b8c0" });
-  B.txt("Conhecimento", 7, 29.6, { tam: 0.32, cor: "#e6b43c" });
-  B.txt("Energia", 32, 29.6, { tam: 0.34, cor: "#c08aff" });
+  B.obj("vx_radianita", 19.5, 27.5, { e: 2 });
+  B.obj("vx_orbe", 22, 29.5);
+  B.obj("vx_orbe", 17, 25.5);
+  B.txt("Vida", 7, 9.6, { tam: 0.34, cor: "#3ddc84" });
+  B.txt("Sombra", 32, 9.6, { tam: 0.34, cor: "#9b7bff" });
+  B.txt("Tecnologia", 7, 29.6, { tam: 0.32, cor: "#35d0e8" });
+  B.txt("Fluxo", 32, 29.6, { tam: 0.34, cor: "#ffb23e" });
   const M = B.done();
   M.amb = "noite";
   return M;
@@ -2214,13 +2211,13 @@ const MA_MODELOS = [
     fn: mbBombsite
   },
   {
-    nome: "Base de Operações",
-    desc: "Biblioteca com uma escada secreta até a base: laboratório, reunião, escritório, ritual, refeitório, bar, enfermaria, dormitórios, arsenal, contenção e treino.",
+    nome: "Base do Protocolo",
+    desc: "Biblioteca com uma escada secreta até a base: laboratório, reunião, escritório, laboratório de radianita, refeitório, bar, enfermaria, dormitórios, arsenal, contenção e treino.",
     fn: mbBase
   },
   {
-    nome: "Base de Operações 2 (bunker)",
-    desc: "Galpão de cargas num aeroporto com elevador para um bunker enorme: comando, briefing, arsenal, laboratório, enfermaria, ritual, contenção, interrogatório, treino e alojamento.",
+    nome: "Base do Protocolo 2 (bunker)",
+    desc: "Galpão de cargas num aeroporto com elevador para um bunker enorme: comando, briefing, arsenal, laboratório, enfermaria, contenção de radianita, interrogatório, treino e alojamento.",
     fn: mbBunker
   },
   { nome: "Casa abandonada", desc: "Casa de madeira com janelas quebradas, à noite.", fn: mbCasa },
@@ -2281,9 +2278,13 @@ const MA_MODELOS = [
     fn: mbMotel
   },
   {
-    nome: "Outro Lado",
-    desc: "Ilhas de realidade quebrada sobre o vazio: Sangue, Morte, Conhecimento e Energia em volta de um portal.",
+    nome: "Fenda Ômega",
+    desc: "Ilhas de realidade quebrada entre as duas Terras: Vida, Sombra, Tecnologia e Fluxo em volta de um portal para a Terra Ômega.",
     fn: mbOutroLado
   },
-  { nome: "Clareira do ritual", desc: "Clareira queimada com um círculo de Sangue no meio.", fn: mbClareira }
+  {
+    nome: "Clareira da fenda",
+    desc: "Clareira queimada com uma fenda aberta no meio e radianita brotando em volta.",
+    fn: mbClareira
+  }
 ];

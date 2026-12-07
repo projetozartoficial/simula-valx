@@ -395,40 +395,277 @@
 .m-celular .redact {
   background: #eee;
 }
+/* Arquivo radiante: leitura do scanner de radianita, na cor da vertente (--el) */
 .m-amaldicoado {
-  background: radial-gradient(ellipse at center, #2a1416, #120809 75%);
-  color: #d9c3b8;
-  font-family: "IM Fell English SC", serif;
-  font-size: 19px;
-  line-height: 1.55;
+  background: linear-gradient(160deg, #0f1923, #0a1118 70%);
+  color: #d6dee6;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 14px;
+  border: 1px solid #22323f;
+}
+.m-amaldicoado .rx-top,
+.m-amaldicoado .rx-grid {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: var(--el);
+  border-bottom: 1px solid color-mix(in srgb, var(--el) 40%, transparent);
+  padding-bottom: 6px;
+  margin-bottom: 10px;
+}
+.m-amaldicoado .rx-grid > div {
+  flex: 1;
+}
+.m-amaldicoado .rx-l {
+  display: block;
+  color: #7f8c98;
+  font-size: 10px;
+}
+.m-amaldicoado .rx-grid b {
+  font-size: 18px;
+  color: #ece8e1;
+  letter-spacing: 0.04em;
+}
+.m-amaldicoado .rx-bar {
+  height: 6px;
+  background: #1c2a37;
+  margin-top: 4px;
+}
+.m-amaldicoado .rx-bar i {
+  display: block;
+  height: 100%;
+  background: var(--el);
+  box-shadow: 0 0 8px var(--el);
+}
+.m-amaldicoado .rx-onda {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  height: 46px;
+  margin: 4px 0 12px;
+}
+.m-amaldicoado .rx-onda i {
+  flex: 1;
+  background: var(--el);
+  opacity: 0.75;
+  border-radius: 2px;
+}
+.m-amaldicoado h2 {
+  font-family: "Anton", sans-serif;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 .m-amaldicoado .d-txt {
-  text-shadow: 0 0 6px color-mix(in srgb, var(--el) 60%, transparent);
+  text-shadow: 0 0 6px color-mix(in srgb, var(--el) 35%, transparent);
 }
 .m-amaldicoado .redact {
   background: var(--el);
 }
-.m-amaldicoado .sig {
-  height: 42px;
-  margin: 0 auto 12px;
-  width: 80%;
+/* Dossiê de agente */
+.m-dossie {
+  background: #ece8e1;
+  color: #1a222b;
+  font-family: "Barlow", system-ui, sans-serif;
+  border-top: 10px solid #ff4655;
+}
+.m-dossie .ds-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: #5a6470;
+  margin-bottom: 14px;
+}
+.m-dossie .ds-logo {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  background: #ff4655;
+  color: #fff;
+  font-family: "Anton", sans-serif;
+  font-size: 16px;
+  clip-path: polygon(0 0, 100% 0, 100% 75%, 75% 100%, 0 100%);
+}
+.m-dossie .ds-grid {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr);
+  gap: 16px;
+  margin-bottom: 14px;
+}
+.m-dossie .ds-foto {
+  aspect-ratio: 3/4;
+  background: #1a222b;
+  display: grid;
+  place-items: center;
+  color: #5a6470;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  overflow: hidden;
+  border-bottom: 4px solid #ff4655;
+}
+.m-dossie .ds-foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.m-dossie .ds-cod {
+  font-family: "Anton", sans-serif;
+  font-size: 34px;
+  line-height: 1;
+  text-transform: uppercase;
+  color: #0f1923;
+}
+.m-dossie .ds-nome {
+  color: #5a6470;
+  margin: 2px 0 8px;
+}
+.m-dossie .d-tab th {
+  color: #ff4655;
+}
+/* Briefing de missão: tela tática */
+.m-briefing {
   background:
-    radial-gradient(circle at 50% 50%, transparent 15px, var(--el) 16px, var(--el) 17px, transparent 18px),
-    repeating-linear-gradient(
-      90deg,
-      transparent 0 10px,
-      color-mix(in srgb, var(--el) 70%, transparent) 10px 11px,
-      transparent 11px 22px
-    );
-  opacity: 0.75;
-  -webkit-mask: linear-gradient(90deg, transparent, #000 20%, #000 80%, transparent);
+    linear-gradient(rgba(255, 70, 85, 0.05) 1px, transparent 1px) 0 0 / 22px 22px,
+    linear-gradient(90deg, rgba(255, 70, 85, 0.05) 1px, transparent 1px) 0 0 / 22px 22px,
+    #0f1923;
+  color: #ece8e1;
+  font-family: "Barlow", system-ui, sans-serif;
+  border-left: 6px solid #ff4655;
 }
-.m-amaldicoado .sig.b {
-  margin: 14px auto 0;
+.m-briefing .bf-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: #ff4655;
 }
-.m-amaldicoado h2 {
+.m-briefing .bf-op {
+  font-family: "Anton", sans-serif;
+  font-size: 38px;
+  line-height: 1.05;
+  text-transform: uppercase;
+  margin: 8px 0 12px;
+}
+.m-briefing .bf-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.m-briefing .bf-grid > div {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid #2b3b4b;
+  padding: 8px 10px;
+}
+.m-briefing .bf-grid span {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #8e9aa6;
+}
+.m-briefing .bf-fim {
+  margin-top: 16px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: #ff4655;
+  font-size: 12px;
+}
+.m-briefing .redact {
+  background: #ff4655;
+}
+/* Memorando da Kingdom */
+.m-kingdom {
+  background: #fbfbfd;
+  color: #222a33;
+  font-family: "Barlow", system-ui, sans-serif;
+  border-top: 6px solid #e0a03c;
+}
+.m-kingdom .kg-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  border-bottom: 2px solid #222a33;
+  padding-bottom: 8px;
+  margin-bottom: 10px;
+}
+.m-kingdom .kg-logo {
+  font-family: "Anton", sans-serif;
+  font-size: 26px;
+  letter-spacing: 0.22em;
+  color: #222a33;
+}
+.m-kingdom .kg-logo::before {
+  content: "◆ ";
+  color: #e0a03c;
+}
+.m-kingdom .kg-set {
+  font-size: 12px;
+  color: #6a7480;
+  text-align: right;
+}
+.m-kingdom .kg-sig {
+  display: inline-block;
+  border: 2px solid #b0202c;
+  color: #b0202c;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  font-size: 12px;
+  padding: 2px 8px;
+  margin-bottom: 8px;
+}
+.m-kingdom .kg-rod {
+  margin-top: 18px;
+  border-top: 1px solid #ccd;
+  padding-top: 6px;
+  font-size: 11px;
+  color: #8a94a0;
   text-align: center;
-  font-family: inherit;
+  letter-spacing: 0.08em;
+}
+/* Transmissão da Terra Ômega: terminal */
+.m-transmissao {
+  background: #06090c;
+  color: #9ff0c0;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 14px;
+  text-shadow: 0 0 6px rgba(120, 255, 180, 0.35);
+  border: 1px solid #1d3a2c;
+}
+.m-transmissao::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.25) 0 2px, transparent 2px 4px);
+}
+.m-transmissao .tx-top {
+  display: flex;
+  justify-content: space-between;
+  color: #ff4655;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  font-size: 12px;
+}
+.m-transmissao .tx-meta {
+  color: #5d8a74;
+  font-size: 12px;
+  margin: 2px 0 12px;
+}
+.m-transmissao h2 {
+  font-size: 18px;
+  color: #c8ffe0;
+}
+.m-transmissao .tx-fim {
+  margin-top: 14px;
+  color: #5d8a74;
 }
 .docback {
   align-items: flex-start;
@@ -479,8 +716,24 @@
   border: 3px solid #333;
 }
 .docico.m-amaldicoado {
-  background: #2a1416;
-  box-shadow: 0 0 8px #d3283b;
+  background: #0f1923;
+  box-shadow: 0 0 8px #ff4655;
+}
+.docico.m-dossie {
+  background: #ece8e1;
+  border-top: 7px solid #ff4655;
+}
+.docico.m-briefing {
+  background: #0f1923;
+  border-left: 5px solid #ff4655;
+}
+.docico.m-kingdom {
+  background: #fbfbfd;
+  border-top: 5px solid #e0a03c;
+}
+.docico.m-transmissao {
+  background: #06090c;
+  box-shadow: 0 0 6px #4fe39a;
 }
 .docico.m-laudo {
   background: #f6f6f2;

@@ -81,7 +81,7 @@ const AJUDA = {
       ],
       [
         "Criador de mapas",
-        "Comece de um mapa pronto (Base de Operações, bunker, casa, rua, floresta, cemitério, escola, hospital, delegacia, mansão, motel, Fenda…) ou em branco. Ferramentas: <b>Sala</b> (arraste um retângulo e já sai com piso e paredes), <b>Piso</b>, <b>Balde</b>, <b>Parede</b>, <b>Porta</b>, <b>Objetos</b> (tem busca), <b>Texto</b> e <b>Borracha</b>. Ctrl+Z desfaz; R gira; Delete apaga. No fim, <b>Usar como cena</b>. Em Cenas, <b>Copiar p/ outra mesa</b> leva a cena ou o mapa para outra mesa sua."
+        "Comece de um mapa pronto (Bombsite, Laboratório da Kingdom, Bazar com teleportes, Doca congelada, Base do Protocolo, bunker, rua, galpão, hospital, Fenda Ômega…) ou em branco. Ferramentas: <b>Sala</b> (arraste um retângulo e já sai com piso e paredes), <b>Piso</b>, <b>Balde</b>, <b>Parede</b>, <b>Porta</b>, <b>Objetos</b> (tem busca), <b>Texto</b> e <b>Borracha</b>. Ctrl+Z desfaz; R gira; Delete apaga. No fim, <b>Usar como cena</b>. Em Cenas, <b>Copiar p/ outra mesa</b> leva a cena ou o mapa para outra mesa sua."
       ],
       [
         "Portas que abrem e fecham",

@@ -122,7 +122,7 @@ async function galeriaArtes() {
    <p class="muted small" style="margin:0">Suba uma imagem por criatura. Ela vira o token sempre que a criatura entrar em cena, inclusive nas que já estão no mapa. PNG sem fundo fica recortado no mapa.</p>
    <div class="tabs2" id="gbTipo"><button type="button" data-gbtipo="cri">Criaturas</button><button type="button" data-gbtipo="pes">Pessoas e animais</button></div>
    <div class="row" style="flex-wrap:nowrap"><input type="search" id="gbQ" placeholder="Buscar"><button class="btn sm" id="gbVarias" style="white-space:nowrap">Subir várias</button></div>
-   <p class="muted small" style="margin:0"><b>Subir várias:</b> escolha várias imagens de uma vez; cada uma vai para a criatura com o mesmo nome do arquivo (ex.: <code>zumbi-de-sangue.webp</code> ou <code>Zumbi de Vida.png</code>).</p>
+   <p class="muted small" style="margin:0"><b>Subir várias:</b> escolha várias imagens de uma vez; cada uma vai para a criatura com o mesmo nome do arquivo (ex.: <code>radivoro-alfa.webp</code> ou <code>Radívoro Alfa.png</code>).</p>
    <p class="muted small" style="margin:0">As artes que você sobe ficam guardadas na sua conta e entram sozinhas em <b>todas as mesas em que você é mestre</b>. <button class="btn sm ghost" id="gbConta">Guardar as artes desta mesa como padrão</button></p><div class="gb-grid" id="gbGrid"></div></div></div>`;
   $("#gbX").onclick = () => (h.innerHTML = "");
   $("#gbQ").oninput = galeriaRender;

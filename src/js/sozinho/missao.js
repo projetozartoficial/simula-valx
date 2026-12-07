@@ -87,7 +87,9 @@ const MIS_PONTOS = [
   { id: "sinais", nome: "Analisar os rastros de radianita", per: "Ciência Radiante", doc: "amaldicoado" },
   { id: "rastros", nome: "Procurar rastros por perto", per: "Percepção", doc: "bilhete" },
   { id: "jornal", nome: "Ler as notícias da cidade", per: "Atualidades", doc: "jornal" },
-  { id: "corpo", nome: "Examinar o laudo do último ferido", per: "Medicina", doc: "laudo" }
+  { id: "corpo", nome: "Examinar o laudo do último ferido", per: "Medicina", doc: "laudo" },
+  { id: "kingdom", nome: "Invadir o sistema da Kingdom", per: "Tecnologia", doc: "kingdom" },
+  { id: "sinal", nome: "Rastrear um sinal da Terra Ômega", per: "Comunicação", doc: "transmissao" }
 ];
 const MIS_PISTAS = ["causa", "onde", "quem"];
 const pickR = (l, R) => l[Math.floor(R() * l.length)];
@@ -341,8 +343,19 @@ async function missaoResultado(passou, per, nome, modeloDoc, extra = "") {
         modeloDoc === "jornal"
           ? { jornal: `Gazeta de ${m.cidade}`, sub: "Moradores pedem explicações" }
           : modeloDoc === "amaldicoado"
-            ? { elemento: m.el }
-            : {},
+            ? {
+                elemento: m.el,
+                amostra: `Amostra de ${m.cidade.split(",")[0]}`,
+                instab: String(40 + Math.floor(Math.random() * 55))
+              }
+            : modeloDoc === "kingdom"
+              ? { setor: "Segurança da Informação", sigilo: "CONFIDENCIAL", data: "hoje" }
+              : modeloDoc === "transmissao"
+                ? {
+                    origem: "Terra Ômega · fenda sem registro",
+                    frequencia: "Ω-" + (300 + Math.floor(Math.random() * 600)) + ".1"
+                  }
+                : {},
         texto
       );
   } else {

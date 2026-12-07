@@ -68,8 +68,10 @@ js/jogo/combate-no-mapa.js
 js/jogo/trilha-sonora.js
 js/mapa/arte.js
 js/mapa/objetos.js
+js/mapa/objetos-valx.js
 js/mapa/editor.js
 js/mapa/modelos.js
+js/mapa/modelos-valx.js
 js/documentos/documentos.js
 js/mesa/ajuda.js
 js/ficha/npcs.js

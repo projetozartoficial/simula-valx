@@ -3424,40 +3424,277 @@ body.me-open {
 .m-celular .redact {
   background: #eee;
 }
+/* Arquivo radiante: leitura do scanner de radianita, na cor da vertente (--el) */
 .m-amaldicoado {
-  background: radial-gradient(ellipse at center, #2a1416, #120809 75%);
-  color: #d9c3b8;
-  font-family: "IM Fell English SC", serif;
-  font-size: 19px;
-  line-height: 1.55;
+  background: linear-gradient(160deg, #0f1923, #0a1118 70%);
+  color: #d6dee6;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 14px;
+  border: 1px solid #22323f;
+}
+.m-amaldicoado .rx-top,
+.m-amaldicoado .rx-grid {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: var(--el);
+  border-bottom: 1px solid color-mix(in srgb, var(--el) 40%, transparent);
+  padding-bottom: 6px;
+  margin-bottom: 10px;
+}
+.m-amaldicoado .rx-grid > div {
+  flex: 1;
+}
+.m-amaldicoado .rx-l {
+  display: block;
+  color: #7f8c98;
+  font-size: 10px;
+}
+.m-amaldicoado .rx-grid b {
+  font-size: 18px;
+  color: #ece8e1;
+  letter-spacing: 0.04em;
+}
+.m-amaldicoado .rx-bar {
+  height: 6px;
+  background: #1c2a37;
+  margin-top: 4px;
+}
+.m-amaldicoado .rx-bar i {
+  display: block;
+  height: 100%;
+  background: var(--el);
+  box-shadow: 0 0 8px var(--el);
+}
+.m-amaldicoado .rx-onda {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  height: 46px;
+  margin: 4px 0 12px;
+}
+.m-amaldicoado .rx-onda i {
+  flex: 1;
+  background: var(--el);
+  opacity: 0.75;
+  border-radius: 2px;
+}
+.m-amaldicoado h2 {
+  font-family: "Anton", sans-serif;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 .m-amaldicoado .d-txt {
-  text-shadow: 0 0 6px color-mix(in srgb, var(--el) 60%, transparent);
+  text-shadow: 0 0 6px color-mix(in srgb, var(--el) 35%, transparent);
 }
 .m-amaldicoado .redact {
   background: var(--el);
 }
-.m-amaldicoado .sig {
-  height: 42px;
-  margin: 0 auto 12px;
-  width: 80%;
+/* Dossiê de agente */
+.m-dossie {
+  background: #ece8e1;
+  color: #1a222b;
+  font-family: "Barlow", system-ui, sans-serif;
+  border-top: 10px solid #ff4655;
+}
+.m-dossie .ds-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: #5a6470;
+  margin-bottom: 14px;
+}
+.m-dossie .ds-logo {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  background: #ff4655;
+  color: #fff;
+  font-family: "Anton", sans-serif;
+  font-size: 16px;
+  clip-path: polygon(0 0, 100% 0, 100% 75%, 75% 100%, 0 100%);
+}
+.m-dossie .ds-grid {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr);
+  gap: 16px;
+  margin-bottom: 14px;
+}
+.m-dossie .ds-foto {
+  aspect-ratio: 3/4;
+  background: #1a222b;
+  display: grid;
+  place-items: center;
+  color: #5a6470;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  overflow: hidden;
+  border-bottom: 4px solid #ff4655;
+}
+.m-dossie .ds-foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.m-dossie .ds-cod {
+  font-family: "Anton", sans-serif;
+  font-size: 34px;
+  line-height: 1;
+  text-transform: uppercase;
+  color: #0f1923;
+}
+.m-dossie .ds-nome {
+  color: #5a6470;
+  margin: 2px 0 8px;
+}
+.m-dossie .d-tab th {
+  color: #ff4655;
+}
+/* Briefing de missão: tela tática */
+.m-briefing {
   background:
-    radial-gradient(circle at 50% 50%, transparent 15px, var(--el) 16px, var(--el) 17px, transparent 18px),
-    repeating-linear-gradient(
-      90deg,
-      transparent 0 10px,
-      color-mix(in srgb, var(--el) 70%, transparent) 10px 11px,
-      transparent 11px 22px
-    );
-  opacity: 0.75;
-  -webkit-mask: linear-gradient(90deg, transparent, #000 20%, #000 80%, transparent);
+    linear-gradient(rgba(255, 70, 85, 0.05) 1px, transparent 1px) 0 0 / 22px 22px,
+    linear-gradient(90deg, rgba(255, 70, 85, 0.05) 1px, transparent 1px) 0 0 / 22px 22px,
+    #0f1923;
+  color: #ece8e1;
+  font-family: "Barlow", system-ui, sans-serif;
+  border-left: 6px solid #ff4655;
 }
-.m-amaldicoado .sig.b {
-  margin: 14px auto 0;
+.m-briefing .bf-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: #ff4655;
 }
-.m-amaldicoado h2 {
+.m-briefing .bf-op {
+  font-family: "Anton", sans-serif;
+  font-size: 38px;
+  line-height: 1.05;
+  text-transform: uppercase;
+  margin: 8px 0 12px;
+}
+.m-briefing .bf-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.m-briefing .bf-grid > div {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid #2b3b4b;
+  padding: 8px 10px;
+}
+.m-briefing .bf-grid span {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #8e9aa6;
+}
+.m-briefing .bf-fim {
+  margin-top: 16px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: #ff4655;
+  font-size: 12px;
+}
+.m-briefing .redact {
+  background: #ff4655;
+}
+/* Memorando da Kingdom */
+.m-kingdom {
+  background: #fbfbfd;
+  color: #222a33;
+  font-family: "Barlow", system-ui, sans-serif;
+  border-top: 6px solid #e0a03c;
+}
+.m-kingdom .kg-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  border-bottom: 2px solid #222a33;
+  padding-bottom: 8px;
+  margin-bottom: 10px;
+}
+.m-kingdom .kg-logo {
+  font-family: "Anton", sans-serif;
+  font-size: 26px;
+  letter-spacing: 0.22em;
+  color: #222a33;
+}
+.m-kingdom .kg-logo::before {
+  content: "◆ ";
+  color: #e0a03c;
+}
+.m-kingdom .kg-set {
+  font-size: 12px;
+  color: #6a7480;
+  text-align: right;
+}
+.m-kingdom .kg-sig {
+  display: inline-block;
+  border: 2px solid #b0202c;
+  color: #b0202c;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  font-size: 12px;
+  padding: 2px 8px;
+  margin-bottom: 8px;
+}
+.m-kingdom .kg-rod {
+  margin-top: 18px;
+  border-top: 1px solid #ccd;
+  padding-top: 6px;
+  font-size: 11px;
+  color: #8a94a0;
   text-align: center;
-  font-family: inherit;
+  letter-spacing: 0.08em;
+}
+/* Transmissão da Terra Ômega: terminal */
+.m-transmissao {
+  background: #06090c;
+  color: #9ff0c0;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 14px;
+  text-shadow: 0 0 6px rgba(120, 255, 180, 0.35);
+  border: 1px solid #1d3a2c;
+}
+.m-transmissao::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.25) 0 2px, transparent 2px 4px);
+}
+.m-transmissao .tx-top {
+  display: flex;
+  justify-content: space-between;
+  color: #ff4655;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  font-size: 12px;
+}
+.m-transmissao .tx-meta {
+  color: #5d8a74;
+  font-size: 12px;
+  margin: 2px 0 12px;
+}
+.m-transmissao h2 {
+  font-size: 18px;
+  color: #c8ffe0;
+}
+.m-transmissao .tx-fim {
+  margin-top: 14px;
+  color: #5d8a74;
 }
 .docback {
   align-items: flex-start;
@@ -3508,8 +3745,24 @@ body.me-open {
   border: 3px solid #333;
 }
 .docico.m-amaldicoado {
-  background: #2a1416;
-  box-shadow: 0 0 8px #d3283b;
+  background: #0f1923;
+  box-shadow: 0 0 8px #ff4655;
+}
+.docico.m-dossie {
+  background: #ece8e1;
+  border-top: 7px solid #ff4655;
+}
+.docico.m-briefing {
+  background: #0f1923;
+  border-left: 5px solid #ff4655;
+}
+.docico.m-kingdom {
+  background: #fbfbfd;
+  border-top: 5px solid #e0a03c;
+}
+.docico.m-transmissao {
+  background: #06090c;
+  box-shadow: 0 0 6px #4fe39a;
 }
 .docico.m-laudo {
   background: #f6f6f2;
@@ -21230,6 +21483,656 @@ function maRender(M, s) {
 </script>
 <script>
 "use strict";
+/* Criador de mapas: objetos do Protocolo VALORANT (Simula VALX). Spike e zonas de plantar, orbes de
+   ultimate, barreiras de início de rodada, teleportes, radianita, utilidades dos agentes (fumaça, parede,
+   área incendiária, torreta, câmera, drone) e marcas de site. Entram na categoria "Protocolo VALORANT",
+   a primeira da paleta. Arte original, vista de cima. Fica depois de mapa/objetos.js. */
+
+// brilho suave em volta de um ponto (para energia e radianita)
+function vxBrilho(g, x, y, r, c, a = 0.55) {
+  const gr = g.createRadialGradient(x, y, 0, x, y, r);
+  gr.addColorStop(0, maA(c, a));
+  gr.addColorStop(1, maA(c, 0));
+  g.fillStyle = gr;
+  g.beginPath();
+  g.arc(x, y, r, 0, Math.PI * 2);
+  g.fill();
+}
+// losango (cristal, orbe)
+function vxLosango(g, x, y, w, h, c, rot = 0) {
+  g.save();
+  g.translate(x, y);
+  g.rotate(rot);
+  g.beginPath();
+  g.moveTo(0, -h / 2);
+  g.lineTo(w / 2, 0);
+  g.lineTo(0, h / 2);
+  g.lineTo(-w / 2, 0);
+  g.closePath();
+  g.fillStyle = maGrad(g, -w / 2, -h / 2, w, h, c, 0.3);
+  g.fill();
+  g.lineWidth = maLW(0.8);
+  g.strokeStyle = MA_INK;
+  g.stroke();
+  g.restore();
+}
+// listras diagonais dentro de um retângulo
+function vxListras(g, x, y, w, h, c, passo) {
+  g.save();
+  g.beginPath();
+  g.rect(x, y, w, h);
+  g.clip();
+  g.strokeStyle = c;
+  g.lineWidth = passo * 0.35;
+  for (let i = -h; i < w + h; i += passo) {
+    g.beginPath();
+    g.moveTo(x + i, y);
+    g.lineTo(x + i - h, y + h);
+    g.stroke();
+  }
+  g.restore();
+}
+const VX_LETRA = { "#ff4655": "A", "#35d0e8": "B", "#ffb23e": "C" };
+
+const MA_OBJS_VALX = [
+  {
+    id: "vx_spike",
+    nome: "Spike",
+    cat: "Protocolo VALORANT",
+    w: 1,
+    h: 1,
+    luz: { r: 1.8, c: "#ff4655" },
+    draw: (g, W, H) => {
+      vxBrilho(g, W / 2, H / 2, W * 0.5, "#ff4655", 0.45);
+      g.save();
+      g.translate(W / 2, H / 2);
+      g.beginPath();
+      for (let i = 0; i < 6; i++) {
+        const a = (i / 6) * Math.PI * 2 + Math.PI / 6;
+        g[i ? "lineTo" : "moveTo"](Math.cos(a) * W * 0.32, Math.sin(a) * H * 0.32);
+      }
+      g.closePath();
+      g.fillStyle = maGrad(g, -W * 0.3, -H * 0.3, W * 0.6, H * 0.6, "#2a3440", 0.25);
+      g.fill();
+      g.lineWidth = maLW();
+      g.strokeStyle = MA_INK;
+      g.stroke();
+      for (let i = 0; i < 3; i++) {
+        const a = (i / 3) * Math.PI * 2 - Math.PI / 2;
+        maLine(
+          g,
+          [
+            [Math.cos(a) * W * 0.08, Math.sin(a) * H * 0.08],
+            [Math.cos(a) * W * 0.27, Math.sin(a) * H * 0.27]
+          ],
+          "#ff4655",
+          maLW(1.4)
+        );
+      }
+      maCirc(g, 0, 0, W * 0.09, "#ff6b77", { lw: 0.6 });
+      g.restore();
+    }
+  },
+  {
+    id: "vx_zona",
+    nome: "Zona de plantar a Spike",
+    cat: "Protocolo VALORANT",
+    w: 3,
+    h: 3,
+    z: 0,
+    cores: ["#ff4655", "#35d0e8", "#ffb23e"],
+    draw: (g, W, H, R, c) => {
+      const m = W * 0.06;
+      g.fillStyle = maA(c, 0.12);
+      g.fillRect(m, m, W - m * 2, H - m * 2);
+      vxListras(g, m, m, W - m * 2, H - m * 2, maA(c, 0.12), W * 0.09);
+      g.setLineDash([W * 0.06, W * 0.04]);
+      g.strokeStyle = maA(c, 0.85);
+      g.lineWidth = maLW(1.2);
+      g.strokeRect(m, m, W - m * 2, H - m * 2);
+      g.setLineDash([]);
+      g.fillStyle = maA(c, 0.8);
+      g.font = `bold ${Math.round(H * 0.34)}px Anton, Impact, sans-serif`;
+      g.textAlign = "center";
+      g.textBaseline = "middle";
+      g.fillText(VX_LETRA[c] || "A", W / 2, H / 2);
+    }
+  },
+  {
+    id: "vx_site",
+    nome: "Placa de site (A, B ou C)",
+    cat: "Protocolo VALORANT",
+    w: 1,
+    h: 1,
+    cores: ["#ff4655", "#35d0e8", "#ffb23e"],
+    draw: (g, W, H, R, c) => {
+      maBox(g, W * 0.12, H * 0.12, W * 0.76, H * 0.76, W * 0.08, "#1c2a37");
+      g.strokeStyle = c;
+      g.lineWidth = maLW(1.2);
+      g.strokeRect(W * 0.2, H * 0.2, W * 0.6, H * 0.6);
+      g.fillStyle = c;
+      g.font = `bold ${Math.round(H * 0.46)}px Anton, Impact, sans-serif`;
+      g.textAlign = "center";
+      g.textBaseline = "middle";
+      g.fillText(VX_LETRA[c] || "A", W / 2, H / 2 + H * 0.02);
+    }
+  },
+  {
+    id: "vx_orbe",
+    nome: "Orbe de ultimate",
+    cat: "Protocolo VALORANT",
+    w: 1,
+    h: 1,
+    z: 0,
+    luz: { r: 1.2, c: "#7fe6f5" },
+    draw: (g, W, H) => {
+      g.save();
+      g.translate(W / 2, H / 2);
+      g.beginPath();
+      for (let i = 0; i < 6; i++) {
+        const a = (i / 6) * Math.PI * 2;
+        g[i ? "lineTo" : "moveTo"](Math.cos(a) * W * 0.34, Math.sin(a) * H * 0.34);
+      }
+      g.closePath();
+      g.fillStyle = "#1c2a37";
+      g.fill();
+      g.lineWidth = maLW();
+      g.strokeStyle = MA_INK;
+      g.stroke();
+      g.restore();
+      vxBrilho(g, W / 2, H / 2, W * 0.32, "#7fe6f5", 0.6);
+      vxLosango(g, W / 2, H / 2, W * 0.24, H * 0.36, "#7fe6f5");
+    }
+  },
+  {
+    id: "vx_barreira",
+    nome: "Barreira de início de rodada",
+    cat: "Protocolo VALORANT",
+    w: 4,
+    h: 1,
+    luz: { r: 1.6, c: "#35d0e8" },
+    draw: (g, W, H) => {
+      const y = H * 0.3,
+        h = H * 0.4;
+      g.fillStyle = "rgba(53,208,232,.28)";
+      g.fillRect(0, y, W, h);
+      g.strokeStyle = "rgba(127,230,245,.55)";
+      g.lineWidth = maLW(0.6);
+      const r = h * 0.32;
+      for (let x = r; x < W; x += r * 1.8)
+        for (let k = 0; k < 2; k++) {
+          const cy = y + h * (k ? 0.7 : 0.3),
+            cx = x + (k ? r * 0.9 : 0);
+          g.beginPath();
+          for (let i = 0; i < 6; i++) {
+            const a = (i / 6) * Math.PI * 2;
+            g[i ? "lineTo" : "moveTo"](cx + Math.cos(a) * r * 0.5, cy + Math.sin(a) * r * 0.5);
+          }
+          g.closePath();
+          g.stroke();
+        }
+      maLine(
+        g,
+        [
+          [0, y],
+          [W, y]
+        ],
+        "#7fe6f5",
+        maLW(0.9)
+      );
+      maLine(
+        g,
+        [
+          [0, y + h],
+          [W, y + h]
+        ],
+        "#7fe6f5",
+        maLW(0.9)
+      );
+      maBox(g, 0, H * 0.18, W * 0.05, H * 0.64, 2, "#4a5058");
+      maBox(g, W * 0.95, H * 0.18, W * 0.05, H * 0.64, 2, "#4a5058");
+    }
+  },
+  {
+    id: "vx_teleporte",
+    nome: "Teleportador",
+    cat: "Protocolo VALORANT",
+    w: 2,
+    h: 2,
+    z: 0,
+    cores: ["#ff9a3c", "#9b7bff"],
+    luz: { r: 2, c: "#ffb23e" },
+    draw: (g, W, H, R, c) => {
+      const cx = W / 2,
+        cy = H / 2;
+      maCirc(g, cx, cy, W * 0.46, "#2e3238");
+      maCirc(g, cx, cy, W * 0.38, "#1c2128", { lw: 0.6 });
+      vxBrilho(g, cx, cy, W * 0.4, c, 0.55);
+      g.strokeStyle = maA(c, 0.9);
+      for (let i = 0; i < 3; i++) {
+        g.lineWidth = maLW(1.1 - i * 0.25);
+        g.beginPath();
+        g.arc(cx, cy, W * (0.12 + i * 0.09), i * 1.7, i * 1.7 + 4.2);
+        g.stroke();
+      }
+      for (let i = 0; i < 8; i++) {
+        const a = (i / 8) * Math.PI * 2;
+        maCirc(g, cx + Math.cos(a) * W * 0.42, cy + Math.sin(a) * H * 0.42, W * 0.025, c, { ink: false });
+      }
+    }
+  },
+  {
+    id: "vx_radianita",
+    nome: "Cristais de radianita",
+    cat: "Protocolo VALORANT",
+    w: 1,
+    h: 1,
+    cores: ["#ff4655", "#35d0e8", "#3ddc84", "#ffb23e", "#9b7bff"],
+    luz: { r: 2, c: "#ff4655" },
+    draw: (g, W, H, R, c) => {
+      vxBrilho(g, W / 2, H / 2, W * 0.5, c, 0.4);
+      for (let i = 0; i < 5; i++)
+        vxLosango(
+          g,
+          W * (0.3 + R() * 0.4),
+          H * (0.32 + R() * 0.36),
+          W * (0.16 + R() * 0.1),
+          H * (0.36 + R() * 0.2),
+          c,
+          (R() - 0.5) * 1.4
+        );
+    }
+  },
+  {
+    id: "vx_caixa_rad",
+    nome: "Caixa de radianita",
+    cat: "Protocolo VALORANT",
+    w: 1,
+    h: 1,
+    luz: { r: 0.9, c: "#ff4655" },
+    draw: (g, W, H) => {
+      maBox(g, W * 0.08, H * 0.08, W * 0.84, H * 0.84, W * 0.06, "#3a4652");
+      maBox(g, W * 0.16, H * 0.16, W * 0.68, H * 0.68, W * 0.04, "#2b3540", { lw: 0.6 });
+      vxListras(g, W * 0.08, H * 0.08, W * 0.84, H * 0.12, "#ffb23e", W * 0.1);
+      vxBrilho(g, W / 2, H / 2, W * 0.24, "#ff4655", 0.5);
+      vxLosango(g, W / 2, H / 2, W * 0.2, H * 0.3, "#ff4655");
+    }
+  },
+  {
+    id: "vx_caixote",
+    nome: "Caixote tático",
+    cat: "Protocolo VALORANT",
+    w: 1,
+    h: 1,
+    cores: ["#5d6b78", "#6a5a44", "#3f4a3c"],
+    draw: (g, W, H, R, c) => {
+      maBox(g, W * 0.04, H * 0.04, W * 0.92, H * 0.92, W * 0.05, c);
+      g.strokeStyle = maTone(c, -0.35);
+      g.lineWidth = maLW(0.8);
+      g.strokeRect(W * 0.14, H * 0.14, W * 0.72, H * 0.72);
+      maLine(
+        g,
+        [
+          [W * 0.14, H * 0.14],
+          [W * 0.86, H * 0.86]
+        ],
+        maTone(c, -0.35),
+        maLW(0.8)
+      );
+      vxListras(g, W * 0.04, H * 0.8, W * 0.92, H * 0.16, "rgba(255,178,62,.85)", W * 0.12);
+    }
+  },
+  {
+    id: "vx_sacos",
+    nome: "Sacos de areia",
+    cat: "Protocolo VALORANT",
+    w: 2,
+    h: 1,
+    draw: (g, W, H, R) => {
+      for (let fila = 0; fila < 2; fila++)
+        for (let i = 0; i < 4; i++) {
+          const x = W * (0.13 + i * 0.25 + (fila ? 0.12 : 0)),
+            y = H * (0.32 + fila * 0.36);
+          if (x > W * 0.92) continue;
+          maEll(g, x, y, W * 0.125, H * 0.2, maTone("#a08a62", (R() - 0.5) * 0.2), {
+            rot: (R() - 0.5) * 0.3
+          });
+        }
+    }
+  },
+  {
+    id: "vx_terminal",
+    nome: "Terminal da Kingdom",
+    cat: "Protocolo VALORANT",
+    w: 2,
+    h: 1,
+    luz: { r: 1.4, c: "#35d0e8" },
+    draw: (g, W, H) => {
+      maBox(g, W * 0.04, H * 0.18, W * 0.92, H * 0.66, W * 0.03, "#2b3540");
+      for (let i = 0; i < 3; i++) {
+        const x = W * (0.1 + i * 0.28);
+        maBox(g, x, H * 0.28, W * 0.24, H * 0.34, 2, "#0b2a33", { lw: 0.6 });
+        g.fillStyle = "rgba(53,208,232,.8)";
+        for (let k = 0; k < 3; k++)
+          g.fillRect(x + W * 0.03, H * (0.34 + k * 0.08), W * (0.08 + k * 0.04), H * 0.03);
+      }
+      g.fillStyle = "#e0a03c";
+      g.fillRect(W * 0.04, H * 0.7, W * 0.92, H * 0.05);
+    }
+  },
+  {
+    id: "vx_torreta",
+    nome: "Torreta",
+    cat: "Protocolo VALORANT",
+    w: 1,
+    h: 1,
+    cores: ["#e8c23a", "#8d9098", "#ff4655"],
+    luz: { r: 0.8, c: "#ff4655" },
+    draw: (g, W, H, R, c) => {
+      for (let i = 0; i < 3; i++) {
+        const a = (i / 3) * Math.PI * 2 + Math.PI / 2;
+        maLine(
+          g,
+          [
+            [W / 2, H / 2],
+            [W / 2 + Math.cos(a) * W * 0.42, H / 2 + Math.sin(a) * H * 0.42]
+          ],
+          "#2e3238",
+          maLW(1.6)
+        );
+      }
+      maCirc(g, W / 2, H / 2, W * 0.24, c);
+      maBox(g, W * 0.46, H * 0.06, W * 0.08, H * 0.36, 2, "#2e3238", { lw: 0.6 });
+      maCirc(g, W / 2, H / 2, W * 0.07, "#ff4655", { lw: 0.5 });
+    }
+  },
+  {
+    id: "vx_camera",
+    nome: "Câmera de vigilância",
+    cat: "Protocolo VALORANT",
+    w: 1,
+    h: 1,
+    z: 2,
+    luz: { r: 0.7, c: "#ff4655" },
+    draw: (g, W, H) => {
+      g.fillStyle = "rgba(255,70,85,.12)";
+      g.beginPath();
+      g.moveTo(W / 2, H / 2);
+      g.arc(W / 2, H / 2, W * 0.5, -0.5, 0.5);
+      g.closePath();
+      g.fill();
+      maCirc(g, W / 2, H / 2, W * 0.2, "#3a4652");
+      maCirc(g, W / 2 + W * 0.06, H / 2, W * 0.08, "#0b0f14", { lw: 0.5 });
+      maCirc(g, W / 2 - W * 0.08, H / 2 - H * 0.08, W * 0.03, "#ff4655", { ink: false });
+    }
+  },
+  {
+    id: "vx_drone",
+    nome: "Drone de reconhecimento",
+    cat: "Protocolo VALORANT",
+    w: 1,
+    h: 1,
+    z: 2,
+    luz: { r: 0.8, c: "#7fe6f5" },
+    draw: (g, W, H) => {
+      const p = [
+        [0.22, 0.22],
+        [0.78, 0.22],
+        [0.22, 0.78],
+        [0.78, 0.78]
+      ];
+      p.forEach(([x, y]) =>
+        maLine(
+          g,
+          [
+            [W / 2, H / 2],
+            [W * x, H * y]
+          ],
+          "#2e3238",
+          maLW(1.2)
+        )
+      );
+      p.forEach(([x, y]) => {
+        g.fillStyle = "rgba(200,220,230,.25)";
+        g.beginPath();
+        g.arc(W * x, H * y, W * 0.15, 0, 7);
+        g.fill();
+        maCirc(g, W * x, H * y, W * 0.04, "#4a5058", { lw: 0.5 });
+      });
+      maBox(g, W * 0.36, H * 0.36, W * 0.28, H * 0.28, W * 0.06, "#5d6b78");
+      maCirc(g, W / 2, H / 2, W * 0.06, "#7fe6f5", { lw: 0.5 });
+    }
+  },
+  {
+    id: "vx_fumaca",
+    nome: "Fumaça (smoke)",
+    cat: "Protocolo VALORANT",
+    w: 3,
+    h: 3,
+    z: 2,
+    cores: ["#8f9aa6", "#6a5aa8", "#4fae6a", "#c7843a"],
+    draw: (g, W, H, R, c) => {
+      const gr = g.createRadialGradient(W / 2, H / 2, W * 0.1, W / 2, H / 2, W * 0.5);
+      gr.addColorStop(0, maA(c, 0.92));
+      gr.addColorStop(0.75, maA(c, 0.85));
+      gr.addColorStop(1, maA(c, 0));
+      g.fillStyle = gr;
+      g.beginPath();
+      g.arc(W / 2, H / 2, W * 0.5, 0, 7);
+      g.fill();
+      for (let i = 0; i < 9; i++) {
+        const a = R() * 6.3,
+          d = W * (0.1 + R() * 0.25);
+        const x = W / 2 + Math.cos(a) * d,
+          y = H / 2 + Math.sin(a) * d,
+          r = W * (0.1 + R() * 0.12);
+        const g2 = g.createRadialGradient(x, y, 0, x, y, r);
+        g2.addColorStop(0, maA(maTone(c, 0.25), 0.5));
+        g2.addColorStop(1, maA(c, 0));
+        g.fillStyle = g2;
+        g.beginPath();
+        g.arc(x, y, r, 0, 7);
+        g.fill();
+      }
+    }
+  },
+  {
+    id: "vx_parede",
+    nome: "Parede de energia",
+    cat: "Protocolo VALORANT",
+    w: 4,
+    h: 1,
+    z: 2,
+    cores: ["#4fae6a", "#35d0e8", "#ffd23a", "#ff4655"],
+    luz: { r: 1.2, c: "#7fe6f5" },
+    draw: (g, W, H, R, c) => {
+      const gr = g.createLinearGradient(0, 0, 0, H);
+      gr.addColorStop(0, maA(c, 0));
+      gr.addColorStop(0.5, maA(c, 0.75));
+      gr.addColorStop(1, maA(c, 0));
+      g.fillStyle = gr;
+      g.fillRect(0, H * 0.15, W, H * 0.7);
+      for (let i = 0; i < 14; i++) {
+        const x = R() * W;
+        maLine(
+          g,
+          [
+            [x, H * 0.3],
+            [x + W * 0.03, H * 0.5],
+            [x - W * 0.01, H * 0.7]
+          ],
+          maA(maTone(c, 0.4), 0.7),
+          maLW(0.5)
+        );
+      }
+    }
+  },
+  {
+    id: "vx_molly",
+    nome: "Área incendiária (molly)",
+    cat: "Protocolo VALORANT",
+    w: 2,
+    h: 2,
+    z: 0,
+    cores: ["#ff7a2a", "#7ad13a", "#9b5cff"],
+    luz: { r: 1.6, c: "#ff7a2a" },
+    draw: (g, W, H, R, c) => {
+      const gr = g.createRadialGradient(W / 2, H / 2, 0, W / 2, H / 2, W * 0.48);
+      gr.addColorStop(0, maA(maTone(c, 0.35), 0.85));
+      gr.addColorStop(0.7, maA(c, 0.55));
+      gr.addColorStop(1, maA(c, 0));
+      g.fillStyle = gr;
+      g.beginPath();
+      g.arc(W / 2, H / 2, W * 0.48, 0, 7);
+      g.fill();
+      for (let i = 0; i < 16; i++) {
+        const a = R() * 6.3,
+          d = R() * W * 0.36;
+        const x = W / 2 + Math.cos(a) * d,
+          y = H / 2 + Math.sin(a) * d,
+          s = W * (0.04 + R() * 0.05);
+        g.fillStyle = maA(maTone(c, 0.5), 0.8);
+        g.beginPath();
+        g.moveTo(x, y - s * 1.6);
+        g.quadraticCurveTo(x + s, y, x, y + s * 0.6);
+        g.quadraticCurveTo(x - s, y, x, y - s * 1.6);
+        g.fill();
+      }
+    }
+  },
+  {
+    id: "vx_fenda",
+    nome: "Fenda entre Alpha e Ômega",
+    cat: "Protocolo VALORANT",
+    w: 2,
+    h: 2,
+    luz: { r: 2.6, c: "#ff4655" },
+    draw: (g, W, H, R) => {
+      vxBrilho(g, W / 2, H / 2, W * 0.55, "#ff4655", 0.45);
+      vxBrilho(g, W / 2, H / 2, W * 0.3, "#35d0e8", 0.45);
+      g.save();
+      g.translate(W / 2, H / 2);
+      for (let k = 0; k < 2; k++) {
+        g.fillStyle = k ? "#35d0e8" : "#ff4655";
+        g.beginPath();
+        for (let i = 0; i <= 20; i++) {
+          const t = i / 20,
+            y = (t - 0.5) * H * 0.85,
+            x = Math.sin(t * 7 + k) * W * 0.06 + (k ? 1 : -1) * W * 0.07 * Math.sin(t * Math.PI);
+          i ? g.lineTo(x, y) : g.moveTo(x, y);
+        }
+        g.lineTo(0, H * 0.42);
+        g.closePath();
+        g.fill();
+      }
+      g.fillStyle = "#0a0f14";
+      g.beginPath();
+      g.ellipse(0, 0, W * 0.05, H * 0.36, 0, 0, 7);
+      g.fill();
+      g.restore();
+      maSpeck(g, 0, 0, W, H, R, 14, ["#ff6b77", "#7fe6f5", "#ece8e1"], W * 0.008, W * 0.02);
+    }
+  },
+  {
+    id: "vx_spawn",
+    nome: "Marca de spawn",
+    cat: "Protocolo VALORANT",
+    w: 3,
+    h: 2,
+    z: 0,
+    cores: ["#ff4655", "#35d0e8"],
+    draw: (g, W, H, R, c) => {
+      g.fillStyle = maA(c, 0.1);
+      g.fillRect(0, 0, W, H);
+      g.strokeStyle = maA(c, 0.6);
+      g.lineWidth = maLW(0.9);
+      g.strokeRect(W * 0.03, H * 0.05, W * 0.94, H * 0.9);
+      for (let i = 0; i < 3; i++) {
+        const x = W * (0.25 + i * 0.25);
+        maLine(
+          g,
+          [
+            [x - W * 0.07, H * 0.62],
+            [x, H * 0.38],
+            [x + W * 0.07, H * 0.62]
+          ],
+          maA(c, 0.8),
+          maLW(1.4)
+        );
+      }
+    }
+  }
+];
+MA_OBJS_VALX.forEach(o => {
+  o.z = o.z ?? 1;
+  MA_OBJS.push(o);
+  MA_OBJ[o.id] = o;
+});
+MA_CATS.unshift("Protocolo VALORANT");
+
+/* O que era do Simula Ordem e não faz sentido no VALX sai da paleta (continua desenhando em mapas antigos).
+   O resto da categoria Paranormal vira "Fenda e radívoros", com nomes do cenário. */
+const VX_FORA_DA_PALETA = [
+  "circ_sangue",
+  "circ_morte",
+  "circ_conh",
+  "circ_energia",
+  "circ_medo",
+  "livro",
+  "sigilo",
+  "bandeira",
+  "olhos",
+  "monolito"
+];
+VX_FORA_DA_PALETA.forEach(id => MA_OBJ[id] && (MA_OBJ[id].cat = "Fora da paleta"));
+const VX_NOMES = {
+  portal: "Portal para a Terra Ômega",
+  fenda: "Fenda dimensional",
+  cristal: "Cristais de energia instável",
+  raizes: "Veias de radianita",
+  tentaculos: "Raízes mutantes",
+  casulo: "Casulos de radívoro",
+  gaiola: "Jaula de contenção",
+  sofaroxo: "Sofá em U (sala de reunião)"
+};
+Object.entries(VX_NOMES).forEach(([id, n]) => MA_OBJ[id] && (MA_OBJ[id].nome = n));
+// velas e altar continuam, mas na igreja
+["velas", "altar"].forEach(id => MA_OBJ[id] && (MA_OBJ[id].cat = "Cemitério e igreja"));
+MA_OBJS.forEach(o => {
+  if (o.cat === "Paranormal") o.cat = "Fenda e radívoros";
+  if (o.cat === "Ordem e arsenal") o.cat = "Base e arsenal";
+});
+MA_CATS.splice(MA_CATS.indexOf("Paranormal"), 1, "Fenda e radívoros");
+MA_CATS.splice(MA_CATS.indexOf("Ordem e arsenal"), 1, "Base e arsenal");
+
+/* Pisos e paredes do cenário: os do Simula Ordem que eram "paranormais" ganham nomes do VALX. */
+const VX_PISOS = {
+  Z: "Carne mutante (radívoros)",
+  I: "Chão queimado",
+  J: "Piso manchado de sangue",
+  V: "Vazio entre as Terras",
+  X: "Lodo da fenda",
+  Y: "Glifos da Terra Ômega",
+  z: "Fendas de radianita"
+};
+MA_PISOS.forEach(p => {
+  if (VX_PISOS[p[0]]) p[2] = VX_PISOS[p[0]];
+  if (p[3] === "Paranormal") p[3] = "Fenda";
+});
+Object.values(MA_PISO).forEach(p => {
+  if (VX_PISOS[p.cod]) p.nome = VX_PISOS[p.cod];
+  if (p.cat === "Paranormal") p.cat = "Fenda";
+});
+const VX_PAREDES = {
+  ordem: "Escura (estilo base do Protocolo)",
+  carne: "Carne mutante",
+  morte: "Lodo da fenda",
+  energia: "Estática de radianita"
+};
+Object.entries(VX_PAREDES).forEach(([id, n]) => MA_PAREDE[id] && (MA_PAREDE[id].nome = n));
+</script>
+<script>
+"use strict";
 /* Criador de mapas: o editor (ferramentas, desfazer, virar cena). */
 /* =====================================================================
    CRIADOR DE MAPAS — EDITOR
@@ -21249,7 +22152,7 @@ const ME = {
   obj: "cama",
   objV: 0,
   objR: 0,
-  cat: "Casa",
+  cat: "Protocolo VALORANT",
   busca: "",
   borr: "tudo",
   sel: new Set(),
@@ -22238,9 +23141,11 @@ function meSide() {
     h = `<div class="me-grid w">${MA_ABERTURAS.map(p => `<button class="me-sw ${ME.abert === p.id ? "on" : ""}" data-abert="${p.id}"><img src="${meThumbAbert(p.id)}" alt=""><span>${esc(p.nome)}</span></button>`).join("")}</div>`;
   else if (T === "obj") {
     const q = ME.busca.trim().toLowerCase();
-    const lista = MA_OBJS.filter(o => (q ? o.nome.toLowerCase().includes(q) : o.cat === ME.cat));
+    const lista = MA_OBJS.filter(o =>
+      q ? MA_CATS.includes(o.cat) && o.nome.toLowerCase().includes(q) : o.cat === ME.cat
+    );
     const O = MA_OBJ[ME.obj];
-    h = `<input type="search" id="meBusca" placeholder="Buscar objeto (ex.: cama, sangue, carro)" value="${esc(ME.busca)}">
+    h = `<input type="search" id="meBusca" placeholder="Buscar objeto (ex.: spike, caixote, fumaça)" value="${esc(ME.busca)}">
      <div class="me-cats">${MA_CATS.map(c => `<button class="chip ${!q && ME.cat === c ? "on" : ""}" data-cat="${esc(c)}">${esc(c)}</button>`).join("")}</div>
      ${
        O
@@ -22835,7 +23740,7 @@ function mbNovo(w, h, piso = ".") {
   return B;
 }
 
-/* Base de Operações: biblioteca na superfície e, atrás do acervo raro, uma escada secreta até a base */
+/* Base do Protocolo: biblioteca na superfície e, atrás do acervo raro, uma escada secreta até a base */
 function mbBase() {
   const B = mbNovo(48, 41);
   // ---------- SUPERFÍCIE: rua e biblioteca ----------
@@ -22895,7 +23800,7 @@ function mbBase() {
   B.obj("vitrine", 37, 6);
   B.obj("vitrine", 40.5, 6);
   B.obj("mesa", 44.5, 5.5, { v: 0 });
-  B.obj("livro", 44.5, 5.4);
+  B.obj("papeis", 44.5, 5.4);
   B.obj("cadeira", 44.5, 6.3);
   B.obj("cofre", 46.5, 8.5);
   B.obj("estante", 45.5, 8.75, { r: 180 });
@@ -22993,14 +23898,13 @@ function mbBase() {
   B.obj("arquivo", 30.6, 17.5);
   B.obj("planta", 30.6, 22.4);
   B.obj("luzteto", 26, 20, { lr: 0.9 });
-  // sala de ritual
-  B.obj("circ_sangue", 35.5, 20);
-  B.obj("altar", 35.5, 17.5);
-  B.obj("livro", 35.5, 17.5);
-  B.obj("velas", 32, 18);
-  B.obj("velas", 39, 18);
-  B.obj("velas", 32, 22);
-  B.obj("velas", 39, 22);
+  // laboratório de radianita
+  B.obj("vx_fenda", 35.5, 20.2, { e: 0.8 });
+  B.obj("vx_terminal", 35.5, 17.4);
+  B.obj("vx_caixa_rad", 32, 18);
+  B.obj("vx_caixa_rad", 39, 18);
+  B.obj("vx_radianita", 32, 22);
+  B.obj("vx_radianita", 39, 22, { v: 1 });
   B.obj("sangue", 33.2, 21.4);
   B.obj("luzverm", 35.5, 20, { lr: 0.9 });
   // corredores
@@ -23090,7 +23994,7 @@ function mbBase() {
   B.txt("Laboratório", 5, 22.2, { tam: 0.36 });
   B.txt("Sala de reunião", 15, 17.5, { tam: 0.36 });
   B.txt("Escritório", 26, 22.2, { tam: 0.36 });
-  B.txt("Sala de ritual", 35.5, 22.5, { tam: 0.36 });
+  B.txt("Laboratório de radianita", 35.5, 22.5, { tam: 0.32 });
   B.txt("Chegada", 43.5, 21.4, { tam: 0.32 });
   B.txt("Banheiros", 4, 29.5, { tam: 0.32 });
   B.txt("Refeitório", 13.5, 30.6);
@@ -23423,14 +24327,14 @@ function mbClareira() {
       v: 1
     });
   }
-  B.obj("circ_sangue", 11, 11, { e: 1.4 });
+  B.obj("vx_fenda", 11, 11, { e: 1.4 });
   for (let i = 0; i < 6; i++) {
     const a = (i / 6) * 6.283;
-    B.obj("velas", 11 + Math.cos(a) * 3.3, 11 + Math.sin(a) * 3.3);
+    B.obj("vx_radianita", 11 + Math.cos(a) * 3.3, 11 + Math.sin(a) * 3.3, { v: i % 5 });
   }
-  B.obj("corpo", 11, 11);
-  B.obj("sigilo", 7, 15);
-  B.obj("sigilo", 15, 7, { r: 90 });
+  B.obj("corpo", 13.5, 9);
+  B.obj("vx_caixa_rad", 7, 15);
+  B.obj("vx_terminal", 15, 7, { r: 90 });
   B.obj("respingos", 12.5, 12);
   B.obj("ossos", 15.5, 14.5);
   B.obj("pegadas", 4, 11, { r: 90 });
@@ -23441,7 +24345,7 @@ function mbClareira() {
   return M;
 }
 
-/* Base de Operações 2: galpão de cargas no aeroporto (fachada) com elevador para o bunker */
+/* Base do Protocolo 2: galpão de cargas no aeroporto (fachada) com elevador para o bunker */
 function mbBunker() {
   const B = mbNovo(60, 48);
   // ---------- SUPERFÍCIE: galpão e pátio ----------
@@ -23656,7 +24560,7 @@ function mbBunker() {
   B.obj("mesa", 35.5, 30.5, { v: 0 });
   B.obj("cadeira", 35, 31.4);
   B.obj("cadeira", 36, 31.4);
-  B.obj("livro", 35.5, 30.4);
+  B.obj("papeis", 35.5, 30.4);
   B.obj("papeis", 33, 32);
   B.obj("luzteto", 35.5, 30, { lr: 1 });
   // coordenação
@@ -23672,16 +24576,14 @@ function mbBunker() {
   B.obj("planta", 41.6, 34.6);
   B.obj("quadrop", 45, 35.7, { r: 180 });
   B.obj("luzteto", 45, 30, { lr: 1 });
-  // sala de ritual
-  B.obj("circ_sangue", 54.5, 30.5);
-  B.obj("altar", 55, 26.5);
-  B.obj("livro", 55, 26.5);
-  B.obj("estante", 57.2, 25.3, { v: 3 });
-  B.obj("velas", 51, 28);
-  B.obj("velas", 58, 28);
-  B.obj("velas", 51, 33);
-  B.obj("velas", 58, 33);
-  B.obj("sigilo", 56.5, 34);
+  // contenção de radianita
+  B.obj("vx_fenda", 54.5, 30.5);
+  B.obj("vx_terminal", 55, 26.5);
+  B.obj("vx_caixa_rad", 51, 28);
+  B.obj("vx_caixa_rad", 58, 28);
+  B.obj("vx_radianita", 51, 33);
+  B.obj("vx_radianita", 58, 33, { v: 1 });
+  B.obj("vx_barreira", 54.5, 34, { e: 0.8 });
   B.obj("sangue", 52, 34.5);
   B.obj("luzverm", 54.5, 30.5, { lr: 1 });
   // contenção
@@ -23753,7 +24655,7 @@ function mbBunker() {
   B.txt("Enfermaria", 24, 31.6);
   B.txt("Arquivo e biblioteca", 35.5, 33.6, { tam: 0.36 });
   B.txt("Coordenação", 45, 33.4);
-  B.txt("Sala de ritual", 54.5, 35.2, { tam: 0.36 });
+  B.txt("Contenção de radianita", 54.5, 35.2, { tam: 0.32 });
   B.txt("Contenção", 5, 40.8);
   B.txt("Observação", 12, 43.8, { tam: 0.3 });
   B.txt("Interrogatório", 15.9, 45.2, { tam: 0.3 });
@@ -24654,14 +25556,14 @@ function mbMansao() {
   B.obj("estantebib", 28.5, 5);
   B.obj("globo", 22, 8);
   B.obj("escrivaninha", 29, 8, { r: 180 });
-  B.obj("livro", 29, 8);
-  B.obj("velas", 26, 8);
+  B.obj("papeis", 29, 8);
+  B.obj("vx_caixa_rad", 26, 8);
   // quarto fechado (trancado): a filha que sumiu
   B.obj("cama", 34, 3, { v: 2 });
   B.obj("comoda", 37, 1.3);
   B.obj("espelho", 41, 1.3);
-  B.obj("sigilo", 38.5, 6);
-  B.obj("velas", 36, 7.5);
+  B.obj("vx_radianita", 38.5, 6);
+  B.obj("vx_radianita", 36, 7.5, { v: 4 });
   B.obj("maos", 41, 5);
   B.obj("luzroxa", 38.5, 5.5, { lr: 0.7 });
   B.obj("luzteto", 10, 11, { lr: 0.6 });
@@ -24671,7 +25573,7 @@ function mbMansao() {
   B.door("h", 38, 27, "portat");
   B.obj("barril", 37, 33.5);
   B.obj("caixas", 41.5, 28);
-  B.obj("circ_sangue", 39.5, 31);
+  B.obj("vx_fenda", 39.5, 31);
   B.obj("corpo", 41.5, 32.5);
   B.obj("lampada", 39.5, 30, { lr: 0.5 });
   B.txt("Hall", 21.5, 24.6);
@@ -24741,8 +25643,8 @@ function mbMotel() {
   B.obj("respingos", 31, 2);
   B.obj("corpo", 29, 6.5);
   B.obj("rastro", 29, 9.5, { r: 90 });
-  B.obj("sigilo", 34, 5);
-  B.obj("velas", 33, 9.5);
+  B.obj("vx_radianita", 34, 5);
+  B.obj("vx_caixa_rad", 33, 9.5);
   B.obj("luzverm", 34, 5, { lr: 0.7 });
   // lavanderia e piscina
   B.room(1, 14, 9, 21, "c");
@@ -24773,7 +25675,7 @@ function mbMotel() {
   return M;
 }
 
-/* Outro Lado: ilhas de realidade quebrada ligadas por pontes, com os quatro elementos e um portal */
+/* Fenda Ômega: ilhas de realidade quebrada ligadas por pontes, com as quatro vertentes e um portal */
 function mbOutroLado() {
   const B = mbNovo(40, 32, "V");
   const ilha = (x0, y0, x1, y1, k) => {
@@ -24786,44 +25688,44 @@ function mbOutroLado() {
   // centro: o portal
   ilha(15, 12, 24, 20, "R");
   B.obj("portal", 19.5, 16, { lr: 1 });
-  B.obj("monolito", 16.5, 13.5);
-  B.obj("monolito", 22.5, 13.5);
-  B.obj("monolito", 16.5, 18.5);
-  B.obj("monolito", 22.5, 18.5);
-  // Sangue
+  B.obj("vx_caixa_rad", 16.5, 13.5);
+  B.obj("vx_caixa_rad", 22.5, 13.5);
+  B.obj("vx_caixa_rad", 16.5, 18.5);
+  B.obj("vx_caixa_rad", 22.5, 18.5);
+  // Vida
   ilha(2, 2, 12, 10, "Z");
   B.wall("h", 3, 2, 8, "carne");
   B.wall("v", 2, 3, 6, "carne");
-  B.obj("circ_sangue", 7, 6);
+  B.obj("vx_radianita", 7, 6, { v: 2, e: 2 });
   B.obj("raizes", 4, 8);
   B.obj("raizes", 10, 4);
   B.obj("casulo", 11, 8.5);
   B.obj("sangue", 8.5, 9);
   B.obj("luzverm", 7, 6, { lr: 1.2 });
-  // Morte
+  // Sombra
   ilha(27, 2, 37, 10, "X");
   B.wall("h", 28, 2, 8, "morte");
   B.wall("v", 38, 3, 6, "morte");
-  B.obj("circ_morte", 32, 6);
+  B.obj("vx_radianita", 32, 6, { v: 4, e: 2 });
   B.obj("ossos", 29, 8.5);
   B.obj("ossos", 35.5, 3.5);
   B.obj("morta", 35, 8.5);
   B.obj("cinzasd", 29.5, 4.5);
   B.obj("luzbranca", 32, 6, { lr: 1.1 });
-  // Conhecimento
+  // Tecnologia
   ilha(2, 22, 12, 30, "Y");
   B.wall("h", 3, 31, 8, "pedra");
-  B.obj("circ_conh", 7, 26);
+  B.obj("vx_terminal", 7, 26);
   B.obj("estantebib", 4.5, 22.6);
-  B.obj("livro", 10.5, 28.5);
-  B.obj("olhos", 3.5, 28.5);
-  B.obj("monolito", 10.5, 23.5);
+  B.obj("vx_drone", 10.5, 28.5);
+  B.obj("vx_camera", 3.5, 28.5);
+  B.obj("vx_terminal", 10.5, 23.5);
   B.obj("luzteto", 7, 26, { lr: 1.2 });
-  // Energia
+  // Fluxo
   ilha(27, 22, 37, 30, "z");
   B.wall("v", 38, 23, 6, "energia");
   B.wall("h", 28, 31, 8, "energia");
-  B.obj("circ_energia", 32, 26);
+  B.obj("vx_radianita", 32, 26, { v: 3, e: 2 });
   B.obj("cristal", 29, 23.5);
   B.obj("cristal", 35.5, 28.5);
   B.obj("cristal", 29.5, 29);
@@ -24838,15 +25740,15 @@ function mbOutroLado() {
   B.fill(16, 21, 16, 25, "L");
   B.fill(23, 25, 27, 25, "L");
   B.fill(23, 21, 23, 25, "L");
-  // Medo: o que sobra no meio do nada
+  // Radianita pura: o que sobra no meio do nada
   B.obj("tentaculos", 19.5, 4);
-  B.obj("circ_medo", 19.5, 27.5);
-  B.obj("olhos", 22, 29.5);
-  B.obj("olhos", 17, 25.5);
-  B.txt("Sangue", 7, 9.6, { tam: 0.34, cor: "#e06070" });
-  B.txt("Morte", 32, 9.6, { tam: 0.34, cor: "#b8b8c0" });
-  B.txt("Conhecimento", 7, 29.6, { tam: 0.32, cor: "#e6b43c" });
-  B.txt("Energia", 32, 29.6, { tam: 0.34, cor: "#c08aff" });
+  B.obj("vx_radianita", 19.5, 27.5, { e: 2 });
+  B.obj("vx_orbe", 22, 29.5);
+  B.obj("vx_orbe", 17, 25.5);
+  B.txt("Vida", 7, 9.6, { tam: 0.34, cor: "#3ddc84" });
+  B.txt("Sombra", 32, 9.6, { tam: 0.34, cor: "#9b7bff" });
+  B.txt("Tecnologia", 7, 29.6, { tam: 0.32, cor: "#35d0e8" });
+  B.txt("Fluxo", 32, 29.6, { tam: 0.34, cor: "#ffb23e" });
   const M = B.done();
   M.amb = "noite";
   return M;
@@ -24973,13 +25875,13 @@ const MA_MODELOS = [
     fn: mbBombsite
   },
   {
-    nome: "Base de Operações",
-    desc: "Biblioteca com uma escada secreta até a base: laboratório, reunião, escritório, ritual, refeitório, bar, enfermaria, dormitórios, arsenal, contenção e treino.",
+    nome: "Base do Protocolo",
+    desc: "Biblioteca com uma escada secreta até a base: laboratório, reunião, escritório, laboratório de radianita, refeitório, bar, enfermaria, dormitórios, arsenal, contenção e treino.",
     fn: mbBase
   },
   {
-    nome: "Base de Operações 2 (bunker)",
-    desc: "Galpão de cargas num aeroporto com elevador para um bunker enorme: comando, briefing, arsenal, laboratório, enfermaria, ritual, contenção, interrogatório, treino e alojamento.",
+    nome: "Base do Protocolo 2 (bunker)",
+    desc: "Galpão de cargas num aeroporto com elevador para um bunker enorme: comando, briefing, arsenal, laboratório, enfermaria, contenção de radianita, interrogatório, treino e alojamento.",
     fn: mbBunker
   },
   { nome: "Casa abandonada", desc: "Casa de madeira com janelas quebradas, à noite.", fn: mbCasa },
@@ -25040,12 +25942,308 @@ const MA_MODELOS = [
     fn: mbMotel
   },
   {
-    nome: "Outro Lado",
-    desc: "Ilhas de realidade quebrada sobre o vazio: Sangue, Morte, Conhecimento e Energia em volta de um portal.",
+    nome: "Fenda Ômega",
+    desc: "Ilhas de realidade quebrada entre as duas Terras: Vida, Sombra, Tecnologia e Fluxo em volta de um portal para a Terra Ômega.",
     fn: mbOutroLado
   },
-  { nome: "Clareira do ritual", desc: "Clareira queimada com um círculo de Sangue no meio.", fn: mbClareira }
+  {
+    nome: "Clareira da fenda",
+    desc: "Clareira queimada com uma fenda aberta no meio e radianita brotando em volta.",
+    fn: mbClareira
+  }
 ];
+</script>
+<script>
+"use strict";
+/* Criador de mapas: mapas prontos do Simula VALX (originais, no clima das partidas de VALORANT).
+   Laboratório da Kingdom, bazar com teleportes e doca congelada. Entram logo depois do Bombsite na
+   lista MA_MODELOS. Fica depois de mapa/modelos.js. */
+
+// abre uma passagem de n quadrados numa parede (o = "h" ou "v")
+function vxAbrir(B, o, x, y, n) {
+  for (let i = 0; i < n; i++) B.open(o, o === "h" ? x + i : x, o === "h" ? y : y + i);
+}
+
+/* Laboratório da Kingdom: recepção, corredor, laboratórios, contenção de radianita, servidores e segurança */
+function mbKingdomLab() {
+  const B = mbNovo(40, 28);
+  const R = maRng(71);
+  const st = "metal";
+  // recepção (sul) e corredor central
+  B.room(14, 20, 25, 26, "o", "concreto");
+  B.room(4, 14, 35, 18, "g", st);
+  vxAbrir(B, "h", 18, 20, 4);
+  B.door("h", 19, 27, "portad");
+  B.door("h", 20, 27, "portad");
+  // laboratórios (norte)
+  B.room(4, 2, 13, 12, "a", st);
+  B.room(15, 2, 24, 12, "a", st);
+  B.room(26, 2, 35, 12, "t", st); // contenção de radianita
+  B.door("h", 8, 13, "portam");
+  B.door("h", 19, 13, "portam");
+  B.door("h", 30, 13, "portat");
+  // segurança e servidores (sul, dos lados da recepção)
+  B.room(4, 20, 12, 26, "k", st);
+  B.room(27, 20, 35, 26, "k", st);
+  B.door("h", 8, 20, "portam");
+  B.door("h", 31, 20, "portam");
+  // paredes de vidro nos laboratórios
+  B.wall("h", 5, 13, 2, "vidro");
+  B.wall("h", 16, 13, 2, "vidro");
+  B.wall("h", 22, 13, 2, "vidro");
+  // recepção
+  B.obj("balcaodp", 19.5, 22.6);
+  B.obj("esperacad", 15.8, 25);
+  B.obj("esperacad", 23.6, 25);
+  B.obj("planta", 14.8, 20.8);
+  B.obj("planta", 25.2, 20.8);
+  B.obj("catraca", 19.5, 20.6);
+  B.obj("catraca", 20.5, 20.6);
+  // corredor
+  B.obj("vx_camera", 4.6, 14.6);
+  B.obj("vx_camera", 35.4, 14.6, { r: 180 });
+  B.obj("extintor", 13.5, 14.4);
+  B.obj("vx_caixote", 33, 17.4);
+  // laboratório 1: bancadas e espécime
+  B.obj("bancadal", 6.5, 4);
+  B.obj("bancadal", 11, 4);
+  B.obj("tanque", 6, 9);
+  B.obj("tanque", 8.5, 9, { v: 1 });
+  B.obj("vx_radianita", 11.5, 9.5, { v: 2 });
+  B.obj("papeis", 9, 4.6);
+  // laboratório 2: terminais e drones
+  B.obj("vx_terminal", 19.5, 3);
+  B.obj("vx_terminal", 17, 7, { r: 270 });
+  B.obj("vx_drone", 21.5, 7.5);
+  B.obj("vx_drone", 22.8, 9.5);
+  B.obj("bancadal", 19.5, 10.4);
+  // contenção de radianita
+  B.obj("vx_fenda", 30.5, 6.5, { e: 1.2 });
+  B.obj("vx_barreira", 30.5, 9.8, { e: 1.1 });
+  B.obj("vx_caixa_rad", 27.5, 3.5);
+  B.obj("vx_caixa_rad", 33.5, 3.5);
+  B.obj("vx_radianita", 27.5, 10.5);
+  B.obj("vx_radianita", 33.5, 10.5);
+  B.obj("vx_torreta", 34.4, 11.6, { v: 0 });
+  // segurança
+  B.obj("monitor", 8, 21.2);
+  B.obj("armas", 4.8, 25.4, { r: 90 });
+  B.obj("vx_torreta", 11.4, 25.4, { v: 1 });
+  // servidores
+  for (let i = 0; i < 3; i++) B.obj("servidor", 29 + i * 2.3, 22.3);
+  B.obj("vx_terminal", 31, 25.4, { r: 180 });
+  // luzes
+  for (const [x, y] of [
+    [8.5, 7],
+    [19.5, 7],
+    [12, 16],
+    [27, 16],
+    [19.5, 23]
+  ])
+    B.obj("luzbranca", x, y, { lr: 1 });
+  B.obj("luzazul", 30.5, 7, { lr: 1.2 });
+  B.obj("luzverm", 8, 23, { lr: 0.8 });
+  B.obj("luzazul", 31, 23, { lr: 0.8 });
+  for (let i = 0; i < 6; i++) B.obj("sujeira", 5 + R() * 30, 15 + R() * 3);
+  B.txt("KINGDOM", 19.5, 25.9, { tam: 0.5, cor: "#e0a03c" });
+  B.txt("Laboratório 1", 8.5, 12.6, { tam: 0.32 });
+  B.txt("Laboratório 2", 19.5, 12.6, { tam: 0.32 });
+  B.txt("Contenção", 30.5, 12.6, { tam: 0.32, cor: "#ff4655" });
+  B.txt("Segurança", 8, 26.5, { tam: 0.32 });
+  B.txt("Servidores", 31, 26.5, { tam: 0.32 });
+  const M = B.done();
+  M.amb = "sombrio";
+  return M;
+}
+
+/* Bazar com teleportes: cidade de areia com dois bombsites ligados por teleportadores */
+function mbBazar() {
+  const B = mbNovo(48, 36, "D");
+  const R = maRng(53);
+  const st = "tijolo";
+  // borda do mapa
+  B.wall("h", 0, 0, 48, "pedra");
+  B.wall("h", 0, 36, 48, "pedra");
+  B.wall("v", 0, 0, 36, "pedra");
+  B.wall("v", 48, 0, 36, "pedra");
+  // bombsites (A a oeste, B a leste)
+  B.room(2, 4, 14, 15, "e", st);
+  B.room(33, 4, 45, 15, "e", st);
+  vxAbrir(B, "h", 5, 16, 5); // A: saída para o sul
+  vxAbrir(B, "v", 15, 6, 3); // A: saída para o leste
+  vxAbrir(B, "h", 38, 16, 5);
+  vxAbrir(B, "v", 33, 6, 3);
+  // casas do meio (bloqueiam o centro: sem meio direto, como no mapa dos teleportes)
+  B.room(17, 9, 30, 20, "M", st);
+  B.door("v", 17, 14, "porta");
+  B.door("v", 31, 14, "porta");
+  B.room(17, 23, 23, 28, "k", st);
+  B.room(25, 23, 31, 28, "k", st);
+  B.door("h", 20, 23, "porta");
+  B.door("h", 28, 23, "porta");
+  // mercado coberto (corredor do ataque)
+  B.room(6, 26, 14, 31, "q", st);
+  B.room(34, 26, 42, 31, "q", st);
+  vxAbrir(B, "h", 8, 26, 4);
+  vxAbrir(B, "h", 36, 26, 4);
+  B.door("v", 15, 28, "cortina");
+  B.door("v", 34, 28, "cortina");
+  // teleportes
+  B.obj("vx_teleporte", 4.5, 12.5);
+  B.obj("vx_teleporte", 43.5, 12.5, { v: 1 });
+  B.obj("vx_teleporte", 21, 33, { v: 0 });
+  B.obj("vx_teleporte", 27, 33, { v: 1 });
+  // zonas de plantar
+  B.obj("vx_zona", 9, 8, { v: 0 });
+  B.obj("vx_zona", 39, 8, { v: 1 });
+  // cobertura nos sites
+  B.obj("vx_caixote", 6, 6, { v: 1 });
+  B.obj("vx_caixote", 7, 6, { v: 1 });
+  B.obj("caixotes", 12.5, 12.5);
+  B.obj("vx_sacos", 11, 5);
+  B.obj("vx_caixote", 41, 6, { v: 1 });
+  B.obj("caixotes", 35.5, 12.5);
+  B.obj("vx_sacos", 37, 5);
+  B.obj("barril", 44.3, 5, { v: 0 });
+  // casas
+  B.obj("mesar", 21, 12);
+  B.obj("tapete", 26, 16);
+  B.obj("estante", 28.5, 10);
+  B.obj("cama", 18.5, 18.5);
+  B.obj("caixas", 20, 26);
+  B.obj("caixas", 28.5, 26.5);
+  // mercado
+  for (let i = 0; i < 3; i++) {
+    B.obj("bancada", 8 + i * 2.5, 29.5);
+    B.obj("bancada", 36 + i * 2.5, 29.5);
+  }
+  B.obj("vx_orbe", 24, 21.8);
+  B.obj("vx_radianita", 24, 34.5, { v: 3 });
+  // palmeiras de vaso e areia
+  for (const [x, y] of [
+    [16, 3],
+    [32, 3],
+    [16, 33],
+    [32, 22],
+    [3, 20],
+    [45, 20]
+  ])
+    B.obj("planta", x, y);
+  for (let i = 0; i < 10; i++) B.obj("sujeira", 2 + R() * 44, 2 + R() * 32);
+  B.obj("vx_spawn", 24, 2.5, { v: 1 });
+  B.obj("vx_spawn", 24, 31.5, { v: 0 });
+  B.txt("SITE A", 8.5, 14.6, { tam: 0.6, cor: "#ff4655" });
+  B.txt("SITE B", 39.5, 14.6, { tam: 0.6, cor: "#35d0e8" });
+  B.txt("Teleporte A ↔ meio", 4.5, 10.4, { tam: 0.3 });
+  B.txt("Teleporte B ↔ meio", 43.5, 10.4, { tam: 0.3 });
+  B.txt("Teleportes do ataque", 24, 35.2, { tam: 0.3 });
+  B.txt("Spawn de defesa", 24, 4.6, { tam: 0.36 });
+  B.txt("Spawn de ataque", 24, 30.2, { tam: 0.36 });
+  B.txt("Mercado", 10.5, 31.6, { tam: 0.32 });
+  B.txt("Mercado", 38.5, 31.6, { tam: 0.32 });
+  const M = B.done();
+  M.amb = "sombrio";
+  return M;
+}
+
+/* Doca congelada: porto de gelo com contêineres empilhados, água gelada e dois bombsites */
+function mbDoca() {
+  const B = mbNovo(48, 34, "N");
+  const R = maRng(29);
+  // água gelada a oeste e ao sul
+  B.fill(0, 0, 3, 33, "W");
+  B.fill(4, 0, 4, 33, "w");
+  B.fill(0, 31, 47, 33, "W");
+  B.fill(5, 30, 47, 30, "w");
+  // cais de metal
+  B.fill(5, 2, 9, 29, "t");
+  // Site A: pátio de contêineres (oeste)
+  B.room(11, 2, 22, 13, "K", "metal");
+  vxAbrir(B, "v", 11, 5, 4);
+  vxAbrir(B, "h", 14, 14, 5);
+  vxAbrir(B, "v", 23, 9, 3);
+  // Site B: galpão de pesca (leste)
+  B.room(31, 3, 44, 14, "C", "madeira");
+  B.door("v", 31, 7, "portao");
+  B.door("v", 31, 8, "portao");
+  B.door("h", 37, 15, "portao");
+  B.door("h", 38, 15, "portao");
+  B.door("h", 39, 15, "portao");
+  // cabine do meio
+  B.room(24, 16, 29, 21, "m", "madeira");
+  B.door("h", 26, 16, "porta");
+  B.door("h", 27, 22, "porta");
+  B.wall("v", 24, 18, 2, "janela");
+  B.wall("v", 30, 18, 2, "janela");
+  // contêineres
+  B.obj("conteiner", 14, 4.5, { v: 1 });
+  B.obj("conteiner", 19.5, 4.5, { v: 0 });
+  B.obj("conteiner", 13.5, 11, { v: 2, r: 90 });
+  B.obj("conteiner", 26, 6, { v: 1, r: 90 });
+  B.obj("conteiner", 13, 24, { v: 0 });
+  B.obj("conteiner", 18, 27, { v: 2 });
+  B.obj("conteiner", 36, 21, { v: 1 });
+  B.obj("conteiner", 42, 25, { v: 0, r: 90 });
+  B.obj("vx_caixote", 20, 11.5, { v: 0 });
+  B.obj("vx_caixote", 21, 11.5, { v: 0 });
+  B.obj("vx_sacos", 20.5, 8.5);
+  // galpão
+  B.obj("rede", 34, 5);
+  B.obj("barco", 40, 11, { r: 90 });
+  B.obj("caixotes", 33, 12.5);
+  B.obj("prateleira", 42.8, 5, { r: 90 });
+  B.obj("vx_caixote", 41.5, 7.5, { v: 2 });
+  // zonas de plantar
+  B.obj("vx_zona", 17, 8, { v: 0 });
+  B.obj("vx_zona", 35.5, 8, { v: 1 });
+  // cais e porto
+  B.obj("cabeco", 6, 6);
+  B.obj("cabeco", 6, 16);
+  B.obj("cabeco", 6, 26);
+  B.obj("boia", 2, 12);
+  B.obj("empilhadeira", 28, 26);
+  B.obj("vx_terminal", 27, 19);
+  B.obj("vx_orbe", 22, 18);
+  B.obj("vx_radianita", 45, 29, { v: 1 });
+  for (let i = 0; i < 8; i++) B.obj("sujeira", 10 + R() * 36, 2 + R() * 27);
+  for (const [x, y] of [
+    [16.5, 8],
+    [37.5, 8],
+    [26.5, 18.5],
+    [8, 20],
+    [30, 27]
+  ])
+    B.obj("luzbranca", x, y, { lr: 1.1 });
+  B.obj("vx_spawn", 46, 18, { v: 1, r: 90 });
+  B.obj("vx_spawn", 26.5, 28, { v: 0 });
+  B.txt("SITE A", 16.5, 13.4, { tam: 0.6, cor: "#ff4655" });
+  B.txt("SITE B", 37.5, 14.4, { tam: 0.6, cor: "#35d0e8" });
+  B.txt("Cais", 7, 29, { tam: 0.36 });
+  B.txt("Cabine", 26.5, 21.5, { tam: 0.32 });
+  const M = B.done();
+  M.amb = "noite";
+  return M;
+}
+
+MA_MODELOS.splice(
+  2,
+  0,
+  {
+    nome: "Laboratório da Kingdom",
+    desc: "Recepção, corredor, dois laboratórios, contenção de radianita com barreira, sala de segurança e servidores.",
+    fn: mbKingdomLab
+  },
+  {
+    nome: "Bazar com teleportes",
+    desc: "Cidade de areia com Site A e Site B nas pontas, casas no meio e teleportadores ligando os sites ao meio.",
+    fn: mbBazar
+  },
+  {
+    nome: "Doca congelada",
+    desc: "Porto de gelo com cais de metal, contêineres, galpão de pesca, cabine no meio e dois bombsites.",
+    fn: mbDoca
+  }
+);
 </script>
 <script>
 "use strict";
@@ -25062,7 +26260,7 @@ const DOC_MODELOS = [
     nome: "Relatório de missão",
     desc: "Papel oficial com carimbo de CONFIDENCIAL.",
     campos: [
-      ["org", "Organização", "Protocolo · Divisão de Campo"],
+      ["org", "Organização", "Protocolo VALORANT · Divisão de Campo"],
       ["numero", "Número", "Nº 0427/26"],
       ["agente", "Agente responsável", ""],
       ["data", "Data", ""],
@@ -25071,11 +26269,63 @@ const DOC_MODELOS = [
     img: true
   },
   {
+    id: "dossie",
+    nome: "Dossiê de agente",
+    desc: "Ficha do Protocolo sobre um agente ou alvo: foto, codinome, função, Terra de origem e nível de ameaça.",
+    campos: [
+      ["codinome", "Codinome", ""],
+      ["nomereal", "Nome real", ""],
+      ["funcao", "Função", "Duelista"],
+      ["terra", "Terra de origem", "Terra Alpha"],
+      ["ameaca", "Nível de ameaça", "Médio"],
+      ["situacao", "Situação", "Ativo"]
+    ],
+    img: true
+  },
+  {
+    id: "briefing",
+    nome: "Briefing de missão",
+    desc: "Tela tática do Protocolo: operação, local, objetivo, lado da equipe, tempo e ameaças conhecidas.",
+    campos: [
+      ["operacao", "Operação", "Operação Fenda"],
+      ["local", "Local", "Lisboa, Terra Alpha"],
+      ["objetivo", "Objetivo", "Plantar a Spike no Site A"],
+      ["lado", "Lado da equipe", "Ataque"],
+      ["tempo", "Tempo", "10 rodadas"],
+      ["ameacas", "Ameaças conhecidas", ""]
+    ],
+    img: true
+  },
+  {
+    id: "kingdom",
+    nome: "Memorando da Kingdom",
+    desc: "Papel timbrado da Kingdom Corporation, com classificação de sigilo.",
+    campos: [
+      ["setor", "Setor", "Divisão de Pesquisa em Radianita"],
+      ["de", "De", ""],
+      ["para", "Para", ""],
+      ["data", "Data", ""],
+      ["sigilo", "Classificação", "USO INTERNO"]
+    ],
+    img: true
+  },
+  {
+    id: "transmissao",
+    nome: "Transmissão da Terra Ômega",
+    desc: "Sinal interceptado do outro lado da fenda: terminal com chiado e trechos corrompidos.",
+    campos: [
+      ["origem", "Origem do sinal", "Terra Ômega · fenda 7"],
+      ["frequencia", "Frequência", "Ω-441.7"],
+      ["data", "Captado em", ""]
+    ],
+    img: false
+  },
+  {
     id: "carta",
     nome: "Carta à mão",
     desc: "Papel amarelado, letra cursiva.",
     campos: [
-      ["data", "Data / lugar", "São Paulo, 3 de março"],
+      ["data", "Data / lugar", "Lisboa, 3 de março"],
       ["assinatura", "Assinatura", ""]
     ],
     img: false
@@ -25117,7 +26367,7 @@ const DOC_MODELOS = [
     nome: "Laudo médico",
     desc: "Laudo de hospital ou necrópsia.",
     campos: [
-      ["hospital", "Instituição", "Hospital Santa Clara · IML"],
+      ["hospital", "Instituição", "Centro Médico Kingdom · Ala de radianita"],
       ["paciente", "Paciente", ""],
       ["data", "Data", ""],
       ["medico", "Médico(a)", ""],
@@ -25142,8 +26392,12 @@ const DOC_MODELOS = [
   {
     id: "amaldicoado",
     nome: "Arquivo radiante",
-    desc: "Ficha técnica escura sobre radianita, com a cor da vertente.",
-    campos: [["elemento", "Vertente (Vida, Sombra, Tecnologia, Fluxo, Radianita)", "Vida"]],
+    desc: "Leitura de um scanner de radianita: amostra, vertente, nível de instabilidade e anotações, na cor da vertente.",
+    campos: [
+      ["elemento", "Vertente (Vida, Sombra, Tecnologia, Fluxo, Radianita)", "Radianita"],
+      ["amostra", "Amostra", "Fragmento RX-12"],
+      ["instab", "Instabilidade (0 a 100)", "64"]
+    ],
     img: false
   },
   {
@@ -25223,7 +26477,7 @@ const TARJA_ESTILOS = {
   pixel: "Pixelado",
   corrompido: "Texto corrompido",
   estatica: "Chiado (inaudível)",
-  simbolos: "Símbolos que se mexem"
+  simbolos: "Glifos da fenda"
 };
 const TJ_OFICIAL = ["censura", "corretivo", "rasgado", "sangue", "queimado", "borrado"];
 const TJ_MAO = ["rabisco", "rasgado", "sangue", "borrado", "queimado"];
@@ -25239,7 +26493,11 @@ const DOC_TARJAS = {
   bilhete: ["rasgado", "rabisco", "sangue", "borrado", "queimado"],
   jornal: ["rasgado", "censura", "borrado", "sangue", "queimado"],
   cartaz: ["rasgado", "rabisco", "borrado", "sangue", "queimado"],
-  amaldicoado: ["simbolos", "sangue", "queimado"],
+  amaldicoado: ["corrompido", "simbolos", "censura"],
+  dossie: ["censura", "corretivo", "rasgado", "sangue", "queimado"],
+  briefing: ["corrompido", "pixel", "censura"],
+  kingdom: ["censura", "corretivo", "rasgado", "queimado", "borrado"],
+  transmissao: ["estatica", "corrompido", "simbolos"],
   celular: ["apagada", "pixel", "corrompido"],
   email: ["corrompido", "censura", "pixel"],
   audio: ["estatica", "corrompido"]
@@ -25460,8 +26718,58 @@ function docHtml(d, { mestre = false } = {}) {
     ${d.audio ? `<audio controls preload="metadata" src="${esc(d.audio)}"></audio>` : `<div class="a-vazio">Grave, suba ou cole o link do áudio</div>`}</div>
     ${temTxt ? `<div class="a-trans"><span class="f-vl">Transcrição</span><div class="d-txt">${txt}</div></div>` : ""}`;
   } else if (M.id === "amaldicoado") {
-    const cor = DOC_ELCOR[c.elemento] || DOC_ELCOR.Vida;
-    body = `<div class="sig" style="--el:${cor}"></div>${tit ? `<h2 style="color:${cor}">${tit}</h2>` : ""}<div class="d-txt" style="--el:${cor}">${txt}</div><div class="sig b" style="--el:${cor}"></div>`;
+    // leitura do scanner de radianita, na cor da vertente
+    const cor = DOC_ELCOR[c.elemento] || DOC_ELCOR.Radianita;
+    const inst = Math.max(0, Math.min(100, parseInt(c.instab, 10) || 0));
+    const Rs = maRng((c.amostra || "x").length * 17 + inst);
+    const onda = Array.from(
+      { length: 36 },
+      () => `<i style="height:${Math.round(15 + Rs() * 85)}%"></i>`
+    ).join("");
+    body = `<div class="rx-top" style="--el:${cor}"><span>SCANNER DE RADIANITA</span><span>${v("amostra")}</span></div>
+    <div class="rx-grid" style="--el:${cor}"><div><span class="rx-l">Vertente</span><b>${v("elemento") || "Radianita"}</b></div><div><span class="rx-l">Instabilidade</span><b>${inst}%</b><div class="rx-bar"><i style="width:${inst}%"></i></div></div></div>
+    <div class="rx-onda" style="--el:${cor}">${onda}</div>${tit ? `<h2 style="color:${cor}">${tit}</h2>` : ""}<div class="d-txt" style="--el:${cor}">${txt}</div>${img}`;
+  } else if (M.id === "dossie") {
+    body = `<div class="ds-top"><span class="ds-logo">V</span><span>PROTOCOLO VALORANT · ARQUIVO DE AGENTES</span></div>
+    <div class="ds-grid"><div class="ds-foto">${d.img ? `<img src="${d.img}" alt="">` : `<span>SEM FOTO</span>`}</div><div>
+    <div class="ds-cod">${v("codinome") || tit || "Codinome"}</div>${c.nomereal ? `<div class="ds-nome">${v("nomereal")}</div>` : ""}
+    <table class="d-tab">${[
+      ["Função", "funcao"],
+      ["Origem", "terra"],
+      ["Ameaça", "ameaca"],
+      ["Situação", "situacao"]
+    ]
+      .filter(([, k]) => c[k])
+      .map(([n, k]) => `<tr><th>${n}</th><td>${v(k)}</td></tr>`)
+      .join(
+        ""
+      )}</table></div></div>${tit && c.codinome ? `<h2>${tit}</h2>` : ""}<div class="d-txt">${txt}</div>`;
+  } else if (M.id === "briefing") {
+    body = `<div class="bf-top"><span>BRIEFING · PROTOCOLO</span><span>${v("lado") ? "LADO: " + v("lado").toUpperCase() : ""}</span></div>
+    <div class="bf-op">${v("operacao") || tit || "Operação"}</div>${tit && c.operacao ? `<h2>${tit}</h2>` : ""}
+    <div class="bf-grid">${[
+      ["Local", "local"],
+      ["Objetivo", "objetivo"],
+      ["Tempo", "tempo"],
+      ["Ameaças", "ameacas"]
+    ]
+      .filter(([, k]) => c[k])
+      .map(([n, k]) => `<div><span>${n}</span><b>${v(k)}</b></div>`)
+      .join("")}</div>${img}<div class="d-txt">${txt}</div><div class="bf-fim">BOA SORTE, AGENTES.</div>`;
+  } else if (M.id === "kingdom") {
+    body = `<div class="kg-top"><span class="kg-logo">KINGDOM</span><span class="kg-set">${v("setor")}</span></div>${c.sigilo ? `<div class="kg-sig">${v("sigilo")}</div>` : ""}
+    <table class="e-cab">${[
+      ["De", "de"],
+      ["Para", "para"],
+      ["Data", "data"]
+    ]
+      .filter(([, k]) => c[k])
+      .map(([n, k]) => `<tr><th>${n}:</th><td>${v(k)}</td></tr>`)
+      .join(
+        ""
+      )}</table>${tit ? `<h2>${tit}</h2>` : ""}${img}<div class="d-txt">${txt}</div><div class="kg-rod">Kingdom Corporation · Energia para um mundo melhor</div>`;
+  } else if (M.id === "transmissao") {
+    body = `<div class="tx-top"><span>◉ SINAL INTERCEPTADO</span><span>${v("frequencia")}</span></div><div class="tx-meta">${v("origem")}${c.data ? " · " + v("data") : ""}</div>${tit ? `<h2>&gt; ${tit}</h2>` : ""}<div class="d-txt">${txt}</div><div class="tx-fim">&gt; FIM DA TRANSMISSÃO_</div>`;
   } else if (M.id === "foto") {
     const temTxt = partes.some(p => (p.t || "").trim());
     body = `<div class="f-foto">${d.img ? `<img src="${d.img}" alt="${tit}">` : `<div class="f-vazia">Suba a imagem da foto</div>`}${c.data ? `<span class="f-data">${v("data")}</span>` : ""}</div>${tit ? `<div class="f-leg">${tit}</div>` : ""}${temTxt ? `<div class="f-verso"><span class="f-vl">Anotado no verso</span><div class="d-txt">${txt}</div></div>` : ""}`;
@@ -26094,7 +27402,7 @@ const AJUDA = {
       ],
       [
         "Criador de mapas",
-        "Comece de um mapa pronto (Base de Operações, bunker, casa, rua, floresta, cemitério, escola, hospital, delegacia, mansão, motel, Fenda…) ou em branco. Ferramentas: <b>Sala</b> (arraste um retângulo e já sai com piso e paredes), <b>Piso</b>, <b>Balde</b>, <b>Parede</b>, <b>Porta</b>, <b>Objetos</b> (tem busca), <b>Texto</b> e <b>Borracha</b>. Ctrl+Z desfaz; R gira; Delete apaga. No fim, <b>Usar como cena</b>. Em Cenas, <b>Copiar p/ outra mesa</b> leva a cena ou o mapa para outra mesa sua."
+        "Comece de um mapa pronto (Bombsite, Laboratório da Kingdom, Bazar com teleportes, Doca congelada, Base do Protocolo, bunker, rua, galpão, hospital, Fenda Ômega…) ou em branco. Ferramentas: <b>Sala</b> (arraste um retângulo e já sai com piso e paredes), <b>Piso</b>, <b>Balde</b>, <b>Parede</b>, <b>Porta</b>, <b>Objetos</b> (tem busca), <b>Texto</b> e <b>Borracha</b>. Ctrl+Z desfaz; R gira; Delete apaga. No fim, <b>Usar como cena</b>. Em Cenas, <b>Copiar p/ outra mesa</b> leva a cena ou o mapa para outra mesa sua."
       ],
       [
         "Portas que abrem e fecham",
@@ -29140,7 +30448,7 @@ async function galeriaArtes() {
    <p class="muted small" style="margin:0">Suba uma imagem por criatura. Ela vira o token sempre que a criatura entrar em cena, inclusive nas que já estão no mapa. PNG sem fundo fica recortado no mapa.</p>
    <div class="tabs2" id="gbTipo"><button type="button" data-gbtipo="cri">Criaturas</button><button type="button" data-gbtipo="pes">Pessoas e animais</button></div>
    <div class="row" style="flex-wrap:nowrap"><input type="search" id="gbQ" placeholder="Buscar"><button class="btn sm" id="gbVarias" style="white-space:nowrap">Subir várias</button></div>
-   <p class="muted small" style="margin:0"><b>Subir várias:</b> escolha várias imagens de uma vez; cada uma vai para a criatura com o mesmo nome do arquivo (ex.: <code>zumbi-de-sangue.webp</code> ou <code>Zumbi de Vida.png</code>).</p>
+   <p class="muted small" style="margin:0"><b>Subir várias:</b> escolha várias imagens de uma vez; cada uma vai para a criatura com o mesmo nome do arquivo (ex.: <code>radivoro-alfa.webp</code> ou <code>Radívoro Alfa.png</code>).</p>
    <p class="muted small" style="margin:0">As artes que você sobe ficam guardadas na sua conta e entram sozinhas em <b>todas as mesas em que você é mestre</b>. <button class="btn sm ghost" id="gbConta">Guardar as artes desta mesa como padrão</button></p><div class="gb-grid" id="gbGrid"></div></div></div>`;
   $("#gbX").onclick = () => (h.innerHTML = "");
   $("#gbQ").oninput = galeriaRender;
@@ -31063,7 +32371,7 @@ async function trocarEscolha(f, id, campo, valor) {
 /* Versão do site e aviso de versão nova. */
 // prettier-ignore
 // (sem espaços de propósito: versões antigas do site procuram exatamente este formato)
-const VERSAO_SITE="07/12 13h2353";
+const VERSAO_SITE="07/12 13h3440";
 /* Avisa quando sai uma versão nova do site (o navegador às vezes guarda a antiga) */
 (() => {
   let avisou = false;
@@ -34008,7 +35316,9 @@ const MIS_PONTOS = [
   { id: "sinais", nome: "Analisar os rastros de radianita", per: "Ciência Radiante", doc: "amaldicoado" },
   { id: "rastros", nome: "Procurar rastros por perto", per: "Percepção", doc: "bilhete" },
   { id: "jornal", nome: "Ler as notícias da cidade", per: "Atualidades", doc: "jornal" },
-  { id: "corpo", nome: "Examinar o laudo do último ferido", per: "Medicina", doc: "laudo" }
+  { id: "corpo", nome: "Examinar o laudo do último ferido", per: "Medicina", doc: "laudo" },
+  { id: "kingdom", nome: "Invadir o sistema da Kingdom", per: "Tecnologia", doc: "kingdom" },
+  { id: "sinal", nome: "Rastrear um sinal da Terra Ômega", per: "Comunicação", doc: "transmissao" }
 ];
 const MIS_PISTAS = ["causa", "onde", "quem"];
 const pickR = (l, R) => l[Math.floor(R() * l.length)];
@@ -34262,8 +35572,19 @@ async function missaoResultado(passou, per, nome, modeloDoc, extra = "") {
         modeloDoc === "jornal"
           ? { jornal: `Gazeta de ${m.cidade}`, sub: "Moradores pedem explicações" }
           : modeloDoc === "amaldicoado"
-            ? { elemento: m.el }
-            : {},
+            ? {
+                elemento: m.el,
+                amostra: `Amostra de ${m.cidade.split(",")[0]}`,
+                instab: String(40 + Math.floor(Math.random() * 55))
+              }
+            : modeloDoc === "kingdom"
+              ? { setor: "Segurança da Informação", sigilo: "CONFIDENCIAL", data: "hoje" }
+              : modeloDoc === "transmissao"
+                ? {
+                    origem: "Terra Ômega · fenda sem registro",
+                    frequencia: "Ω-" + (300 + Math.floor(Math.random() * 600)) + ".1"
+                  }
+                : {},
         texto
       );
   } else {
