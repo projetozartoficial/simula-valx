@@ -167,7 +167,7 @@ function showLobby() {
             .sort((x, y) => (y.ts || 0) - (x.ts || 0))
             .map(
               c =>
-                `<div class="mesa-card pchar"><button class="pc-open" data-meu="${esc(c.id)}">${c.foto ? `<img class="avatar" src="${c.foto}" alt="" style="width:52px;height:52px;object-fit:cover">` : `<div class="avatar ph" style="width:52px;height:52px">${esc((c.nome || "?").charAt(0).toUpperCase())}</div>`}<div style="min-width:0;text-align:left"><b>${esc(c.nome)}</b><div class="muted small">${esc(c.classe)}${c.trilha ? " · " + esc(c.trilha) : ""} · NR ${c.nex}%</div><div class="muted small">Mesa: ${esc(c.mesaNome || c.mesaId)}</div></div></button><span class="row" style="gap:6px"><button class="btn sm ghost" data-copiar="${esc(c.id)}">Levar para outra mesa</button><button class="btn sm ghost" data-tirarmeu="${esc(c.id)}" title="Tira só desta lista; a ficha continua na mesa">Tirar da lista</button></span></div>`
+                `<div class="mesa-card pchar"><button class="pc-open" data-meu="${esc(c.id)}">${c.foto ? `<img class="avatar" src="${escUrl(c.foto)}" alt="" style="width:52px;height:52px;object-fit:cover">` : `<div class="avatar ph" style="width:52px;height:52px">${esc((c.nome || "?").charAt(0).toUpperCase())}</div>`}<div style="min-width:0;text-align:left"><b>${esc(c.nome)}</b><div class="muted small">${esc(c.classe)}${c.trilha ? " · " + esc(c.trilha) : ""} · NR ${c.nex}%</div><div class="muted small">Mesa: ${esc(c.mesaNome || c.mesaId)}</div></div></button><span class="row" style="gap:6px"><button class="btn sm ghost" data-copiar="${esc(c.id)}">Levar para outra mesa</button><button class="btn sm ghost" data-tirarmeu="${esc(c.id)}" title="Tira só desta lista; a ficha continua na mesa">Tirar da lista</button></span></div>`
             )
             .join("")}</div>`
         : (S.solos || []).length
@@ -228,8 +228,8 @@ function showLobby() {
     if (!nome) return;
     const acesso = $("#acMesa").value,
       senha = $("#snMesa").value.trim();
-    if (acesso === "senha" && senha.length < 3) {
-      toast("Escolha uma senha com pelo menos 3 caracteres.");
+    if (acesso === "senha" && senha.length < 6) {
+      toast("Escolha uma senha com pelo menos 6 caracteres.");
       return;
     }
     try {

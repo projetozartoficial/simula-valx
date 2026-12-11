@@ -3,6 +3,9 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <!-- Segurança: só rodam os scripts do próprio site (pelo hash, que o build.sh calcula) e os do
+         Firebase, do login do Google e do YouTube. Script colado num campo de texto não roda. -->
+    <meta http-equiv="Content-Security-Policy" content="script-src 'sha256-+7lxGx3BtR76iDFn6m4pUHHry93fojJYOsHm3eyJ+IU=' 'sha256-+EZXHXB2WYrnjgIgKJPXjYfw+Z/ON1HfALoqFCQ1J2Y=' 'sha256-+b2JGYv5RuLd2eEz/FwYDB1OetoPTct9bRVNFNbvnow=' 'sha256-/gJZbbag8sZmbtvmNr0oAJwOIeTfXI+3zwHSITTGWpY=' 'sha256-0YSmD8ByxoO5M60rtP7VAVb+YzjomJgRN8VwnitHPTU=' 'sha256-0xk0h8Jhq8R4Pu7hZMdbXb8aWFyUH0iNKFwB+cbBrlo=' 'sha256-1Aynsn3h66A/v+s7IpKCQKpq16CoJeIKMTPcMjeOmu8=' 'sha256-1Rxn4yuGrQdUzLtSo2PWO5GBnkeNjyVPw0tDd3/W6f4=' 'sha256-2hmosblhCByQ0NLT99jgZUhi/Vww+gmoMRcDBr4HQN4=' 'sha256-2rTFysaFLlYWi+hJeWpEfiO07ZBkcd6RxuTwHVEBtI8=' 'sha256-3BHBFdG+MLNsv+phkVJRrOSd6pm+L9Hfjni2Czj8Umw=' 'sha256-4MomoWMrWqV1eaVX4AaicFC2F0EGtNLOdTISvtSDdA8=' 'sha256-4NiG/cWIoijXNPL5XfUHkxFFJXLuVZieGow98+QMNLQ=' 'sha256-517d5tpr4O/bDNGNMEFclSP2mcB2MFCF/g44ysXVWu8=' 'sha256-5bZjAgqP2F8RoaCEUgt6Gl2efvjp0LfTmpOGiIAiOiw=' 'sha256-5jBMtaYWep56U4pqt1qtFPbrxiXX7b7GL6fYnKxL12s=' 'sha256-6+x0+ETqdRXrJPz1OeSCFFH6vjAKeL8JnV2SQmc92IQ=' 'sha256-8ONsWaN4eaePalxdrJY1ABBtsecVffcsVsaECcsGjQY=' 'sha256-9OCHfJ1E/tCuSJi9DNBiR8/sbkTDnffsEfwAZsE2IBQ=' 'sha256-AFmbUIESQ8CZNnqQ/h8rF/kS0rtmiKUzyjIW7efdUrk=' 'sha256-AIvKm2zVzC8QUNfBOLAIT03SmguhaLyGoXRX2bnChoA=' 'sha256-B6YaGOhse3Tj8vxhq60Il/Dno5DPNgtr1fZufAvcnrY=' 'sha256-BcwSxT2nbaikMIangKixJc6MZih8ii2MDWl3fv1Pddg=' 'sha256-CjVNj7kVkT2Y9RglR1Xx6DWVjD707PoRyRNguTxoeMg=' 'sha256-D1SQkrq0Wi2NEpiAFyu1bj2IktFZ0A0XmznoPNkdkSM=' 'sha256-DSXjKdWxeu8zwndC0Vcsc+mmT8kwZ3XfeYkuPO3E3Gg=' 'sha256-L7FktApne+mVpVPOMYO35aOJUnkHm39u5YY1vFR1qv0=' 'sha256-M0I9vUazM4d2jReoEhfUn3fdbhsaKVKxIJEp5jvYqos=' 'sha256-M4A4F8a6UAvHTl/WjNtbq7AtHXvp2iejsp7GGV06ejk=' 'sha256-MoV6DfNBQQ2VHgds3EtXEkNr/xnHIXNkJaxziupQFEc=' 'sha256-NO8XAE82ye36SArJ3qWNDdcnFSDqRXTuM/VIeiAr54s=' 'sha256-O570TCWtI9oRm3yfMuzZ292Ytmb2Be5H26qzLoDPpiQ=' 'sha256-OQLp0v3TV6W5q3fIrFYNfDR1jETK7EPzZJZ0oj8kwnk=' 'sha256-P+UeAzfYRCgaJ2xDqAHy/DKls9lW0Lah7ILA06hiHV0=' 'sha256-PHaqkYCCsfM/7s7I/hGCX0dd1D7xSUEqt/263huZ5mc=' 'sha256-PcqSy26ZgwbzOk3LHyHlEEi9EOxQFUg5ydQhnvlyKc4=' 'sha256-Q7CTG2NCFqzcSNJTfMZqmEldMkbLtrPaWVfp6ea/L9w=' 'sha256-Qpu/Qgj+P8/LCssDQv6CE1dTDgZ4VTn/ftu6K+3uYOA=' 'sha256-Txo5/GNTxfHifmlSQ+1Y/fPjIrYJF+hWTiSutj5sIaU=' 'sha256-V8elGCxqFtJEjIAsShDq0uc6frAfijXJtXcCpvvc8bc=' 'sha256-VUkoDi1TXNfWWYv5Lz/wcQ5eJWe00aJn8+2IKjId/nE=' 'sha256-WGSNqQ0vYy4UsqkMMav74x7zb/z6Nr+k+oq2WFrB+NQ=' 'sha256-WgHwyyb/JReJFkmsCiLZabp1IGGVIb3rCm+n9FINlGA=' 'sha256-WmxIcil8uEfZeRX7DHZ7kahMXPyyynoCcu2CAW4LfkQ=' 'sha256-X2naO4FPbdIB2CF8LZKGiTkKgY4sHPK54+6T3gqCBFY=' 'sha256-XsIFZ/Nr+JkIJotqyUCr6W8EriOepbe7jss6OZ+OTDg=' 'sha256-dun+F8TvLnjRDzgssHP0C2plOiwnnOAoyKUJGXjstTo=' 'sha256-gNcm6WIGc7um/t03kZdhtQeJ0RrpkQbmamgFaesVn9E=' 'sha256-gPAB+Yd8UeHIPsXvVrcrFGn+FJfomCPNX2wJKA7teTk=' 'sha256-gi3ItOy47UM9LvLzBxieLw4Qjncghuz8Xfy0PNGq7cU=' 'sha256-jFBtaE9+WuahC/AdcEaePuQaQ1NMtcqt2VfYo9HkWwM=' 'sha256-jr19kFin68I8Wmyjm0HlnKHra5yM9lZTs19aI/BA8nU=' 'sha256-klRJP7xgiskPMaR89apsK0xQ/bPyuGJcohalV9Pbyv8=' 'sha256-koIkE/AwdpKDrMIqq0kPwnxOF9SmCd9LEf3E42FJ8xc=' 'sha256-lFvJ49uJ5/DXYFr6Fpn9LDFutdWBme25dMmHZ/yfm6g=' 'sha256-lgUeSjdxte8Xb5zj7Qluk9JFrLmieVCaMSn4HL0GuUU=' 'sha256-mE6SawRQVOw/kaWjYG0G2l0j79KLNEoZzKOD6skaVlo=' 'sha256-mJCJPb0z9H4KGpEzktBAI+lJFfwXcULVBgeUtZl4PUY=' 'sha256-nIeto4XxcmZxwKMK6xcsopS5jyK+FMWtq2VGoJrTww4=' 'sha256-nMiU8vY1dpX+5OOPKjQQH/h3Aph0h1vDdsp1isor4ic=' 'sha256-oTNgcDqrUH5dYzYO87ecdIzNa1lepsEwhua3DrdQTQM=' 'sha256-q+HMREy98CoV1hwjEG2Z9t+bSIouUq4/xqUlPMsyAa4=' 'sha256-qkvPMtWmLGQqq1Az1KLsvPNDhlBMyYrF4SIm7+Dgh2c=' 'sha256-rHqCpzJOjM9iXG+kDscmCFXVXUWHdCxyLadhwstb4x0=' 'sha256-rK0PG/e+5xtEbXdFVZbB0GpyLlJRl6weAS91Rg+LOOQ=' 'sha256-t+/3ZBJNmHLp5x7dpGyvLe0smsS7Z8hUNwRh56pm1xA=' 'sha256-uH7UVn1Y4UrbJNSzJvzc0JILKfJ+lOfakk44C6x+jLI=' 'sha256-xNFAVL3/K/8IOyTQv04dc6PA47n+6xbfichWYfNm7lE=' 'sha256-yK7W59rwhz8xqiGb4+pKPUqaUmr196tHG+wt9rHobB4=' 'sha256-yKBM7cS7dWdKctep7DBd/vPPD9XyxWjaOTnR0yMKDt0=' 'sha256-zt1VkZg1Oz27xroPsb2lFdZ///w0OT303AXE4pVDiJw=' https://www.gstatic.com https://apis.google.com https://www.google.com https://www.youtube.com https://s.ytimg.com; object-src 'none'; base-uri 'self'; form-action 'self'" />
     <title>Simula VALX</title>
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2212%22 fill=%22%230f1923%22/%3E%3Cpath d=%22M10 12h12l10 26 10-26h12L38 52H26Z%22 fill=%22%23ff4655%22/%3E%3C/svg%3E" />
     <meta
@@ -7359,6 +7362,31 @@ function firebaseDB() {
         e => err && err(e)
       );
     },
+    /* Entrar numa mesa com senha, em dois passos: grava a tentativa (com o contador da mesa) e depois
+       o membro. As regras do Firestore limitam as tentativas (5 s por pessoa, 30 por hora na mesa),
+       conferem a senha da tentativa e não deixam a senha no membro. */
+    async entrarComSenha(id, nome, senha) {
+      const base = "mesas/" + id + "/tentativas/";
+      const agora = firebase.firestore.FieldValue.serverTimestamp();
+      let n = 1,
+        desde = agora;
+      const g = await fs.doc(base + "_mesa").get();
+      if (g.exists) {
+        const d = g.data();
+        const ms = d.desde && d.desde.toMillis ? d.desde.toMillis() : 0;
+        if (Date.now() - ms < 3600e3) {
+          n = (d.n || 0) + 1;
+          desde = d.desde;
+        }
+      }
+      // 1) a tentativa (conta mesmo com a senha errada), junto com o contador da mesa
+      const b = fs.batch();
+      b.set(fs.doc(base + S.uid), { ts: agora, senha });
+      b.set(fs.doc(base + "_mesa"), { ts: agora, n, desde });
+      await b.commit();
+      // 2) o membro: as regras só deixam se a tentativa tiver a senha certa
+      await fs.doc("mesas/" + id + "/membros/" + S.uid).set({ nome, ts: Date.now() });
+    },
     async get(path) {
       const s = await fs.doc(path).get();
       return s.exists ? s.data() : null;
@@ -7486,6 +7514,22 @@ function localDB() {
     async get(path) {
       return clone(docs.get(path) ?? null);
     },
+    // modo de teste: as mesmas travas das regras do Firestore (senha, 5 s por pessoa, 30 por hora na mesa)
+    async entrarComSenha(id, nome, senha) {
+      const base = "mesas/" + id + "/tentativas/";
+      const agora = Date.now();
+      const eu = docs.get(base + S.uid);
+      const g = docs.get(base + "_mesa");
+      const janela = g && agora - g.desde < 3600e3;
+      const n = janela ? g.n + 1 : 1;
+      const sg = docs.get("mesas/" + id + "/segredo/senha");
+      docs.set(base + S.uid, { ts: agora, senha });
+      if ((eu && agora - eu.ts <= 5000) || n > 30) throw { code: "permission-denied", limite: true };
+      docs.set(base + "_mesa", { ts: agora, n, desde: janela ? g.desde : agora });
+      if (!sg || sg.valor !== senha) throw { code: "permission-denied" };
+      docs.set("mesas/" + id + "/membros/" + S.uid, { nome, ts: agora });
+      notify(["mesas/" + id + "/membros/" + S.uid]);
+    },
     async getCol(path) {
       const out = [];
       docs.forEach((v, k) => {
@@ -7606,6 +7650,26 @@ const esc = s =>
     /[&<>"']/g,
     c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]
   );
+/* Segurança: tudo o que vem do banco e entra num atributo passa por aqui, nunca cru.
+   escUrl: endereço de imagem (só data:image, blob:, https: ou caminho do próprio site; o resto some).
+   escCor: cor de CSS (só #hex, rgb()/hsl() com números, var(--x) ou nome simples; o resto vira o padrão).
+   escCls: nome de classe ou id (só letras, números, _ e -).
+   num: número para coordenadas e tamanhos (texto vira 0). */
+function escUrl(u) {
+  u = String(u ?? "").trim();
+  if (!u) return "";
+  const ok =
+    /^data:image\/(png|jpe?g|webp|gif|avif|svg\+xml);base64,[a-z0-9+/=\s]+$/i.test(u) ||
+    /^(https:\/\/|blob:)[^\s"'<>`]+$/i.test(u) ||
+    /^[\w][\w./-]*$/.test(u);
+  return ok ? esc(u) : "";
+}
+function escCor(c, padrao = "#ff4655") {
+  c = String(c ?? "").trim();
+  return /^(#[0-9a-f]{3,8}|(rgb|hsl)a?\([\d\s.,%deg/]+\)|var\(--[\w-]+\)|[a-z]{3,20})$/i.test(c) ? c : padrao;
+}
+const escCls = s => String(s ?? "").replace(/[^\w-]/g, "");
+const num = v => (Number.isFinite(+v) ? +v : 0);
 function rid(n = 6) {
   const a = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
   let s = "";
@@ -8280,7 +8344,7 @@ function showLobby() {
             .sort((x, y) => (y.ts || 0) - (x.ts || 0))
             .map(
               c =>
-                `<div class="mesa-card pchar"><button class="pc-open" data-meu="${esc(c.id)}">${c.foto ? `<img class="avatar" src="${c.foto}" alt="" style="width:52px;height:52px;object-fit:cover">` : `<div class="avatar ph" style="width:52px;height:52px">${esc((c.nome || "?").charAt(0).toUpperCase())}</div>`}<div style="min-width:0;text-align:left"><b>${esc(c.nome)}</b><div class="muted small">${esc(c.classe)}${c.trilha ? " · " + esc(c.trilha) : ""} · NR ${c.nex}%</div><div class="muted small">Mesa: ${esc(c.mesaNome || c.mesaId)}</div></div></button><span class="row" style="gap:6px"><button class="btn sm ghost" data-copiar="${esc(c.id)}">Levar para outra mesa</button><button class="btn sm ghost" data-tirarmeu="${esc(c.id)}" title="Tira só desta lista; a ficha continua na mesa">Tirar da lista</button></span></div>`
+                `<div class="mesa-card pchar"><button class="pc-open" data-meu="${esc(c.id)}">${c.foto ? `<img class="avatar" src="${escUrl(c.foto)}" alt="" style="width:52px;height:52px;object-fit:cover">` : `<div class="avatar ph" style="width:52px;height:52px">${esc((c.nome || "?").charAt(0).toUpperCase())}</div>`}<div style="min-width:0;text-align:left"><b>${esc(c.nome)}</b><div class="muted small">${esc(c.classe)}${c.trilha ? " · " + esc(c.trilha) : ""} · NR ${c.nex}%</div><div class="muted small">Mesa: ${esc(c.mesaNome || c.mesaId)}</div></div></button><span class="row" style="gap:6px"><button class="btn sm ghost" data-copiar="${esc(c.id)}">Levar para outra mesa</button><button class="btn sm ghost" data-tirarmeu="${esc(c.id)}" title="Tira só desta lista; a ficha continua na mesa">Tirar da lista</button></span></div>`
             )
             .join("")}</div>`
         : (S.solos || []).length
@@ -8341,8 +8405,8 @@ function showLobby() {
     if (!nome) return;
     const acesso = $("#acMesa").value,
       senha = $("#snMesa").value.trim();
-    if (acesso === "senha" && senha.length < 3) {
-      toast("Escolha uma senha com pelo menos 3 caracteres.");
+    if (acesso === "senha" && senha.length < 6) {
+      toast("Escolha uma senha com pelo menos 6 caracteres.");
       return;
     }
     try {
@@ -8551,6 +8615,7 @@ function telaPorta(html) {
   const L = $("#lobby");
   L.hidden = false;
   L.innerHTML = `<div class="lwrap"><div class="row between"><button class="brand" id="pVolta" style="background:none;border:0;color:inherit;padding:0">${I.logo()}<div>Simula VALX</div></button></div><div class="porta box stack">${html}</div></div>`;
+  L.querySelectorAll("[data-voltar]").forEach(b => (b.onclick = () => (location.hash = "")));
   $("#pVolta").onclick = () => {
     location.hash = "";
   };
@@ -8573,7 +8638,7 @@ async function enterMesa(id) {
   if (S.gate !== id) return;
   if (!porta) {
     telaPorta(
-      `<h2>Mesa não encontrada</h2><p class="muted" style="margin:0">Confira o código ${esc(id)} ou peça o link de novo para o mestre.</p><button class="btn" onclick="location.hash=''">Voltar</button>`
+      `<h2>Mesa não encontrada</h2><p class="muted" style="margin:0">Confira o código ${esc(id)} ou peça o link de novo para o mestre.</p><button class="btn" data-voltar>Voltar</button>`
     );
     return;
   }
@@ -8588,7 +8653,7 @@ async function enterMesa(id) {
   if (S.gate !== id) return;
   if (bloq) {
     telaPorta(
-      `<h2>${esc(porta.nome)}</h2><p class="muted" style="margin:0">Você não tem acesso a esta mesa. Fale com o mestre.</p><button class="btn" onclick="location.hash=''">Voltar</button>`
+      `<h2>${esc(porta.nome)}</h2><p class="muted" style="margin:0">Você não tem acesso a esta mesa. Fale com o mestre.</p><button class="btn" data-voltar>Voltar</button>`
     );
     return;
   }
@@ -8600,7 +8665,7 @@ async function enterMesa(id) {
       if (S.gate === id) return startMesa(id);
     } catch (e) {}
   }
-  telaPorta(`${porta.capa ? `<img class="porta-capa" src="${porta.capa}" alt="">` : ""}<span class="label">Mesa ${esc(id)}</span><h2>${esc(porta.nome)}</h2>${porta.desc ? `<p class="muted" style="margin:0">${esc(porta.desc)}</p>` : ""}
+  telaPorta(`${porta.capa ? `<img class="porta-capa" src="${escUrl(porta.capa)}" alt="">` : ""}<span class="label">Mesa ${esc(id)}</span><h2>${esc(porta.nome)}</h2>${porta.desc ? `<p class="muted" style="margin:0">${esc(porta.desc)}</p>` : ""}
     <form class="stack" id="fPorta"><div class="field"><label class="label" for="pNome">Seu nome (o mestre vê)</label><input type="text" id="pNome" maxlength="40" value="${esc(nome0)}" required></div>
     ${ac === "senha" ? `<div class="field"><label class="label" for="pSenha">Senha da mesa</label><input type="text" id="pSenha" maxlength="40" autocomplete="off" required></div>` : ""}
     ${consentimentoHTML("csPorta", "Seu nome serve só para o mestre e os jogadores desta mesa saberem quem você é.")}
@@ -8631,24 +8696,17 @@ async function enterMesa(id) {
         S.gateUnsub = un;
         return;
       }
-      await S.db.set("mesas/" + id + "/membros/" + S.uid, {
-        nome,
-        ts: Date.now(),
-        ...(ac === "senha" ? { senha: $("#pSenha").value.trim() } : {})
-      });
-      if (S.testMode && ac === "senha") {
-        const sg = await S.db.get("mesas/" + id + "/segredo/senha");
-        if (sg && sg.valor !== $("#pSenha").value.trim()) {
-          await S.db.del("mesas/" + id + "/membros/" + S.uid);
-          throw { code: "permission-denied" };
-        }
-      }
-      if (ac === "senha")
-        S.db.set("mesas/" + id + "/membros/" + S.uid, { nome, ts: Date.now() }).catch(() => {}); // não deixa a senha guardada no perfil do jogador
+      // com senha: tentativa (com limite) e depois o membro (nucleo/banco); a senha não fica no membro
+      if (ac === "senha") await S.db.entrarComSenha(id, nome, $("#pSenha").value.trim());
+      else await S.db.set("mesas/" + id + "/membros/" + S.uid, { nome, ts: Date.now() });
       startMesa(id);
     } catch (e) {
       if (e && e.code === "permission-denied")
-        toast(ac === "senha" ? "Senha errada." : "Não foi possível entrar nesta mesa.");
+        toast(
+          ac === "senha"
+            ? "Senha errada, ou muitas tentativas seguidas. Espere alguns segundos e tente de novo."
+            : "Não foi possível entrar nesta mesa."
+        );
       else fail(e);
     }
   };
@@ -9039,7 +9097,7 @@ function renderPanel() {
   const T = {
     ajuda: "Como usar",
     documentos: "Documentos",
-    trilha: "Especialização sonora",
+    trilha: "Trilha sonora",
     cenas: "Cenas",
     tokens: "Tokens",
     agentes: "Agentes",
@@ -9106,13 +9164,13 @@ async function exibir(sid) {
 function cenasHTML() {
   if (!S.isM) {
     const sc = S.cenas.find(c => c.id === (S.mesa && S.mesa.cenaAtiva));
-    return `<p class="muted" style="margin:0">Só o mestre cria e troca as cenas.</p>${sc ? `<div class="scene live">${sc.thumb ? `<img class="th" src="${sc.thumb}" alt="">` : `<div class="th"></div>`}<div><div class="st">Exibindo agora</div><div class="nm">${esc(sc.nome)}</div></div></div>` : `<div class="empty">Nenhuma cena exibida agora.</div>`}`;
+    return `<p class="muted" style="margin:0">Só o mestre cria e troca as cenas.</p>${sc ? `<div class="scene live">${sc.thumb ? `<img class="th" src="${escUrl(sc.thumb)}" alt="">` : `<div class="th"></div>`}<div><div class="st">Exibindo agora</div><div class="nm">${esc(sc.nome)}</div></div></div>` : `<div class="empty">Nenhuma cena exibida agora.</div>`}`;
   }
   const live = S.mesa && S.mesa.cenaAtiva;
   const list = S.cenas
     .map(c => {
       const isL = c.id === live;
-      return `<div class="scene ${isL ? "live" : ""}">${c.thumb ? `<img class="th" src="${c.thumb}" alt="">` : `<div class="th"></div>`}
+      return `<div class="scene ${isL ? "live" : ""}">${c.thumb ? `<img class="th" src="${escUrl(c.thumb)}" alt="">` : `<div class="th"></div>`}
     <div class="stack" style="gap:4px;min-width:0"><div class="st">${isL ? "Exibindo para jogadores" : "Oculta para jogadores"}${S.viewSid === c.id ? " · você está vendo" : ""}</div><div class="nm">${esc(c.nome)}</div>
     <div class="row">${isL ? `<button class="btn sm" data-stop>Parar de exibir</button>` : `<button class="btn sm primary" data-live="${esc(c.id)}">Exibir para jogadores</button>`}${S.viewSid !== c.id ? `<button class="btn sm" data-view="${esc(c.id)}">Ver</button>` : ""}${c.mapaId ? `<button class="btn sm ghost" data-emapa="${esc(c.mapaId)}">Editar mapa</button>` : ""}<button class="btn sm ghost" data-edit="${esc(c.id)}">Editar</button><button class="btn sm ghost" data-scopy="${esc(c.id)}" title="Copiar esta cena para outra mesa sua">Copiar p/ outra mesa</button><button class="btn sm ghost" data-spass="${esc(c.id)}" title="Escadas e elevadores que levam o grupo para outra cena">Passagens${(c.passagens || []).length ? ` (${c.passagens.length})` : ""}</button><button class="btn sm ghost" data-del="${esc(c.id)}" aria-label="Apagar cena">✕</button></div></div></div>`;
     })
@@ -9206,7 +9264,7 @@ async function novaCena() {
   const nome0 = file.name.replace(/\.[^.]+$/, "").slice(0, 50);
   const r = await formBox(
     "Nova cena",
-    `<img src="${img.url}" alt="" style="border-radius:6px;max-height:180px;object-fit:contain;background:var(--bg)">
+    `<img src="${escUrl(img.url)}" alt="" style="border-radius:6px;max-height:180px;object-fit:contain;background:var(--bg)">
     <div class="field"><label class="label" for="cn">Nome da cena</label><input type="text" id="cn" name="nome" value="${esc(nome0)}" maxlength="50" required></div>
     <label class="check"><input type="checkbox" name="grade"> Mostrar grade sobre o mapa</label>
     <label class="check"><input type="checkbox" name="exibir"> Já exibir para os jogadores</label>`,
@@ -9529,7 +9587,7 @@ function tokHP(t) {
 function tokThumb(t) {
   const u = tokUrl(t);
   return u
-    ? `<img src="${u}" alt="" style="${t.forma === "redondo" ? `border-radius:50%;border:2px solid ${t.cor || "#b47dff"};object-fit:cover` : t.forma === "quadrado" ? `border-radius:12px;border:2px solid ${t.cor || "#b47dff"};object-fit:cover;object-position:50% 18%` : ""}">`
+    ? `<img src="${escUrl(u)}" alt="" style="${t.forma === "redondo" ? `border-radius:50%;border:2px solid ${escCor(t.cor, "#b47dff")};object-fit:cover` : t.forma === "quadrado" ? `border-radius:12px;border:2px solid ${escCor(t.cor, "#b47dff")};object-fit:cover;object-position:50% 18%` : ""}">`
     : `<div class="avatar ph">${esc((tokNome(t) || "?").charAt(0))}</div>`;
 }
 // arte de token para ameaças: nível com a cor da vertente e as iniciais
@@ -9572,7 +9630,7 @@ function tokensHTML() {
          : `${!S.viewSid ? `<div class="banner">Abra uma cena para colocar ameaças nela.</div>` : ""}
      <label class="check"><input type="checkbox" id="ameCombate" ${S.ameCombate !== false ? "checked" : ""}> Também colocar no combate (a vida aparece no token)</label>
      <label class="check"><input type="checkbox" id="ameOculto" ${S.ameOculto ? "checked" : ""}> Entrar oculto para os jogadores</label>
-     <div class="cards">${B.map(b => `<div class="tokrow ame el-${esc(String(elDe(b)).split(" ")[0])}"><img src="${(typeof arteDaBase === "function" && arteDaBase(b.n)) || arteThumbEl(b.el)}" alt="" style="width:52px;height:52px;object-fit:contain;border-radius:6px;background:#2a2c2e"><div style="min-width:0"><div style="font-weight:600">${esc(b.n)}${b.hb ? " (homebrew)" : ""}</div><div class="muted small">${esc(b.el || "Pessoa ou animal")} · VD ${b.vd} · PV ${b.pv ?? "?"} · DEF ${b.def}</div></div><button class="btn sm primary" data-ame="${esc(b.n)}" ${S.viewSid ? "" : "disabled"}>Pôr em cena</button></div>`).join("")}</div>`
+     <div class="cards">${B.map(b => `<div class="tokrow ame el-${esc(String(elDe(b)).split(" ")[0])}"><img src="${escUrl((typeof arteDaBase === "function" && arteDaBase(b.n)) || arteThumbEl(b.el))}" alt="" style="width:52px;height:52px;object-fit:contain;border-radius:6px;background:#2a2c2e"><div style="min-width:0"><div style="font-weight:600">${esc(b.n)}${b.hb ? " (homebrew)" : ""}</div><div class="muted small">${esc(b.el || "Pessoa ou animal")} · VD ${b.vd} · PV ${b.pv ?? "?"} · DEF ${b.def}</div></div><button class="btn sm primary" data-ame="${esc(b.n)}" ${S.viewSid ? "" : "disabled"}>Pôr em cena</button></div>`).join("")}</div>`
      }`;
   }
   // jogador: em cena só o que ele enxerga no mapa; na biblioteca só os tokens dele
@@ -9810,7 +9868,7 @@ async function novoToken() {
   const mine = Object.entries(S.fichas).filter(([id, f]) => S.isM || f.dono === S.uid);
   const r = await formBox(
     "Novo token",
-    `<img src="${url}" alt="" style="max-height:120px;object-fit:contain;align-self:center${r0.forma === "redondo" ? ";border-radius:50%" : r0.forma === "quadrado" ? ";border-radius:14px" : ""}">
+    `<img src="${escUrl(url)}" alt="" style="max-height:120px;object-fit:contain;align-self:center${r0.forma === "redondo" ? ";border-radius:50%" : r0.forma === "quadrado" ? ";border-radius:14px" : ""}">
    <div class="field"><label class="label" for="tn">Nome</label><input type="text" id="tn" name="nome" maxlength="40" value="${esc(file.name.replace(/\.[^.]+$/, "").slice(0, 40))}" required></div>
    <div class="field"><label class="label" for="tf">Ligar a uma ficha (mostra a vida no mapa)</label><select id="tf" name="ficha"><option value="">Nenhuma (criatura, NPC, objeto)</option>${mine.map(([id, f]) => `<option value="${esc(id)}">${esc(f.nome)}</option>`).join("")}</select></div>
    ${r0.forma !== "livre" ? `<div class="field"><span class="label">Cor da moldura</span><div class="swatches">${COR_TOKEN.map(c => `<label><input type="radio" name="cor" value="${c}" ${c === corDe(S.uid) ? "checked" : ""}><span style="background:${c}"></span></label>`).join("")}</div></div>` : ""}
@@ -10520,15 +10578,15 @@ function renderBoard() {
         : "";
       const img =
         t.forma === "redondo" || t.forma === "quadrado"
-          ? `<div class="tokr ${t.forma === "quadrado" ? "q" : ""}" style="width:${h}px;height:${h}px;--c:${esc(t.cor || "#b47dff")};border-width:${Math.max(2, Math.round(h / (t.forma === "quadrado" ? 30 : 18)))}px">${u ? `<img src="${u}" alt="">` : `<b style="font-size:${h * 0.45}px">${esc((tokNome(t) || "?").charAt(0))}</b>`}</div>`
-          : `<img src="${u}" alt="" style="height:${h}px">`;
-      return `<div class="tok ${S.sel === tid ? "sel" : ""} ${canMove(t) ? "" : "locked"} ${dim ? "dim" : ""} ${tokenDaVez(t) ? "vez" : ""}" data-tok="${esc(tid)}" style="left:${p.x}px;top:${p.y}px">${img}${hpb}<span class="tn">${esc(tokNome(t))}${t.oculto && S.isM ? " (oculto)" : ""}</span></div>`;
+          ? `<div class="tokr ${t.forma === "quadrado" ? "q" : ""}" style="width:${h}px;height:${h}px;--c:${escCor(t.cor, "#b47dff")};border-width:${Math.max(2, Math.round(h / (t.forma === "quadrado" ? 30 : 18)))}px">${u ? `<img src="${escUrl(u)}" alt="">` : `<b style="font-size:${h * 0.45}px">${esc((tokNome(t) || "?").charAt(0))}</b>`}</div>`
+          : `<img src="${escUrl(u)}" alt="" style="height:${h}px">`;
+      return `<div class="tok ${S.sel === tid ? "sel" : ""} ${canMove(t) ? "" : "locked"} ${dim ? "dim" : ""} ${tokenDaVez(t) ? "vez" : ""}" data-tok="${esc(tid)}" style="left:${num(p.x)}px;top:${num(p.y)}px">${img}${hpb}<span class="tn">${esc(tokNome(t))}${t.oculto && S.isM ? " (oculto)" : ""}</span></div>`;
     })
     .join("");
   const grid =
     sc && sc.grade ? `<div class="grid-ov" style="background-size:${base}px ${base}px"></div>` : "";
   if (first) {
-    vp.innerHTML = `<img class="map" src="${url}" alt="${esc(sc ? sc.nome : "")}" width="${V.w}" height="${V.h}">${grid}
+    vp.innerHTML = `<img class="map" src="${escUrl(url)}" alt="${esc(sc ? sc.nome : "")}" width="${V.w}" height="${V.h}">${grid}
      <svg id="drawL" class="layer" viewBox="0 0 ${V.w} ${V.h}" width="${V.w}" height="${V.h}"></svg>
      <div id="nomesL" class="layer nomes" style="width:${V.w}px;height:${V.h}px"></div>
      <canvas id="fogC" class="layer" width="${V.w}" height="${V.h}" hidden></canvas>
@@ -10579,7 +10637,7 @@ function renderNomes() {
     // jogador não vê nomes escondidos nem nomes dentro de um local escondido (mapa/locais)
     if (!S.isM && (n.h || localFechadoEm(n.x, n.y))) return "";
     const off = !on || n.h;
-    return `<span class="${off ? "off" : ""}" style="left:${n.x}px;top:${n.y}px;font-size:${n.s}px;color:${esc(n.cor || "#e9e4d8")};${n.fonte === "serif" ? "font-family:var(--f-display);" : "font-weight:700;"}${n.r ? `transform:translate(-50%,-50%) rotate(${n.r}deg);` : ""}">${esc(n.t)}</span>`;
+    return `<span class="${off ? "off" : ""}" style="left:${num(n.x)}px;top:${num(n.y)}px;font-size:${num(n.s)}px;color:${escCor(n.cor, "#e9e4d8")};${n.fonte === "serif" ? "font-family:var(--f-display);" : "font-weight:700;"}${n.r ? `transform:translate(-50%,-50%) rotate(${num(n.r)}deg);` : ""}">${esc(n.t)}</span>`;
   }).join("");
   renderMapDocs(el); // documentos no mapa (documentos/no-mapa)
 }
@@ -11293,7 +11351,7 @@ function deslQuad(desl) {
 }
 function avatar(f, size = 52) {
   return f && fotoAtual(f)
-    ? `<img class="avatar" src="${fotoAtual(f)}" alt="" style="width:${size}px;height:${Math.round((size * 4) / 3)}px;object-fit:cover;object-position:50% 15%">`
+    ? `<img class="avatar" src="${escUrl(fotoAtual(f))}" alt="" style="width:${size}px;height:${Math.round((size * 4) / 3)}px;object-fit:cover;object-position:50% 15%">`
     : `<div class="avatar ph" style="width:${size}px;height:${size}px">${esc(((f && f.nome) || "?").trim().charAt(0).toUpperCase())}</div>`;
 }
 function bars(f) {
@@ -11413,7 +11471,7 @@ function sheetHTML() {
         }</div></details>`
       : "";
   const head = `<div class="row between"><button class="btn sm ghost" data-back>← Agentes</button><span class="row" style="gap:6px">${fichaAcoesHTML(f)}<span class="muted small" id="saveState">${ed ? "Salvo" : "Só leitura"}</span></span></div>${claim}${npcBar}${transf}
-  <div class="sheet-top"><button type="button" class="photo" id="foto" aria-label="Trocar foto" ${ed ? "" : "disabled"}>${fotoAtual(f) ? `<img src="${fotoAtual(f)}" alt="">` : `<span>Toque para pôr a arte do agente</span>`}</button>
+  <div class="sheet-top"><button type="button" class="photo" id="foto" aria-label="Trocar foto" ${ed ? "" : "disabled"}>${fotoAtual(f) ? `<img src="${escUrl(fotoAtual(f))}" alt="">` : `<span>Toque para pôr a arte do agente</span>`}</button>
    <div class="stack" style="gap:6px;min-width:0"><input class="nmin" type="text" id="s_nome" data-f="nome" value="${esc(f.nome)}" maxlength="50" aria-label="Nome do agente" ${ed ? "" : "disabled"}>
     <div class="muted small">${esc(f.classe)}${f.trilha ? " · " + esc(f.trilha) : ""} · ${esc(f.origem)} · ${nivelDe(f)}${ehSobrevivente(f) ? "" : " · " + esc(D.pat[1])}</div>
     ${rbarMini(f, D)}</div></div>
@@ -11876,7 +11934,7 @@ function tabHistoria(f) {
    <div class="field"><span class="label">Fotos por estado</span><p class="muted small" style="margin:0 0 6px">Opcional: a foto da ficha e do token troca sozinha quando o agente se machuca ou perde a foco.</p>
     <div class="fotos-estado">${FOTOS_ESTADO.map(
       ([k, n, q]) =>
-        `<div class="fe"><button type="button" class="photo" data-fotoest="${k}" aria-label="Foto: ${n}">${(f.fotos || {})[k] ? `<img src="${f.fotos[k]}" alt="">` : `<span>+</span>`}</button><b class="small">${n}</b><span class="muted small">${q}</span>${(f.fotos || {})[k] ? `<button type="button" class="btn sm ghost" data-fotoestx="${k}">Tirar</button>` : ""}</div>`
+        `<div class="fe"><button type="button" class="photo" data-fotoest="${k}" aria-label="Foto: ${n}">${(f.fotos || {})[k] ? `<img src="${escUrl(f.fotos[k])}" alt="">` : `<span>+</span>`}</button><b class="small">${n}</b><span class="muted small">${q}</span>${(f.fotos || {})[k] ? `<button type="button" class="btn sm ghost" data-fotoestx="${k}">Tirar</button>` : ""}</div>`
     ).join("")}</div></div>
    <div class="field"><label class="label" for="s_notas">Anotações (pistas, vínculos, lembretes)</label><textarea id="s_notas" data-f="notas" style="min-height:110px" placeholder="O que o agente descobriu nas missões, pessoas que conhece…">${esc(f.notas || "")}</textarea></div>
    <div class="row between"><span class="row"><button type="button" class="btn sm" id="btnTokFicha">Criar token deste agente</button><button type="button" class="btn sm" id="btnBaixar">Baixar ficha (backup)</button>${!S.solo && !f.npc && f.dono === S.uid ? `<button type="button" class="btn sm" id="btnGuardarConta">Salvar em Meus personagens</button>` : ""}</span><button type="button" class="btn sm danger" id="btnDelFicha">Apagar ficha</button></div></div>`;
@@ -13138,7 +13196,7 @@ function combateHTML() {
     const pvMax = f ? derivados(migrar(f)).pvMax : (x.pvMax ?? "?");
     const def = f ? derivados(f).def : (x.def ?? "?");
     const tk = tokenDeEntrada(x);
-    return `<div class="cb ${x.tipo} ${i === c.turno ? "now" : ""} ${pv <= 0 ? "down" : ""}"><span class="iv">${x.ini ?? "–"}</span><div style="min-width:0"><div class="cn">${tk ? `<button class="lnk" data-foco="${esc(tk)}" title="Mostrar no mapa">${esc(f ? f.nome : x.nome)} ⌖</button>` : esc(f ? f.nome : x.nome)}${escondido ? ' <span class="tag">oculto</span>' : ""}${x.el ? ` <span class="tag el-${esc(x.el)}" style="border-color:var(--el);color:var(--el)">${esc(x.el)}</span>` : ""}</div><div class="cs">PV ${pv}/${pvMax} · DEF ${def}${x.vd ? ` · VD ${x.vd}` : ""}${x.atk ? ` · ${esc(x.atk[0])} ${x.atk[1]}d20+${x.atk[2]} · ${esc(x.atk[3])}` : ""}</div></div>
+    return `<div class="cb ${escCls(x.tipo)} ${i === c.turno ? "now" : ""} ${pv <= 0 ? "down" : ""}"><span class="iv">${x.ini ?? "–"}</span><div style="min-width:0"><div class="cn">${tk ? `<button class="lnk" data-foco="${esc(tk)}" title="Mostrar no mapa">${esc(f ? f.nome : x.nome)} ⌖</button>` : esc(f ? f.nome : x.nome)}${escondido ? ' <span class="tag">oculto</span>' : ""}${x.el ? ` <span class="tag el-${esc(x.el)}" style="border-color:var(--el);color:var(--el)">${esc(x.el)}</span>` : ""}</div><div class="cs">PV ${pv}/${pvMax} · DEF ${def}${x.vd ? ` · VD ${x.vd}` : ""}${x.atk ? ` · ${esc(x.atk[0])} ${x.atk[1]}d20+${x.atk[2]} · ${esc(x.atk[3])}` : ""}</div></div>
      <div class="act">${f && f.npc && S.isM ? `<button class="btn sm" data-cfic="${esc(x.fichaId)}">Ficha</button><button class="btn sm" data-cfd="${esc(x.fichaId)}" data-d="-5" aria-label="Tirar 5 PV">−5</button><button class="btn sm" data-cfd="${esc(x.fichaId)}" data-d="5" aria-label="Dar 5 PV">+5</button>` : ""}${x.tipo === "npc" && S.isM ? `<button class="rollbtn" data-npcatk="${i}" ${x.atk ? "" : "disabled"}>Atacar</button><button class="btn sm" data-npcdmg="${i}" data-d="-1" aria-label="Tirar 5 PV">−5</button><button class="btn sm" data-npcdmg="${i}" data-d="1" aria-label="Dar 5 PV">+5</button>` : ""}${S.isM ? `<button class="btn sm ghost" data-rm="${i}" aria-label="Tirar do combate">✕</button>` : ""}</div></div>`;
   }).join("");
   return `${sozinhoVezHTML()}<div class="row between"><h3>Rodada ${c.rodada || 1}</h3>${S.isM ? `<div class="row"><button class="btn sm" id="btnIni">Rolar iniciativa</button><button class="btn sm primary" id="btnProx" ${L.length ? "" : "disabled"}>Próximo turno</button></div>` : ""}</div>
@@ -13894,8 +13952,8 @@ function bindAcesso() {
   };
   $("#acSnOk").onclick = async () => {
     const v = $("#acSn").value.trim();
-    if (v.length < 3) {
-      toast("A senha precisa de pelo menos 3 caracteres.");
+    if (v.length < 6) {
+      toast("A senha precisa de pelo menos 6 caracteres.");
       return;
     }
     try {
@@ -26625,7 +26683,7 @@ function docHtml(d, { mestre = false } = {}) {
         ? `<i class="bl risco" style="left:${10 + R() * 60}%;top:${10 + R() * 70}%;transform:rotate(${Math.round(R() * 180)}deg)"></i>`
         : "")
     : "";
-  const img = d.img ? `<img class="dimg" src="${d.img}" alt="">` : "";
+  const img = d.img ? `<img class="dimg" src="${escUrl(d.img)}" alt="">` : "";
   const cls = `docp m-${M.id} i${d.idade || 0} ${d.queimado ? "burn" : ""}`;
   let body = "";
   if (M.id === "relatorio")
@@ -26693,7 +26751,7 @@ function docHtml(d, { mestre = false } = {}) {
       })
       .join("")}</div>`;
   } else if (M.id === "cartaz") {
-    body = `${c.topo ? `<div class="c-topo">${v("topo")}</div>` : ""}${d.img ? `<div class="c-foto"><img src="${d.img}" alt=""></div>` : ""}${tit ? `<h2>${tit}</h2>` : ""}<div class="d-txt">${txt}</div>
+    body = `${c.topo ? `<div class="c-topo">${v("topo")}</div>` : ""}${d.img ? `<div class="c-foto"><img src="${escUrl(d.img)}" alt=""></div>` : ""}${tit ? `<h2>${tit}</h2>` : ""}<div class="d-txt">${txt}</div>
     ${c.contato ? `<div class="c-tiras">${Array.from({ length: 7 }, () => `<span>${v("contato")}</span>`).join("")}</div>` : ""}`;
   } else if (M.id === "email") {
     body = `<div class="e-bar"><i></i><i></i><i></i><span>Caixa de entrada</span></div><h2>${tit || "(sem assunto)"}</h2>
@@ -26731,7 +26789,7 @@ function docHtml(d, { mestre = false } = {}) {
     <div class="rx-onda" style="--el:${cor}">${onda}</div>${tit ? `<h2 style="color:${cor}">${tit}</h2>` : ""}<div class="d-txt" style="--el:${cor}">${txt}</div>${img}`;
   } else if (M.id === "dossie") {
     body = `<div class="ds-top"><span class="ds-logo">V</span><span>PROTOCOLO VALORANT · ARQUIVO DE AGENTES</span></div>
-    <div class="ds-grid"><div class="ds-foto">${d.img ? `<img src="${d.img}" alt="">` : `<span>SEM FOTO</span>`}</div><div>
+    <div class="ds-grid"><div class="ds-foto">${d.img ? `<img src="${escUrl(d.img)}" alt="">` : `<span>SEM FOTO</span>`}</div><div>
     <div class="ds-cod">${v("codinome") || tit || "Codinome"}</div>${c.nomereal ? `<div class="ds-nome">${v("nomereal")}</div>` : ""}
     <table class="d-tab">${[
       ["Função", "funcao"],
@@ -26772,7 +26830,7 @@ function docHtml(d, { mestre = false } = {}) {
     body = `<div class="tx-top"><span>◉ SINAL INTERCEPTADO</span><span>${v("frequencia")}</span></div><div class="tx-meta">${v("origem")}${c.data ? " · " + v("data") : ""}</div>${tit ? `<h2>&gt; ${tit}</h2>` : ""}<div class="d-txt">${txt}</div><div class="tx-fim">&gt; FIM DA TRANSMISSÃO_</div>`;
   } else if (M.id === "foto") {
     const temTxt = partes.some(p => (p.t || "").trim());
-    body = `<div class="f-foto">${d.img ? `<img src="${d.img}" alt="${tit}">` : `<div class="f-vazia">Suba a imagem da foto</div>`}${c.data ? `<span class="f-data">${v("data")}</span>` : ""}</div>${tit ? `<div class="f-leg">${tit}</div>` : ""}${temTxt ? `<div class="f-verso"><span class="f-vl">Anotado no verso</span><div class="d-txt">${txt}</div></div>` : ""}`;
+    body = `<div class="f-foto">${d.img ? `<img src="${escUrl(d.img)}" alt="">` : `<div class="f-vazia">Suba a imagem da foto</div>`}${c.data ? `<span class="f-data">${v("data")}</span>` : ""}</div>${tit ? `<div class="f-leg">${tit}</div>` : ""}${temTxt ? `<div class="f-verso"><span class="f-vl">Anotado no verso</span><div class="d-txt">${txt}</div></div>` : ""}`;
   } else body = `${tit ? `<h2>${tit}</h2>` : ""}${img}<div class="d-txt">${txt}</div>`;
   return `<div class="${cls}">${body}${carimboHTML(d)}${sangue}</div>`;
 }
@@ -27036,9 +27094,10 @@ async function docEditor(d0) {
   document.body.insertAdjacentHTML(
     "beforeend",
     `<div class="docEd" id="docEd"><div class="me-top"><button class="btn sm ghost" id="deX">✕ Fechar</button><b style="font-family:var(--f-display);font-size:18px">${d0 ? "Editar documento" : "Novo documento"}</b><span class="me-gap"></span><button class="btn sm" id="deSalvar">Salvar na biblioteca</button><button class="btn sm primary" id="deEnviar">Salvar e entregar…</button></div>
-   <div class="de-main"><form class="de-form" id="deForm" onsubmit="return false"></form><div class="de-prev" id="dePrev"></div></div></div>`
+   <div class="de-main"><form class="de-form" id="deForm"></form><div class="de-prev" id="dePrev"></div></div></div>`
   );
   document.body.classList.add("me-open");
+  $("#deForm").onsubmit = ev => ev.preventDefault();
   const form = $("#deForm"),
     prev = $("#dePrev");
   const draw = () => {
@@ -27441,8 +27500,8 @@ const AJUDA = {
         `Em ${AJ_I("Documentos")} → <b>Criar documento</b>. Escolha o modelo (relatório, carta, jornal, B.O., laudo, diário, celular…). Escreva entre [[ e ]] o que deve chegar tarjado. Guarde na biblioteca e toque em <b>Entregar</b> na hora certa (para um jogador ou para todos); depois, <b>Revelar trechos</b>. O modelo <b>Foto</b> vira uma foto com legenda; <b>Cartaz</b>, <b>E-mail</b> e <b>Áudio</b> (grave pelo microfone; o texto vira a transcrição) também existem. Ao lado de <b>Tarjar trecho</b>, escolha o estilo da tarja: tarja preta, rabisco, mancha de sangue, pedaço rasgado, queimado, mensagem apagada, chiado... cada modelo mostra só os que fazem sentido nele. Em <b>Aparência</b>, ponha um <b>carimbo</b> (texto e cor), e o botão <b>Caneta</b> escreve anotações à mão em vermelho (entre (( e ))). <b>Pôr no mapa</b> joga o papel na cena, meio torto, por cima dos outros; arraste para mover e, passando o mouse, use ↺ ↻ para girar e − + para mudar o tamanho; e <b>Mural</b> prega no Mural de pistas do grupo.`
       ],
       [
-        "Especialização sonora",
-        `Em ${AJ_I("Especialização")}, cole links do YouTube ou de MP3 e toque para tocar para todos ao mesmo tempo. Cada um ajusta o próprio volume.`
+        "Trilha sonora",
+        `Em ${AJ_I("Trilha")}, cole links do YouTube ou de MP3 e toque para tocar para todos ao mesmo tempo. Cada um ajusta o próprio volume.`
       ],
       [
         "Escudo do mestre",
@@ -28644,7 +28703,7 @@ function npcRapidoHTML(id, f) {
       : "";
   return `<div class="row between"><button class="btn sm ghost" data-back>← Agentes</button><span class="row" style="gap:6px">${fichaAcoesHTML(f)}<span class="muted small" id="saveState">${ed ? "Salvo" : "Só leitura"}</span></span></div>
    ${S.isM ? `<label class="check banner" style="border-color:var(--purple);color:var(--fg);background:var(--purple-soft)"><input type="checkbox" id="npcVis" ${f.visivel ? "checked" : ""}> ${f.criatura ? "Ficha da criatura visível" : "NPC visível"} para os jogadores (eles só leem)</label>` : ""}
-   <div class="sheet-top"><button type="button" class="photo" id="foto" aria-label="Trocar arte" ${dis}>${f.foto ? `<img src="${f.foto}" alt="">` : `<span>Toque para pôr a arte</span>`}</button>
+   <div class="sheet-top"><button type="button" class="photo" id="foto" aria-label="Trocar arte" ${dis}>${f.foto ? `<img src="${escUrl(f.foto)}" alt="">` : `<span>Toque para pôr a arte</span>`}</button>
     <div class="stack" style="gap:6px;min-width:0"><input type="text" id="q_nome" data-qt="nome" value="${esc(f.nome)}" maxlength="40" class="qname" ${dis} aria-label="Nome">
      <input type="text" data-qt="rtipo" value="${esc(f.rtipo || "")}" maxlength="60" placeholder="O que é (ex.: segurança do hospital)" ${dis} aria-label="Tipo">
      ${
@@ -30217,7 +30276,7 @@ function npcPorNaCenaHTML(pessoas) {
 function npcAvatar(f) {
   if (f.foto || !f.criatura) return avatar(f);
   const url = arteDaBase(f.base) || arteCriatura(f.rel || "", sementeDe(f.base || f.nome));
-  return `<img class="avatar" src="${url}" alt="" style="width:52px;height:52px;object-fit:contain;background:#0d0b10">`;
+  return `<img class="avatar" src="${escUrl(url)}" alt="" style="width:52px;height:52px;object-fit:contain;background:#0d0b10">`;
 }
 async function porGrupoEmCena(pasta, kind) {
   if (!S.viewSid) {
@@ -30516,7 +30575,7 @@ function galeriaRender() {
   el.innerHTML =
     B.map(b => {
       const a = arteDaBase(b.n);
-      return `<div class="gb-it ${a ? "on" : ""}"><img src="${a || arteThumbEl(b.el)}" alt="" loading="lazy"><b>${esc(b.n)}</b><span class="muted small">${esc(b.el || "Pessoa ou animal")} · VD ${b.vd}</span>
+      return `<div class="gb-it ${a ? "on" : ""}"><img src="${escUrl(a || arteThumbEl(b.el))}" alt="" loading="lazy"><b>${esc(b.n)}</b><span class="muted small">${esc(b.el || "Pessoa ou animal")} · VD ${b.vd}</span>
     <div class="row" style="gap:4px;justify-content:center"><button class="btn sm ${a ? "" : "primary"}" data-gbup="${esc(b.n)}">${a ? "Trocar" : "Escolher arte"}</button>${a ? `<button class="btn sm ghost" data-gbdel="${esc(b.n)}" aria-label="Tirar arte">✕</button>` : ""}</div></div>`;
     }).join("") || `<p class="muted">Nada encontrado.</p>`;
   $$("[data-gbup]").forEach(b => (b.onclick = () => arteBestEscolher(b.dataset.gbup)));
@@ -30624,7 +30683,7 @@ function soloCardsHTML() {
   return (
     rep +
     `<div class="mesas" style="grid-template-columns:repeat(auto-fill,minmax(260px,1fr))">${L.map(
-      c => `<div class="mesa-card pchar"><button class="pc-open" data-solo="${esc(c.id)}">${c.foto ? `<img class="avatar" src="${c.foto}" alt="" style="width:52px;height:69px;object-fit:cover;object-position:50% 15%">` : `<div class="avatar ph" style="width:52px;height:52px">${esc((c.nome || "?").charAt(0).toUpperCase())}</div>`}<div style="min-width:0;text-align:left"><b>${esc(c.nome || "Sem nome")}</b><div class="muted small">${esc(c.classe || "")}${c.trilha ? " · " + esc(c.trilha) : ""} · NR ${c.nex || 5}%</div><div class="muted small">Sem mesa (guardado na sua conta)</div></div></button>
+      c => `<div class="mesa-card pchar"><button class="pc-open" data-solo="${esc(c.id)}">${c.foto ? `<img class="avatar" src="${escUrl(c.foto)}" alt="" style="width:52px;height:69px;object-fit:cover;object-position:50% 15%">` : `<div class="avatar ph" style="width:52px;height:52px">${esc((c.nome || "?").charAt(0).toUpperCase())}</div>`}<div style="min-width:0;text-align:left"><b>${esc(c.nome || "Sem nome")}</b><div class="muted small">${esc(c.classe || "")}${c.trilha ? " · " + esc(c.trilha) : ""} · NR ${c.nex || 5}%</div><div class="muted small">Sem mesa (guardado na sua conta)</div></div></button>
     <div class="row" style="gap:6px"><button class="btn sm" data-sololevar="${esc(c.id)}">Levar para uma mesa</button><button class="btn sm ghost" data-solobx="${esc(c.id)}" title="Baixar um arquivo com este personagem para guardar ou mandar a um amigo">Baixar</button><button class="btn sm ghost" data-solodel="${esc(c.id)}" aria-label="Apagar personagem">✕</button></div></div>`
     ).join("")}</div>`
   );
@@ -31886,7 +31945,7 @@ function escolherCapa() {
 function escudoCapaHTML() {
   const u = S.capas[S.mesaId];
   return `<details class="box" open><summary style="cursor:pointer"><b>Capa da mesa</b> <span class="muted small">aparece na tela inicial e na tela de entrada</span></summary><div class="stack" style="margin-top:10px">
-   ${u ? `<img class="capa-prev" src="${u}" alt="Capa da mesa">` : `<div class="capa-prev vazia">Sem capa ainda</div>`}
+   ${u ? `<img class="capa-prev" src="${escUrl(u)}" alt="Capa da mesa">` : `<div class="capa-prev vazia">Sem capa ainda</div>`}
    <div class="row" style="gap:6px"><button class="btn sm" id="capaEsc">${u ? "Trocar imagem" : "Escolher imagem"}</button>${u ? `<button class="btn sm ghost" id="capaTira">Tirar capa</button>` : ""}</div>
    <p class="muted small" style="margin:0">Melhor em formato deitado (16:9). A imagem é reduzida para caber no banco grátis.</p></div></details>`;
 }
@@ -31912,7 +31971,7 @@ function capasNoLobby() {
     const id = b.dataset.mesa;
     const pr = u => {
       if (u && !b.querySelector(".mesa-capa"))
-        b.insertAdjacentHTML("afterbegin", `<img class="mesa-capa" src="${u}" alt="">`);
+        b.insertAdjacentHTML("afterbegin", `<img class="mesa-capa" src="${escUrl(u)}" alt="">`);
     };
     if (id in S.capas) pr(S.capas[id]);
     else capaAtual(id).then(pr);
@@ -32371,7 +32430,7 @@ async function trocarEscolha(f, id, campo, valor) {
 /* Versão do site e aviso de versão nova. */
 // prettier-ignore
 // (sem espaços de propósito: versões antigas do site procuram exatamente este formato)
-const VERSAO_SITE="07/12 13h3440";
+const VERSAO_SITE="11/12 16h5933";
 /* Avisa quando sai uma versão nova do site (o navegador às vezes guarda a antiga) */
 (() => {
   let avisou = false;
@@ -32651,7 +32710,7 @@ function papelHTML(m, z) {
   const ctl = S.isM
     ? `<div class="mdoc-ctl" aria-label="Ajustar o papel"><button type="button" data-mdg="-1" title="Girar para a esquerda">↺</button><button type="button" data-mdg="1" title="Girar para a direita">↻</button><button type="button" data-mde="-1" title="Diminuir">−</button><button type="button" data-mde="1" title="Aumentar">+</button></div>`
     : "";
-  return `<div class="mdoc ${dim}" data-mdoc="${esc(m.id)}" role="button" tabindex="0" aria-label="Ler documento: ${esc(m.nome)}" title="${esc(m.nome)}" style="left:${m.x}px;top:${m.y}px;width:${w}px;z-index:${z};--giro:${papelGiro(m)}deg"><div class="mdoc-papel" style="--nat:${nat}px;--zoom:${(w / nat).toFixed(4)}">${docHtml(m.doc || {})}</div>${ctl}</div>`;
+  return `<div class="mdoc ${dim}" data-mdoc="${esc(m.id)}" role="button" tabindex="0" aria-label="Ler documento: ${esc(m.nome)}" title="${esc(m.nome)}" style="left:${num(m.x)}px;top:${num(m.y)}px;width:${num(w)}px;z-index:${num(z)};--giro:${num(papelGiro(m))}deg"><div class="mdoc-papel" style="--nat:${nat}px;--zoom:${(w / nat).toFixed(4)}">${docHtml(m.doc || {})}</div>${ctl}</div>`;
 }
 /* O papel é desenhado no tamanho de leitura e encolhido (scale). A altura do quadro vem da altura real
    do papel; papel comprido é cortado como uma folha A4. Mede de novo quando uma imagem termina de carregar. */
@@ -32998,8 +33057,8 @@ function renderPortas() {
     if (p.t === "secreta" && !S.isM && !p.aberta) return ""; // os jogadores só veem parede
     const box =
       p.o === "h"
-        ? `left:${p.x}px;top:${p.y - p.th / 2}px;width:${p.len}px;height:${p.th}px`
-        : `left:${p.x - p.th / 2}px;top:${p.y}px;width:${p.th}px;height:${p.len}px`;
+        ? `left:${num(p.x)}px;top:${num(p.y - p.th / 2)}px;width:${num(p.len)}px;height:${num(p.th)}px`
+        : `left:${num(p.x - p.th / 2)}px;top:${num(p.y)}px;width:${num(p.th)}px;height:${num(p.len)}px`;
     const dupla = p.t === "portad" || (p.t !== "portao" && p.len > p.th * 4.2);
     const folhas = dupla ? `<i class="folha f1"></i><i class="folha f2"></i>` : `<i class="folha"></i>`;
     const tranc = p.trancada && !p.aberta;
@@ -33012,7 +33071,7 @@ function renderPortas() {
         : p.aberta
           ? "Fechar a porta"
           : "Abrir a porta (segure para trancar)";
-    return `<div class="porta ${p.o} t-${p.t} ${p.aberta ? "aberta" : ""} ${dupla ? "dupla" : ""} ${tranc ? "trancada" : ""}" data-porta="${i}" style="${box};--cor:${p.cor}" title="${dica}">${folhas}${tranc ? `<b class="cadeado">${CADEADO_ICO}</b>` : ""}</div>`;
+    return `<div class="porta ${escCls(p.o)} t-${escCls(p.t)} ${p.aberta ? "aberta" : ""} ${dupla ? "dupla" : ""} ${tranc ? "trancada" : ""}" data-porta="${i}" style="${box};--cor:${escCor(p.cor, "#7a5a3a")}" title="${esc(dica)}">${folhas}${tranc ? `<b class="cadeado">${CADEADO_ICO}</b>` : ""}</div>`;
   }).join("");
   el.classList.toggle("mestre", !!S.isM);
   $$("#portasL [data-porta]").forEach(d => {
@@ -33143,7 +33202,7 @@ function renderPassagens() {
   el.innerHTML = L.map((p, i) =>
     !S.isM && hiddenAt(p.x, p.y)
       ? ""
-      : `<button class="passagem" data-pass="${i}" style="left:${p.x}px;top:${p.y}px" title="${esc(p.nome || "Passagem")}">${PASS_ICO}<span>${esc(p.nome || "Passagem")} → ${esc(nomeCenaId(p.alvo))}</span></button>`
+      : `<button class="passagem" data-pass="${i}" style="left:${num(p.x)}px;top:${num(p.y)}px" title="${esc(p.nome || "Passagem")}">${PASS_ICO}<span>${esc(p.nome || "Passagem")} → ${esc(nomeCenaId(p.alvo))}</span></button>`
   ).join("");
   $$("#passL [data-pass]").forEach(b => {
     const i = +b.dataset.pass;
@@ -33626,12 +33685,12 @@ function renderMural() {
     L.map(it => {
       const R = maRng(maH((it.id || "x").length, (it.id || "x").charCodeAt(1) || 7, 5));
       const rot = ((R() - 0.5) * 6).toFixed(1);
-      const cls = `mu-it mu-${it.tipo} ${S.muSel === it.id ? "sel" : ""} ${it.tipo === "nota" ? "c" + (it.cor || 0) : ""}`;
+      const cls = `mu-it mu-${escCls(it.tipo)} ${S.muSel === it.id ? "sel" : ""} ${it.tipo === "nota" ? "c" + escCls(it.cor || 0) : ""}`;
       const corpo =
         it.tipo === "doc"
           ? `<div class="mu-th">${docHtml(it.doc || {})}</div><div class="mu-nm">${esc(it.titulo)}</div>`
           : `<div class="mu-tx">${esc(it.texto)}</div>`;
-      return `<div class="${cls}" data-mu="${esc(it.id)}" style="left:${it.x}px;top:${it.y}px;--r:${rot}deg"><i class="mu-pin"></i>${corpo}<div class="mu-por">${esc(it.autorNome || "")}</div></div>`;
+      return `<div class="${cls}" data-mu="${esc(it.id)}" style="left:${num(it.x)}px;top:${num(it.y)}px;--r:${rot}deg"><i class="mu-pin"></i>${corpo}<div class="mu-por">${esc(it.autorNome || "")}</div></div>`;
     }).join("");
   bindMuralBoard();
 }

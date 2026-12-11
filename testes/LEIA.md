@@ -63,7 +63,12 @@ cada aviso no arquivo de `src/` de onde veio (`src/js/ficha/npcs.js:375`). As re
 | `artes-em-lote` | Artes do bestiário: várias de uma vez pelo nome do arquivo; o backup leva as artes; mesa nova do mestre já começa com elas; o jogador só baixa a arte da criatura que entra em cena |
 | `pessoas-no-bestiario` | Pessoas e animais do bestiário entram como NPC; filtro "Pessoas e animais"; elementos misturados nos dois filtros |
 | `conteudo-valx` | Documentos do Protocolo, objetos de VALORANT na paleta (os de Ordem fora) e os mapas prontos do VALX |
+| `seguranca-xss` | Ataque de XSS: dados com HTML/JS gravados direto no banco (foto, cor, capa, cena, combate, textos) não rodam para o mestre, o jogador nem quem vê o lobby; a CSP bloqueia script injetado |
+| `seguranca-mesa` | Senha da mesa: mínimo de 6 letras, errada não entra, 5 s entre tentativas, 30 por hora na mesa, senha não fica no membro |
 | `regras-da-ficha` | Travas da ficha (atributos, perícias, técnicas, kit, itens), extras do mestre e subir de NR |
 | `jogar-sozinho` | Jogar sozinho, combate rápido: monta a mesa com mapa, aliados bots e inimigos; alcance conferido no mapa; bots andam sem atravessar parede, atacam e passam a vez; resistências no dano; vitória e outro combate; bots fora de Meus personagens (e o que sobrou de versões antigas sai sozinho); "Tirar da lista" em Meus personagens |
 | `missao-sozinho` | Jogar sozinho, missão: dossiê, cartão do mestre, testes com ajuda do aliado, pista vira documento, falha custa, confronto com a criatura da pista, fim e nova missão; com IA (Gemini falso): texto da IA, Flash-Lite, ação escrita vira teste, limite do dia volta para o texto padrão |
 | `privacidade-legal` | Aviso de cookies na primeira visita, YouTube só com cookies aceitos, as cinco páginas legais, rodapé com o responsável, consentimento obrigatório para criar mesa, links legais dentro da mesa sem sair dela, Esc e foco de volta nas janelas, Pular para o conteúdo, alt nas imagens, contraste mínimo de 4,5:1 e Meus dados (baixar e apagar) |
+
+As regras do Firestore de verdade têm um teste próprio, no emulador do Firebase: `testes/regras-firestore/`
+(veja o LEIA.md de lá).

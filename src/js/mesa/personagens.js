@@ -46,7 +46,7 @@ function soloCardsHTML() {
   return (
     rep +
     `<div class="mesas" style="grid-template-columns:repeat(auto-fill,minmax(260px,1fr))">${L.map(
-      c => `<div class="mesa-card pchar"><button class="pc-open" data-solo="${esc(c.id)}">${c.foto ? `<img class="avatar" src="${c.foto}" alt="" style="width:52px;height:69px;object-fit:cover;object-position:50% 15%">` : `<div class="avatar ph" style="width:52px;height:52px">${esc((c.nome || "?").charAt(0).toUpperCase())}</div>`}<div style="min-width:0;text-align:left"><b>${esc(c.nome || "Sem nome")}</b><div class="muted small">${esc(c.classe || "")}${c.trilha ? " · " + esc(c.trilha) : ""} · NR ${c.nex || 5}%</div><div class="muted small">Sem mesa (guardado na sua conta)</div></div></button>
+      c => `<div class="mesa-card pchar"><button class="pc-open" data-solo="${esc(c.id)}">${c.foto ? `<img class="avatar" src="${escUrl(c.foto)}" alt="" style="width:52px;height:69px;object-fit:cover;object-position:50% 15%">` : `<div class="avatar ph" style="width:52px;height:52px">${esc((c.nome || "?").charAt(0).toUpperCase())}</div>`}<div style="min-width:0;text-align:left"><b>${esc(c.nome || "Sem nome")}</b><div class="muted small">${esc(c.classe || "")}${c.trilha ? " · " + esc(c.trilha) : ""} · NR ${c.nex || 5}%</div><div class="muted small">Sem mesa (guardado na sua conta)</div></div></button>
     <div class="row" style="gap:6px"><button class="btn sm" data-sololevar="${esc(c.id)}">Levar para uma mesa</button><button class="btn sm ghost" data-solobx="${esc(c.id)}" title="Baixar um arquivo com este personagem para guardar ou mandar a um amigo">Baixar</button><button class="btn sm ghost" data-solodel="${esc(c.id)}" aria-label="Apagar personagem">✕</button></div></div>`
     ).join("")}</div>`
   );

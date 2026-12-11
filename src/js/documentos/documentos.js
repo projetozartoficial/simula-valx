@@ -377,7 +377,7 @@ function docHtml(d, { mestre = false } = {}) {
         ? `<i class="bl risco" style="left:${10 + R() * 60}%;top:${10 + R() * 70}%;transform:rotate(${Math.round(R() * 180)}deg)"></i>`
         : "")
     : "";
-  const img = d.img ? `<img class="dimg" src="${d.img}" alt="">` : "";
+  const img = d.img ? `<img class="dimg" src="${escUrl(d.img)}" alt="">` : "";
   const cls = `docp m-${M.id} i${d.idade || 0} ${d.queimado ? "burn" : ""}`;
   let body = "";
   if (M.id === "relatorio")
@@ -445,7 +445,7 @@ function docHtml(d, { mestre = false } = {}) {
       })
       .join("")}</div>`;
   } else if (M.id === "cartaz") {
-    body = `${c.topo ? `<div class="c-topo">${v("topo")}</div>` : ""}${d.img ? `<div class="c-foto"><img src="${d.img}" alt=""></div>` : ""}${tit ? `<h2>${tit}</h2>` : ""}<div class="d-txt">${txt}</div>
+    body = `${c.topo ? `<div class="c-topo">${v("topo")}</div>` : ""}${d.img ? `<div class="c-foto"><img src="${escUrl(d.img)}" alt=""></div>` : ""}${tit ? `<h2>${tit}</h2>` : ""}<div class="d-txt">${txt}</div>
     ${c.contato ? `<div class="c-tiras">${Array.from({ length: 7 }, () => `<span>${v("contato")}</span>`).join("")}</div>` : ""}`;
   } else if (M.id === "email") {
     body = `<div class="e-bar"><i></i><i></i><i></i><span>Caixa de entrada</span></div><h2>${tit || "(sem assunto)"}</h2>
@@ -483,7 +483,7 @@ function docHtml(d, { mestre = false } = {}) {
     <div class="rx-onda" style="--el:${cor}">${onda}</div>${tit ? `<h2 style="color:${cor}">${tit}</h2>` : ""}<div class="d-txt" style="--el:${cor}">${txt}</div>${img}`;
   } else if (M.id === "dossie") {
     body = `<div class="ds-top"><span class="ds-logo">V</span><span>PROTOCOLO VALORANT · ARQUIVO DE AGENTES</span></div>
-    <div class="ds-grid"><div class="ds-foto">${d.img ? `<img src="${d.img}" alt="">` : `<span>SEM FOTO</span>`}</div><div>
+    <div class="ds-grid"><div class="ds-foto">${d.img ? `<img src="${escUrl(d.img)}" alt="">` : `<span>SEM FOTO</span>`}</div><div>
     <div class="ds-cod">${v("codinome") || tit || "Codinome"}</div>${c.nomereal ? `<div class="ds-nome">${v("nomereal")}</div>` : ""}
     <table class="d-tab">${[
       ["Função", "funcao"],
@@ -524,7 +524,7 @@ function docHtml(d, { mestre = false } = {}) {
     body = `<div class="tx-top"><span>◉ SINAL INTERCEPTADO</span><span>${v("frequencia")}</span></div><div class="tx-meta">${v("origem")}${c.data ? " · " + v("data") : ""}</div>${tit ? `<h2>&gt; ${tit}</h2>` : ""}<div class="d-txt">${txt}</div><div class="tx-fim">&gt; FIM DA TRANSMISSÃO_</div>`;
   } else if (M.id === "foto") {
     const temTxt = partes.some(p => (p.t || "").trim());
-    body = `<div class="f-foto">${d.img ? `<img src="${d.img}" alt="${tit}">` : `<div class="f-vazia">Suba a imagem da foto</div>`}${c.data ? `<span class="f-data">${v("data")}</span>` : ""}</div>${tit ? `<div class="f-leg">${tit}</div>` : ""}${temTxt ? `<div class="f-verso"><span class="f-vl">Anotado no verso</span><div class="d-txt">${txt}</div></div>` : ""}`;
+    body = `<div class="f-foto">${d.img ? `<img src="${escUrl(d.img)}" alt="">` : `<div class="f-vazia">Suba a imagem da foto</div>`}${c.data ? `<span class="f-data">${v("data")}</span>` : ""}</div>${tit ? `<div class="f-leg">${tit}</div>` : ""}${temTxt ? `<div class="f-verso"><span class="f-vl">Anotado no verso</span><div class="d-txt">${txt}</div></div>` : ""}`;
   } else body = `${tit ? `<h2>${tit}</h2>` : ""}${img}<div class="d-txt">${txt}</div>`;
   return `<div class="${cls}">${body}${carimboHTML(d)}${sangue}</div>`;
 }
@@ -788,9 +788,10 @@ async function docEditor(d0) {
   document.body.insertAdjacentHTML(
     "beforeend",
     `<div class="docEd" id="docEd"><div class="me-top"><button class="btn sm ghost" id="deX">✕ Fechar</button><b style="font-family:var(--f-display);font-size:18px">${d0 ? "Editar documento" : "Novo documento"}</b><span class="me-gap"></span><button class="btn sm" id="deSalvar">Salvar na biblioteca</button><button class="btn sm primary" id="deEnviar">Salvar e entregar…</button></div>
-   <div class="de-main"><form class="de-form" id="deForm" onsubmit="return false"></form><div class="de-prev" id="dePrev"></div></div></div>`
+   <div class="de-main"><form class="de-form" id="deForm"></form><div class="de-prev" id="dePrev"></div></div></div>`
   );
   document.body.classList.add("me-open");
+  $("#deForm").onsubmit = ev => ev.preventDefault();
   const form = $("#deForm"),
     prev = $("#dePrev");
   const draw = () => {

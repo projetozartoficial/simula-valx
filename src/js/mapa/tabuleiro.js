@@ -686,15 +686,15 @@ function renderBoard() {
         : "";
       const img =
         t.forma === "redondo" || t.forma === "quadrado"
-          ? `<div class="tokr ${t.forma === "quadrado" ? "q" : ""}" style="width:${h}px;height:${h}px;--c:${esc(t.cor || "#b47dff")};border-width:${Math.max(2, Math.round(h / (t.forma === "quadrado" ? 30 : 18)))}px">${u ? `<img src="${u}" alt="">` : `<b style="font-size:${h * 0.45}px">${esc((tokNome(t) || "?").charAt(0))}</b>`}</div>`
-          : `<img src="${u}" alt="" style="height:${h}px">`;
-      return `<div class="tok ${S.sel === tid ? "sel" : ""} ${canMove(t) ? "" : "locked"} ${dim ? "dim" : ""} ${tokenDaVez(t) ? "vez" : ""}" data-tok="${esc(tid)}" style="left:${p.x}px;top:${p.y}px">${img}${hpb}<span class="tn">${esc(tokNome(t))}${t.oculto && S.isM ? " (oculto)" : ""}</span></div>`;
+          ? `<div class="tokr ${t.forma === "quadrado" ? "q" : ""}" style="width:${h}px;height:${h}px;--c:${escCor(t.cor, "#b47dff")};border-width:${Math.max(2, Math.round(h / (t.forma === "quadrado" ? 30 : 18)))}px">${u ? `<img src="${escUrl(u)}" alt="">` : `<b style="font-size:${h * 0.45}px">${esc((tokNome(t) || "?").charAt(0))}</b>`}</div>`
+          : `<img src="${escUrl(u)}" alt="" style="height:${h}px">`;
+      return `<div class="tok ${S.sel === tid ? "sel" : ""} ${canMove(t) ? "" : "locked"} ${dim ? "dim" : ""} ${tokenDaVez(t) ? "vez" : ""}" data-tok="${esc(tid)}" style="left:${num(p.x)}px;top:${num(p.y)}px">${img}${hpb}<span class="tn">${esc(tokNome(t))}${t.oculto && S.isM ? " (oculto)" : ""}</span></div>`;
     })
     .join("");
   const grid =
     sc && sc.grade ? `<div class="grid-ov" style="background-size:${base}px ${base}px"></div>` : "";
   if (first) {
-    vp.innerHTML = `<img class="map" src="${url}" alt="${esc(sc ? sc.nome : "")}" width="${V.w}" height="${V.h}">${grid}
+    vp.innerHTML = `<img class="map" src="${escUrl(url)}" alt="${esc(sc ? sc.nome : "")}" width="${V.w}" height="${V.h}">${grid}
      <svg id="drawL" class="layer" viewBox="0 0 ${V.w} ${V.h}" width="${V.w}" height="${V.h}"></svg>
      <div id="nomesL" class="layer nomes" style="width:${V.w}px;height:${V.h}px"></div>
      <canvas id="fogC" class="layer" width="${V.w}" height="${V.h}" hidden></canvas>
@@ -745,7 +745,7 @@ function renderNomes() {
     // jogador não vê nomes escondidos nem nomes dentro de um local escondido (mapa/locais)
     if (!S.isM && (n.h || localFechadoEm(n.x, n.y))) return "";
     const off = !on || n.h;
-    return `<span class="${off ? "off" : ""}" style="left:${n.x}px;top:${n.y}px;font-size:${n.s}px;color:${esc(n.cor || "#e9e4d8")};${n.fonte === "serif" ? "font-family:var(--f-display);" : "font-weight:700;"}${n.r ? `transform:translate(-50%,-50%) rotate(${n.r}deg);` : ""}">${esc(n.t)}</span>`;
+    return `<span class="${off ? "off" : ""}" style="left:${num(n.x)}px;top:${num(n.y)}px;font-size:${num(n.s)}px;color:${escCor(n.cor, "#e9e4d8")};${n.fonte === "serif" ? "font-family:var(--f-display);" : "font-weight:700;"}${n.r ? `transform:translate(-50%,-50%) rotate(${num(n.r)}deg);` : ""}">${esc(n.t)}</span>`;
   }).join("");
   renderMapDocs(el); // documentos no mapa (documentos/no-mapa)
 }

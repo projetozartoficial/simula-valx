@@ -210,21 +210,23 @@ service cloud.firestore {
     }
   
     // ===== Simula VALX: a mesma coisa, dentro de sistemas/valx/ =====
-    match /sistemas/valx {
-
-      // Índice "Meus personagens" e "Minhas mesas": só a própria pessoa lê e escreve.
+    match /sistemas/valx {      // Índice "Meus personagens" e "Minhas mesas": só a própria pessoa lê e escreve.
       match /usuarios/{uid}/{doc=**} {
         allow read, write: if request.auth != null && request.auth.uid == uid;
       }
 
 
-      // "Porta" de cada mesa: nome, descrição e tipo de acesso. Todos leem (é o que aparece
-      // antes de entrar); a lista pública só mostra as que têm listada == true.
+      // "Porta" de cada mesa: nome, descrição e tipo de acesso. Quem tem o código abre a porta (get);
+      // LISTAR só devolve as públicas (listada == true): as privadas não aparecem para estranhos.
       match /portas/{mesaId} {
-        allow read: if logado();
+        allow get: if logado();
+        allow list: if logado() && resource.data.listada == true;
         allow create, update: if logado()
           && get(/databases/$(database)/documents/sistemas/valx/mesas/$(mesaId)).data.mestre == request.auth.uid
-          && request.resource.data.mestre == request.auth.uid;
+          && request.resource.data.mestre == request.auth.uid
+          && request.resource.data.nome is string && request.resource.data.nome.size() <= 60
+          && request.resource.data.get('desc', '') is string && request.resource.data.get('desc', '').size() <= 600
+          && request.resource.data.get('listada', false) is bool;
         allow delete: if logado()
           && get(/databases/$(database)/documents/sistemas/valx/mesas/$(mesaId)).data.mestre == request.auth.uid;
       }
@@ -238,6 +240,15 @@ service cloud.firestore {
         function senhaCerta(s) {
           return s == get(/databases/$(database)/documents/sistemas/valx/mesas/$(mesaId)/segredo/senha).data.valor;
         }
+        // Entrar com senha, em dois passos: (1) a pessoa grava a tentativa com a senha digitada, o que
+        // tem limite (uma a cada 5 s por pessoa e 30 por hora na mesa toda) e conta mesmo se a senha
+        // estiver errada; (2) cria o membro, que só passa se a tentativa dos últimos 2 minutos tiver a
+        // senha certa. A senha nunca fica no perfil do membro.
+        function tentativaOk(uid) {
+          let t = get(/databases/$(database)/documents/sistemas/valx/mesas/$(mesaId)/tentativas/$(uid)).data;
+          return t.ts > request.time - duration.value(2, 'm') && senhaCerta(t.senha);
+        }
+        function nomeOk(d) { return d.nome is string && d.nome.size() > 0 && d.nome.size() <= 40; }
         function cenaExibida(c) { return mesa().cenaAtiva == c; }
 
         // A mesa: só quem é da mesa lê; quem cria vira mestre; só o mestre muda ou apaga.
@@ -247,15 +258,37 @@ service cloud.firestore {
         allow update: if mestre() && request.resource.data.mestre == resource.data.mestre;
         allow delete: if mestre();
 
-        // Quem está na mesa. Entrar sozinho só se a mesa for livre ou com a senha certa,
-        // e nunca se a pessoa estiver bloqueada. Na mesa "só quem eu aprovar", o mestre cria.
+        // Quem está na mesa. Entrar sozinho só se a mesa for livre ou com a senha certa (com limite
+        // de tentativas), e nunca se a pessoa estiver bloqueada. Na mesa "só quem eu aprovar", o mestre
+        // cria. O jogador só grava nome e hora: nenhum campo de cargo ("papel", "mestre"...) passa.
         match /membros/{uid} {
           allow read: if pode() || (logado() && request.auth.uid == uid);
           allow create: if mestre() || (logado() && request.auth.uid == uid && !bloqueado()
+                            && request.resource.data.keys().hasOnly(['nome', 'ts']) && nomeOk(request.resource.data)
                             && (!('acesso' in mesa()) || mesa().acesso == 'livre'
-                                || (mesa().acesso == 'senha' && senhaCerta(request.resource.data.senha))));
-          allow update: if mestre() || (logado() && request.auth.uid == uid);
+                                || (mesa().acesso == 'senha' && tentativaOk(uid))));
+          allow update: if mestre() || (logado() && request.auth.uid == uid
+                            && request.resource.data.keys().hasOnly(['nome', 'ts']) && nomeOk(request.resource.data));
           allow delete: if mestre() || (logado() && request.auth.uid == uid);
+        }
+        // Tentativas de senha: cada pessoa, no máximo uma a cada 5 segundos...
+        match /tentativas/{uid} {
+          allow read: if logado() && (request.auth.uid == uid || uid == '_mesa');
+          allow create, update: if logado() && uid != '_mesa' && request.auth.uid == uid
+            && request.resource.data.keys().hasOnly(['ts', 'senha'])
+            && request.resource.data.ts == request.time
+            && request.resource.data.senha is string && request.resource.data.senha.size() <= 40
+            && (resource == null || request.time > resource.data.ts + duration.value(5, 's'))
+            && getAfter(/databases/$(database)/documents/sistemas/valx/mesas/$(mesaId)/tentativas/_mesa).data.ts == request.time;
+          // ...e a mesa toda, no máximo 30 por hora (a janela recomeça uma hora depois da primeira)
+          allow create, update: if logado() && uid == '_mesa'
+            && request.resource.data.keys().hasOnly(['ts', 'n', 'desde'])
+            && request.resource.data.ts == request.time
+            && (resource == null || request.time > resource.data.desde + duration.value(1, 'h')
+                  ? request.resource.data.n == 1 && request.resource.data.desde == request.time
+                  : request.resource.data.n == resource.data.n + 1 && request.resource.data.n <= 30
+                    && request.resource.data.desde == resource.data.desde);
+          allow delete: if mestre();
         }
         match /bloqueados/{uid} {
           allow read: if mestre() || (logado() && request.auth.uid == uid);
@@ -264,12 +297,16 @@ service cloud.firestore {
         // Pedidos para entrar (mesa com aprovação).
         match /entrada/{uid} {
           allow read: if mestre() || (logado() && request.auth.uid == uid);
-          allow create, update: if logado() && request.auth.uid == uid && !bloqueado();
+          allow create, update: if logado() && request.auth.uid == uid && !bloqueado()
+            && request.resource.data.keys().hasOnly(['nome', 'ts']) && nomeOk(request.resource.data);
           allow delete: if mestre() || (logado() && request.auth.uid == uid);
         }
-        // Senha da mesa: ninguém além do mestre lê.
+        // Senha da mesa: ninguém além do mestre lê. Precisa ter de 6 a 40 caracteres.
         match /segredo/{doc} {
-          allow read, write: if mestre();
+          allow read, delete: if mestre();
+          allow create, update: if mestre() && request.resource.data.keys().hasOnly(['valor'])
+            && request.resource.data.valor is string
+            && request.resource.data.valor.size() >= 6 && request.resource.data.valor.size() <= 40;
         }
 
         // Fichas: quem é da mesa lê; cada jogador edita a sua; o mestre edita todas.
@@ -291,7 +328,9 @@ service cloud.firestore {
         // Registro de rolagens e chat.
         match /log/{id} {
           allow read: if pode();
-          allow create: if pode() && request.resource.data.autor == request.auth.uid;
+          // jogador não fala "como Mestre" no registro
+          allow create: if pode() && request.resource.data.autor == request.auth.uid
+            && (mestre() || request.resource.data.get('quem', '').lower() != 'mestre');
           allow delete: if mestre();
         }
 
@@ -417,7 +456,7 @@ service cloud.firestore {
           allow delete: if mestre() || (logado() && request.auth.uid == uid);
         }
       }
-  
+
     }
 }
 }

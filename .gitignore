@@ -1,1 +1,14 @@
 testes/saida/
+# segredos: nunca vão para o GitHub
+.env
+.env.*
+*.env
+*.pem
+*.key
+serviceAccount*.json
+*-firebase-adminsdk-*.json
+# ferramentas locais
+node_modules/
+firebase-debug.log
+firestore-debug.log
+.firebase/

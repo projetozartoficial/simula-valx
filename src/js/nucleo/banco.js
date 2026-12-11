@@ -36,6 +36,31 @@ function firebaseDB() {
         e => err && err(e)
       );
     },
+    /* Entrar numa mesa com senha, em dois passos: grava a tentativa (com o contador da mesa) e depois
+       o membro. As regras do Firestore limitam as tentativas (5 s por pessoa, 30 por hora na mesa),
+       conferem a senha da tentativa e não deixam a senha no membro. */
+    async entrarComSenha(id, nome, senha) {
+      const base = "mesas/" + id + "/tentativas/";
+      const agora = firebase.firestore.FieldValue.serverTimestamp();
+      let n = 1,
+        desde = agora;
+      const g = await fs.doc(base + "_mesa").get();
+      if (g.exists) {
+        const d = g.data();
+        const ms = d.desde && d.desde.toMillis ? d.desde.toMillis() : 0;
+        if (Date.now() - ms < 3600e3) {
+          n = (d.n || 0) + 1;
+          desde = d.desde;
+        }
+      }
+      // 1) a tentativa (conta mesmo com a senha errada), junto com o contador da mesa
+      const b = fs.batch();
+      b.set(fs.doc(base + S.uid), { ts: agora, senha });
+      b.set(fs.doc(base + "_mesa"), { ts: agora, n, desde });
+      await b.commit();
+      // 2) o membro: as regras só deixam se a tentativa tiver a senha certa
+      await fs.doc("mesas/" + id + "/membros/" + S.uid).set({ nome, ts: Date.now() });
+    },
     async get(path) {
       const s = await fs.doc(path).get();
       return s.exists ? s.data() : null;
@@ -162,6 +187,22 @@ function localDB() {
     },
     async get(path) {
       return clone(docs.get(path) ?? null);
+    },
+    // modo de teste: as mesmas travas das regras do Firestore (senha, 5 s por pessoa, 30 por hora na mesa)
+    async entrarComSenha(id, nome, senha) {
+      const base = "mesas/" + id + "/tentativas/";
+      const agora = Date.now();
+      const eu = docs.get(base + S.uid);
+      const g = docs.get(base + "_mesa");
+      const janela = g && agora - g.desde < 3600e3;
+      const n = janela ? g.n + 1 : 1;
+      const sg = docs.get("mesas/" + id + "/segredo/senha");
+      docs.set(base + S.uid, { ts: agora, senha });
+      if ((eu && agora - eu.ts <= 5000) || n > 30) throw { code: "permission-denied", limite: true };
+      docs.set(base + "_mesa", { ts: agora, n, desde: janela ? g.desde : agora });
+      if (!sg || sg.valor !== senha) throw { code: "permission-denied" };
+      docs.set("mesas/" + id + "/membros/" + S.uid, { nome, ts: agora });
+      notify(["mesas/" + id + "/membros/" + S.uid]);
     },
     async getCol(path) {
       const out = [];

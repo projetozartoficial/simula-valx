@@ -3,6 +3,9 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <!-- Segurança: só rodam os scripts do próprio site (pelo hash, que o build.sh calcula) e os do
+         Firebase, do login do Google e do YouTube. Script colado num campo de texto não roda. -->
+    <meta http-equiv="Content-Security-Policy" content="__CSP__" />
     <title>Simula VALX</title>
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2212%22 fill=%22%230f1923%22/%3E%3Cpath d=%22M10 12h12l10 26 10-26h12L38 52H26Z%22 fill=%22%23ff4655%22/%3E%3C/svg%3E" />
     <meta

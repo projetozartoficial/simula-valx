@@ -45,7 +45,7 @@ function sheetHTML() {
         }</div></details>`
       : "";
   const head = `<div class="row between"><button class="btn sm ghost" data-back>← Agentes</button><span class="row" style="gap:6px">${fichaAcoesHTML(f)}<span class="muted small" id="saveState">${ed ? "Salvo" : "Só leitura"}</span></span></div>${claim}${npcBar}${transf}
-  <div class="sheet-top"><button type="button" class="photo" id="foto" aria-label="Trocar foto" ${ed ? "" : "disabled"}>${fotoAtual(f) ? `<img src="${fotoAtual(f)}" alt="">` : `<span>Toque para pôr a arte do agente</span>`}</button>
+  <div class="sheet-top"><button type="button" class="photo" id="foto" aria-label="Trocar foto" ${ed ? "" : "disabled"}>${fotoAtual(f) ? `<img src="${escUrl(fotoAtual(f))}" alt="">` : `<span>Toque para pôr a arte do agente</span>`}</button>
    <div class="stack" style="gap:6px;min-width:0"><input class="nmin" type="text" id="s_nome" data-f="nome" value="${esc(f.nome)}" maxlength="50" aria-label="Nome do agente" ${ed ? "" : "disabled"}>
     <div class="muted small">${esc(f.classe)}${f.trilha ? " · " + esc(f.trilha) : ""} · ${esc(f.origem)} · ${nivelDe(f)}${ehSobrevivente(f) ? "" : " · " + esc(D.pat[1])}</div>
     ${rbarMini(f, D)}</div></div>
@@ -508,7 +508,7 @@ function tabHistoria(f) {
    <div class="field"><span class="label">Fotos por estado</span><p class="muted small" style="margin:0 0 6px">Opcional: a foto da ficha e do token troca sozinha quando o agente se machuca ou perde a foco.</p>
     <div class="fotos-estado">${FOTOS_ESTADO.map(
       ([k, n, q]) =>
-        `<div class="fe"><button type="button" class="photo" data-fotoest="${k}" aria-label="Foto: ${n}">${(f.fotos || {})[k] ? `<img src="${f.fotos[k]}" alt="">` : `<span>+</span>`}</button><b class="small">${n}</b><span class="muted small">${q}</span>${(f.fotos || {})[k] ? `<button type="button" class="btn sm ghost" data-fotoestx="${k}">Tirar</button>` : ""}</div>`
+        `<div class="fe"><button type="button" class="photo" data-fotoest="${k}" aria-label="Foto: ${n}">${(f.fotos || {})[k] ? `<img src="${escUrl(f.fotos[k])}" alt="">` : `<span>+</span>`}</button><b class="small">${n}</b><span class="muted small">${q}</span>${(f.fotos || {})[k] ? `<button type="button" class="btn sm ghost" data-fotoestx="${k}">Tirar</button>` : ""}</div>`
     ).join("")}</div></div>
    <div class="field"><label class="label" for="s_notas">Anotações (pistas, vínculos, lembretes)</label><textarea id="s_notas" data-f="notas" style="min-height:110px" placeholder="O que o agente descobriu nas missões, pessoas que conhece…">${esc(f.notas || "")}</textarea></div>
    <div class="row between"><span class="row"><button type="button" class="btn sm" id="btnTokFicha">Criar token deste agente</button><button type="button" class="btn sm" id="btnBaixar">Baixar ficha (backup)</button>${!S.solo && !f.npc && f.dono === S.uid ? `<button type="button" class="btn sm" id="btnGuardarConta">Salvar em Meus personagens</button>` : ""}</span><button type="button" class="btn sm danger" id="btnDelFicha">Apagar ficha</button></div></div>`;

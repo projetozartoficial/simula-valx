@@ -62,7 +62,7 @@ function escolherCapa() {
 function escudoCapaHTML() {
   const u = S.capas[S.mesaId];
   return `<details class="box" open><summary style="cursor:pointer"><b>Capa da mesa</b> <span class="muted small">aparece na tela inicial e na tela de entrada</span></summary><div class="stack" style="margin-top:10px">
-   ${u ? `<img class="capa-prev" src="${u}" alt="Capa da mesa">` : `<div class="capa-prev vazia">Sem capa ainda</div>`}
+   ${u ? `<img class="capa-prev" src="${escUrl(u)}" alt="Capa da mesa">` : `<div class="capa-prev vazia">Sem capa ainda</div>`}
    <div class="row" style="gap:6px"><button class="btn sm" id="capaEsc">${u ? "Trocar imagem" : "Escolher imagem"}</button>${u ? `<button class="btn sm ghost" id="capaTira">Tirar capa</button>` : ""}</div>
    <p class="muted small" style="margin:0">Melhor em formato deitado (16:9). A imagem é reduzida para caber no banco grátis.</p></div></details>`;
 }
@@ -88,7 +88,7 @@ function capasNoLobby() {
     const id = b.dataset.mesa;
     const pr = u => {
       if (u && !b.querySelector(".mesa-capa"))
-        b.insertAdjacentHTML("afterbegin", `<img class="mesa-capa" src="${u}" alt="">`);
+        b.insertAdjacentHTML("afterbegin", `<img class="mesa-capa" src="${escUrl(u)}" alt="">`);
     };
     if (id in S.capas) pr(S.capas[id]);
     else capaAtual(id).then(pr);

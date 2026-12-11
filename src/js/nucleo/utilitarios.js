@@ -8,6 +8,26 @@ const esc = s =>
     /[&<>"']/g,
     c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]
   );
+/* Segurança: tudo o que vem do banco e entra num atributo passa por aqui, nunca cru.
+   escUrl: endereço de imagem (só data:image, blob:, https: ou caminho do próprio site; o resto some).
+   escCor: cor de CSS (só #hex, rgb()/hsl() com números, var(--x) ou nome simples; o resto vira o padrão).
+   escCls: nome de classe ou id (só letras, números, _ e -).
+   num: número para coordenadas e tamanhos (texto vira 0). */
+function escUrl(u) {
+  u = String(u ?? "").trim();
+  if (!u) return "";
+  const ok =
+    /^data:image\/(png|jpe?g|webp|gif|avif|svg\+xml);base64,[a-z0-9+/=\s]+$/i.test(u) ||
+    /^(https:\/\/|blob:)[^\s"'<>`]+$/i.test(u) ||
+    /^[\w][\w./-]*$/.test(u);
+  return ok ? esc(u) : "";
+}
+function escCor(c, padrao = "#ff4655") {
+  c = String(c ?? "").trim();
+  return /^(#[0-9a-f]{3,8}|(rgb|hsl)a?\([\d\s.,%deg/]+\)|var\(--[\w-]+\)|[a-z]{3,20})$/i.test(c) ? c : padrao;
+}
+const escCls = s => String(s ?? "").replace(/[^\w-]/g, "");
+const num = v => (Number.isFinite(+v) ? +v : 0);
 function rid(n = 6) {
   const a = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
   let s = "";

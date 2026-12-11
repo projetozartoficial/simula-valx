@@ -41,7 +41,7 @@ function tokHP(t) {
 function tokThumb(t) {
   const u = tokUrl(t);
   return u
-    ? `<img src="${u}" alt="" style="${t.forma === "redondo" ? `border-radius:50%;border:2px solid ${t.cor || "#b47dff"};object-fit:cover` : t.forma === "quadrado" ? `border-radius:12px;border:2px solid ${t.cor || "#b47dff"};object-fit:cover;object-position:50% 18%` : ""}">`
+    ? `<img src="${escUrl(u)}" alt="" style="${t.forma === "redondo" ? `border-radius:50%;border:2px solid ${escCor(t.cor, "#b47dff")};object-fit:cover` : t.forma === "quadrado" ? `border-radius:12px;border:2px solid ${escCor(t.cor, "#b47dff")};object-fit:cover;object-position:50% 18%` : ""}">`
     : `<div class="avatar ph">${esc((tokNome(t) || "?").charAt(0))}</div>`;
 }
 // arte de token para ameaças: nível com a cor da vertente e as iniciais
@@ -84,7 +84,7 @@ function tokensHTML() {
          : `${!S.viewSid ? `<div class="banner">Abra uma cena para colocar ameaças nela.</div>` : ""}
      <label class="check"><input type="checkbox" id="ameCombate" ${S.ameCombate !== false ? "checked" : ""}> Também colocar no combate (a vida aparece no token)</label>
      <label class="check"><input type="checkbox" id="ameOculto" ${S.ameOculto ? "checked" : ""}> Entrar oculto para os jogadores</label>
-     <div class="cards">${B.map(b => `<div class="tokrow ame el-${esc(String(elDe(b)).split(" ")[0])}"><img src="${(typeof arteDaBase === "function" && arteDaBase(b.n)) || arteThumbEl(b.el)}" alt="" style="width:52px;height:52px;object-fit:contain;border-radius:6px;background:#2a2c2e"><div style="min-width:0"><div style="font-weight:600">${esc(b.n)}${b.hb ? " (homebrew)" : ""}</div><div class="muted small">${esc(b.el || "Pessoa ou animal")} · VD ${b.vd} · PV ${b.pv ?? "?"} · DEF ${b.def}</div></div><button class="btn sm primary" data-ame="${esc(b.n)}" ${S.viewSid ? "" : "disabled"}>Pôr em cena</button></div>`).join("")}</div>`
+     <div class="cards">${B.map(b => `<div class="tokrow ame el-${esc(String(elDe(b)).split(" ")[0])}"><img src="${escUrl((typeof arteDaBase === "function" && arteDaBase(b.n)) || arteThumbEl(b.el))}" alt="" style="width:52px;height:52px;object-fit:contain;border-radius:6px;background:#2a2c2e"><div style="min-width:0"><div style="font-weight:600">${esc(b.n)}${b.hb ? " (homebrew)" : ""}</div><div class="muted small">${esc(b.el || "Pessoa ou animal")} · VD ${b.vd} · PV ${b.pv ?? "?"} · DEF ${b.def}</div></div><button class="btn sm primary" data-ame="${esc(b.n)}" ${S.viewSid ? "" : "disabled"}>Pôr em cena</button></div>`).join("")}</div>`
      }`;
   }
   // jogador: em cena só o que ele enxerga no mapa; na biblioteca só os tokens dele
@@ -322,7 +322,7 @@ async function novoToken() {
   const mine = Object.entries(S.fichas).filter(([id, f]) => S.isM || f.dono === S.uid);
   const r = await formBox(
     "Novo token",
-    `<img src="${url}" alt="" style="max-height:120px;object-fit:contain;align-self:center${r0.forma === "redondo" ? ";border-radius:50%" : r0.forma === "quadrado" ? ";border-radius:14px" : ""}">
+    `<img src="${escUrl(url)}" alt="" style="max-height:120px;object-fit:contain;align-self:center${r0.forma === "redondo" ? ";border-radius:50%" : r0.forma === "quadrado" ? ";border-radius:14px" : ""}">
    <div class="field"><label class="label" for="tn">Nome</label><input type="text" id="tn" name="nome" maxlength="40" value="${esc(file.name.replace(/\.[^.]+$/, "").slice(0, 40))}" required></div>
    <div class="field"><label class="label" for="tf">Ligar a uma ficha (mostra a vida no mapa)</label><select id="tf" name="ficha"><option value="">Nenhuma (criatura, NPC, objeto)</option>${mine.map(([id, f]) => `<option value="${esc(id)}">${esc(f.nome)}</option>`).join("")}</select></div>
    ${r0.forma !== "livre" ? `<div class="field"><span class="label">Cor da moldura</span><div class="swatches">${COR_TOKEN.map(c => `<label><input type="radio" name="cor" value="${c}" ${c === corDe(S.uid) ? "checked" : ""}><span style="background:${c}"></span></label>`).join("")}</div></div>` : ""}

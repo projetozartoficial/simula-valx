@@ -75,7 +75,7 @@ function renderPanel() {
   const T = {
     ajuda: "Como usar",
     documentos: "Documentos",
-    trilha: "Especialização sonora",
+    trilha: "Trilha sonora",
     cenas: "Cenas",
     tokens: "Tokens",
     agentes: "Agentes",

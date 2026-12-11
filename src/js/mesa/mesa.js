@@ -53,6 +53,7 @@ function telaPorta(html) {
   const L = $("#lobby");
   L.hidden = false;
   L.innerHTML = `<div class="lwrap"><div class="row between"><button class="brand" id="pVolta" style="background:none;border:0;color:inherit;padding:0">${I.logo()}<div>Simula VALX</div></button></div><div class="porta box stack">${html}</div></div>`;
+  L.querySelectorAll("[data-voltar]").forEach(b => (b.onclick = () => (location.hash = "")));
   $("#pVolta").onclick = () => {
     location.hash = "";
   };
@@ -75,7 +76,7 @@ async function enterMesa(id) {
   if (S.gate !== id) return;
   if (!porta) {
     telaPorta(
-      `<h2>Mesa não encontrada</h2><p class="muted" style="margin:0">Confira o código ${esc(id)} ou peça o link de novo para o mestre.</p><button class="btn" onclick="location.hash=''">Voltar</button>`
+      `<h2>Mesa não encontrada</h2><p class="muted" style="margin:0">Confira o código ${esc(id)} ou peça o link de novo para o mestre.</p><button class="btn" data-voltar>Voltar</button>`
     );
     return;
   }
@@ -90,7 +91,7 @@ async function enterMesa(id) {
   if (S.gate !== id) return;
   if (bloq) {
     telaPorta(
-      `<h2>${esc(porta.nome)}</h2><p class="muted" style="margin:0">Você não tem acesso a esta mesa. Fale com o mestre.</p><button class="btn" onclick="location.hash=''">Voltar</button>`
+      `<h2>${esc(porta.nome)}</h2><p class="muted" style="margin:0">Você não tem acesso a esta mesa. Fale com o mestre.</p><button class="btn" data-voltar>Voltar</button>`
     );
     return;
   }
@@ -102,7 +103,7 @@ async function enterMesa(id) {
       if (S.gate === id) return startMesa(id);
     } catch (e) {}
   }
-  telaPorta(`${porta.capa ? `<img class="porta-capa" src="${porta.capa}" alt="">` : ""}<span class="label">Mesa ${esc(id)}</span><h2>${esc(porta.nome)}</h2>${porta.desc ? `<p class="muted" style="margin:0">${esc(porta.desc)}</p>` : ""}
+  telaPorta(`${porta.capa ? `<img class="porta-capa" src="${escUrl(porta.capa)}" alt="">` : ""}<span class="label">Mesa ${esc(id)}</span><h2>${esc(porta.nome)}</h2>${porta.desc ? `<p class="muted" style="margin:0">${esc(porta.desc)}</p>` : ""}
     <form class="stack" id="fPorta"><div class="field"><label class="label" for="pNome">Seu nome (o mestre vê)</label><input type="text" id="pNome" maxlength="40" value="${esc(nome0)}" required></div>
     ${ac === "senha" ? `<div class="field"><label class="label" for="pSenha">Senha da mesa</label><input type="text" id="pSenha" maxlength="40" autocomplete="off" required></div>` : ""}
     ${consentimentoHTML("csPorta", "Seu nome serve só para o mestre e os jogadores desta mesa saberem quem você é.")}
@@ -133,24 +134,17 @@ async function enterMesa(id) {
         S.gateUnsub = un;
         return;
       }
-      await S.db.set("mesas/" + id + "/membros/" + S.uid, {
-        nome,
-        ts: Date.now(),
-        ...(ac === "senha" ? { senha: $("#pSenha").value.trim() } : {})
-      });
-      if (S.testMode && ac === "senha") {
-        const sg = await S.db.get("mesas/" + id + "/segredo/senha");
-        if (sg && sg.valor !== $("#pSenha").value.trim()) {
-          await S.db.del("mesas/" + id + "/membros/" + S.uid);
-          throw { code: "permission-denied" };
-        }
-      }
-      if (ac === "senha")
-        S.db.set("mesas/" + id + "/membros/" + S.uid, { nome, ts: Date.now() }).catch(() => {}); // não deixa a senha guardada no perfil do jogador
+      // com senha: tentativa (com limite) e depois o membro (nucleo/banco); a senha não fica no membro
+      if (ac === "senha") await S.db.entrarComSenha(id, nome, $("#pSenha").value.trim());
+      else await S.db.set("mesas/" + id + "/membros/" + S.uid, { nome, ts: Date.now() });
       startMesa(id);
     } catch (e) {
       if (e && e.code === "permission-denied")
-        toast(ac === "senha" ? "Senha errada." : "Não foi possível entrar nesta mesa.");
+        toast(
+          ac === "senha"
+            ? "Senha errada, ou muitas tentativas seguidas. Espere alguns segundos e tente de novo."
+            : "Não foi possível entrar nesta mesa."
+        );
       else fail(e);
     }
   };

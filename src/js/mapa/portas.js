@@ -105,8 +105,8 @@ function renderPortas() {
     if (p.t === "secreta" && !S.isM && !p.aberta) return ""; // os jogadores só veem parede
     const box =
       p.o === "h"
-        ? `left:${p.x}px;top:${p.y - p.th / 2}px;width:${p.len}px;height:${p.th}px`
-        : `left:${p.x - p.th / 2}px;top:${p.y}px;width:${p.th}px;height:${p.len}px`;
+        ? `left:${num(p.x)}px;top:${num(p.y - p.th / 2)}px;width:${num(p.len)}px;height:${num(p.th)}px`
+        : `left:${num(p.x - p.th / 2)}px;top:${num(p.y)}px;width:${num(p.th)}px;height:${num(p.len)}px`;
     const dupla = p.t === "portad" || (p.t !== "portao" && p.len > p.th * 4.2);
     const folhas = dupla ? `<i class="folha f1"></i><i class="folha f2"></i>` : `<i class="folha"></i>`;
     const tranc = p.trancada && !p.aberta;
@@ -119,7 +119,7 @@ function renderPortas() {
         : p.aberta
           ? "Fechar a porta"
           : "Abrir a porta (segure para trancar)";
-    return `<div class="porta ${p.o} t-${p.t} ${p.aberta ? "aberta" : ""} ${dupla ? "dupla" : ""} ${tranc ? "trancada" : ""}" data-porta="${i}" style="${box};--cor:${p.cor}" title="${dica}">${folhas}${tranc ? `<b class="cadeado">${CADEADO_ICO}</b>` : ""}</div>`;
+    return `<div class="porta ${escCls(p.o)} t-${escCls(p.t)} ${p.aberta ? "aberta" : ""} ${dupla ? "dupla" : ""} ${tranc ? "trancada" : ""}" data-porta="${i}" style="${box};--cor:${escCor(p.cor, "#7a5a3a")}" title="${esc(dica)}">${folhas}${tranc ? `<b class="cadeado">${CADEADO_ICO}</b>` : ""}</div>`;
   }).join("");
   el.classList.toggle("mestre", !!S.isM);
   $$("#portasL [data-porta]").forEach(d => {
@@ -250,7 +250,7 @@ function renderPassagens() {
   el.innerHTML = L.map((p, i) =>
     !S.isM && hiddenAt(p.x, p.y)
       ? ""
-      : `<button class="passagem" data-pass="${i}" style="left:${p.x}px;top:${p.y}px" title="${esc(p.nome || "Passagem")}">${PASS_ICO}<span>${esc(p.nome || "Passagem")} → ${esc(nomeCenaId(p.alvo))}</span></button>`
+      : `<button class="passagem" data-pass="${i}" style="left:${num(p.x)}px;top:${num(p.y)}px" title="${esc(p.nome || "Passagem")}">${PASS_ICO}<span>${esc(p.nome || "Passagem")} → ${esc(nomeCenaId(p.alvo))}</span></button>`
   ).join("");
   $$("#passL [data-pass]").forEach(b => {
     const i = +b.dataset.pass;

@@ -232,7 +232,7 @@ function npcPorNaCenaHTML(pessoas) {
 function npcAvatar(f) {
   if (f.foto || !f.criatura) return avatar(f);
   const url = arteDaBase(f.base) || arteCriatura(f.rel || "", sementeDe(f.base || f.nome));
-  return `<img class="avatar" src="${url}" alt="" style="width:52px;height:52px;object-fit:contain;background:#0d0b10">`;
+  return `<img class="avatar" src="${escUrl(url)}" alt="" style="width:52px;height:52px;object-fit:contain;background:#0d0b10">`;
 }
 async function porGrupoEmCena(pasta, kind) {
   if (!S.viewSid) {

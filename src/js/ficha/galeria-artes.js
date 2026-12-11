@@ -190,7 +190,7 @@ function galeriaRender() {
   el.innerHTML =
     B.map(b => {
       const a = arteDaBase(b.n);
-      return `<div class="gb-it ${a ? "on" : ""}"><img src="${a || arteThumbEl(b.el)}" alt="" loading="lazy"><b>${esc(b.n)}</b><span class="muted small">${esc(b.el || "Pessoa ou animal")} · VD ${b.vd}</span>
+      return `<div class="gb-it ${a ? "on" : ""}"><img src="${escUrl(a || arteThumbEl(b.el))}" alt="" loading="lazy"><b>${esc(b.n)}</b><span class="muted small">${esc(b.el || "Pessoa ou animal")} · VD ${b.vd}</span>
     <div class="row" style="gap:4px;justify-content:center"><button class="btn sm ${a ? "" : "primary"}" data-gbup="${esc(b.n)}">${a ? "Trocar" : "Escolher arte"}</button>${a ? `<button class="btn sm ghost" data-gbdel="${esc(b.n)}" aria-label="Tirar arte">✕</button>` : ""}</div></div>`;
     }).join("") || `<p class="muted">Nada encontrado.</p>`;
   $$("[data-gbup]").forEach(b => (b.onclick = () => arteBestEscolher(b.dataset.gbup)));

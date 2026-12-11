@@ -118,8 +118,8 @@ function bindAcesso() {
   };
   $("#acSnOk").onclick = async () => {
     const v = $("#acSn").value.trim();
-    if (v.length < 3) {
-      toast("A senha precisa de pelo menos 3 caracteres.");
+    if (v.length < 6) {
+      toast("A senha precisa de pelo menos 6 caracteres.");
       return;
     }
     try {

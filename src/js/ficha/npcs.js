@@ -1125,7 +1125,7 @@ function npcRapidoHTML(id, f) {
       : "";
   return `<div class="row between"><button class="btn sm ghost" data-back>← Agentes</button><span class="row" style="gap:6px">${fichaAcoesHTML(f)}<span class="muted small" id="saveState">${ed ? "Salvo" : "Só leitura"}</span></span></div>
    ${S.isM ? `<label class="check banner" style="border-color:var(--purple);color:var(--fg);background:var(--purple-soft)"><input type="checkbox" id="npcVis" ${f.visivel ? "checked" : ""}> ${f.criatura ? "Ficha da criatura visível" : "NPC visível"} para os jogadores (eles só leem)</label>` : ""}
-   <div class="sheet-top"><button type="button" class="photo" id="foto" aria-label="Trocar arte" ${dis}>${f.foto ? `<img src="${f.foto}" alt="">` : `<span>Toque para pôr a arte</span>`}</button>
+   <div class="sheet-top"><button type="button" class="photo" id="foto" aria-label="Trocar arte" ${dis}>${f.foto ? `<img src="${escUrl(f.foto)}" alt="">` : `<span>Toque para pôr a arte</span>`}</button>
     <div class="stack" style="gap:6px;min-width:0"><input type="text" id="q_nome" data-qt="nome" value="${esc(f.nome)}" maxlength="40" class="qname" ${dis} aria-label="Nome">
      <input type="text" data-qt="rtipo" value="${esc(f.rtipo || "")}" maxlength="60" placeholder="O que é (ex.: segurança do hospital)" ${dis} aria-label="Tipo">
      ${

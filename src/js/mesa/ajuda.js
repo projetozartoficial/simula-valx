@@ -120,8 +120,8 @@ const AJUDA = {
         `Em ${AJ_I("Documentos")} → <b>Criar documento</b>. Escolha o modelo (relatório, carta, jornal, B.O., laudo, diário, celular…). Escreva entre [[ e ]] o que deve chegar tarjado. Guarde na biblioteca e toque em <b>Entregar</b> na hora certa (para um jogador ou para todos); depois, <b>Revelar trechos</b>. O modelo <b>Foto</b> vira uma foto com legenda; <b>Cartaz</b>, <b>E-mail</b> e <b>Áudio</b> (grave pelo microfone; o texto vira a transcrição) também existem. Ao lado de <b>Tarjar trecho</b>, escolha o estilo da tarja: tarja preta, rabisco, mancha de sangue, pedaço rasgado, queimado, mensagem apagada, chiado... cada modelo mostra só os que fazem sentido nele. Em <b>Aparência</b>, ponha um <b>carimbo</b> (texto e cor), e o botão <b>Caneta</b> escreve anotações à mão em vermelho (entre (( e ))). <b>Pôr no mapa</b> joga o papel na cena, meio torto, por cima dos outros; arraste para mover e, passando o mouse, use ↺ ↻ para girar e − + para mudar o tamanho; e <b>Mural</b> prega no Mural de pistas do grupo.`
       ],
       [
-        "Especialização sonora",
-        `Em ${AJ_I("Especialização")}, cole links do YouTube ou de MP3 e toque para tocar para todos ao mesmo tempo. Cada um ajusta o próprio volume.`
+        "Trilha sonora",
+        `Em ${AJ_I("Trilha")}, cole links do YouTube ou de MP3 e toque para tocar para todos ao mesmo tempo. Cada um ajusta o próprio volume.`
       ],
       [
         "Escudo do mestre",

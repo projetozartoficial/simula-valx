@@ -12,13 +12,13 @@ async function exibir(sid) {
 function cenasHTML() {
   if (!S.isM) {
     const sc = S.cenas.find(c => c.id === (S.mesa && S.mesa.cenaAtiva));
-    return `<p class="muted" style="margin:0">Só o mestre cria e troca as cenas.</p>${sc ? `<div class="scene live">${sc.thumb ? `<img class="th" src="${sc.thumb}" alt="">` : `<div class="th"></div>`}<div><div class="st">Exibindo agora</div><div class="nm">${esc(sc.nome)}</div></div></div>` : `<div class="empty">Nenhuma cena exibida agora.</div>`}`;
+    return `<p class="muted" style="margin:0">Só o mestre cria e troca as cenas.</p>${sc ? `<div class="scene live">${sc.thumb ? `<img class="th" src="${escUrl(sc.thumb)}" alt="">` : `<div class="th"></div>`}<div><div class="st">Exibindo agora</div><div class="nm">${esc(sc.nome)}</div></div></div>` : `<div class="empty">Nenhuma cena exibida agora.</div>`}`;
   }
   const live = S.mesa && S.mesa.cenaAtiva;
   const list = S.cenas
     .map(c => {
       const isL = c.id === live;
-      return `<div class="scene ${isL ? "live" : ""}">${c.thumb ? `<img class="th" src="${c.thumb}" alt="">` : `<div class="th"></div>`}
+      return `<div class="scene ${isL ? "live" : ""}">${c.thumb ? `<img class="th" src="${escUrl(c.thumb)}" alt="">` : `<div class="th"></div>`}
     <div class="stack" style="gap:4px;min-width:0"><div class="st">${isL ? "Exibindo para jogadores" : "Oculta para jogadores"}${S.viewSid === c.id ? " · você está vendo" : ""}</div><div class="nm">${esc(c.nome)}</div>
     <div class="row">${isL ? `<button class="btn sm" data-stop>Parar de exibir</button>` : `<button class="btn sm primary" data-live="${esc(c.id)}">Exibir para jogadores</button>`}${S.viewSid !== c.id ? `<button class="btn sm" data-view="${esc(c.id)}">Ver</button>` : ""}${c.mapaId ? `<button class="btn sm ghost" data-emapa="${esc(c.mapaId)}">Editar mapa</button>` : ""}<button class="btn sm ghost" data-edit="${esc(c.id)}">Editar</button><button class="btn sm ghost" data-scopy="${esc(c.id)}" title="Copiar esta cena para outra mesa sua">Copiar p/ outra mesa</button><button class="btn sm ghost" data-spass="${esc(c.id)}" title="Escadas e elevadores que levam o grupo para outra cena">Passagens${(c.passagens || []).length ? ` (${c.passagens.length})` : ""}</button><button class="btn sm ghost" data-del="${esc(c.id)}" aria-label="Apagar cena">✕</button></div></div></div>`;
     })
@@ -112,7 +112,7 @@ async function novaCena() {
   const nome0 = file.name.replace(/\.[^.]+$/, "").slice(0, 50);
   const r = await formBox(
     "Nova cena",
-    `<img src="${img.url}" alt="" style="border-radius:6px;max-height:180px;object-fit:contain;background:var(--bg)">
+    `<img src="${escUrl(img.url)}" alt="" style="border-radius:6px;max-height:180px;object-fit:contain;background:var(--bg)">
     <div class="field"><label class="label" for="cn">Nome da cena</label><input type="text" id="cn" name="nome" value="${esc(nome0)}" maxlength="50" required></div>
     <label class="check"><input type="checkbox" name="grade"> Mostrar grade sobre o mapa</label>
     <label class="check"><input type="checkbox" name="exibir"> Já exibir para os jogadores</label>`,

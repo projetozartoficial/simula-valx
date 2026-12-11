@@ -330,7 +330,7 @@ function deslQuad(desl) {
 }
 function avatar(f, size = 52) {
   return f && fotoAtual(f)
-    ? `<img class="avatar" src="${fotoAtual(f)}" alt="" style="width:${size}px;height:${Math.round((size * 4) / 3)}px;object-fit:cover;object-position:50% 15%">`
+    ? `<img class="avatar" src="${escUrl(fotoAtual(f))}" alt="" style="width:${size}px;height:${Math.round((size * 4) / 3)}px;object-fit:cover;object-position:50% 15%">`
     : `<div class="avatar ph" style="width:${size}px;height:${size}px">${esc(((f && f.nome) || "?").trim().charAt(0).toUpperCase())}</div>`;
 }
 function bars(f) {

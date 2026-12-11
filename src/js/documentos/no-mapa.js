@@ -117,7 +117,7 @@ function papelHTML(m, z) {
   const ctl = S.isM
     ? `<div class="mdoc-ctl" aria-label="Ajustar o papel"><button type="button" data-mdg="-1" title="Girar para a esquerda">↺</button><button type="button" data-mdg="1" title="Girar para a direita">↻</button><button type="button" data-mde="-1" title="Diminuir">−</button><button type="button" data-mde="1" title="Aumentar">+</button></div>`
     : "";
-  return `<div class="mdoc ${dim}" data-mdoc="${esc(m.id)}" role="button" tabindex="0" aria-label="Ler documento: ${esc(m.nome)}" title="${esc(m.nome)}" style="left:${m.x}px;top:${m.y}px;width:${w}px;z-index:${z};--giro:${papelGiro(m)}deg"><div class="mdoc-papel" style="--nat:${nat}px;--zoom:${(w / nat).toFixed(4)}">${docHtml(m.doc || {})}</div>${ctl}</div>`;
+  return `<div class="mdoc ${dim}" data-mdoc="${esc(m.id)}" role="button" tabindex="0" aria-label="Ler documento: ${esc(m.nome)}" title="${esc(m.nome)}" style="left:${num(m.x)}px;top:${num(m.y)}px;width:${num(w)}px;z-index:${num(z)};--giro:${num(papelGiro(m))}deg"><div class="mdoc-papel" style="--nat:${nat}px;--zoom:${(w / nat).toFixed(4)}">${docHtml(m.doc || {})}</div>${ctl}</div>`;
 }
 /* O papel é desenhado no tamanho de leitura e encolhido (scale). A altura do quadro vem da altura real
    do papel; papel comprido é cortado como uma folha A4. Mede de novo quando uma imagem termina de carregar. */

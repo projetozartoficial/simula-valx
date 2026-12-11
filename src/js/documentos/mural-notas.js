@@ -343,12 +343,12 @@ function renderMural() {
     L.map(it => {
       const R = maRng(maH((it.id || "x").length, (it.id || "x").charCodeAt(1) || 7, 5));
       const rot = ((R() - 0.5) * 6).toFixed(1);
-      const cls = `mu-it mu-${it.tipo} ${S.muSel === it.id ? "sel" : ""} ${it.tipo === "nota" ? "c" + (it.cor || 0) : ""}`;
+      const cls = `mu-it mu-${escCls(it.tipo)} ${S.muSel === it.id ? "sel" : ""} ${it.tipo === "nota" ? "c" + escCls(it.cor || 0) : ""}`;
       const corpo =
         it.tipo === "doc"
           ? `<div class="mu-th">${docHtml(it.doc || {})}</div><div class="mu-nm">${esc(it.titulo)}</div>`
           : `<div class="mu-tx">${esc(it.texto)}</div>`;
-      return `<div class="${cls}" data-mu="${esc(it.id)}" style="left:${it.x}px;top:${it.y}px;--r:${rot}deg"><i class="mu-pin"></i>${corpo}<div class="mu-por">${esc(it.autorNome || "")}</div></div>`;
+      return `<div class="${cls}" data-mu="${esc(it.id)}" style="left:${num(it.x)}px;top:${num(it.y)}px;--r:${rot}deg"><i class="mu-pin"></i>${corpo}<div class="mu-por">${esc(it.autorNome || "")}</div></div>`;
     }).join("");
   bindMuralBoard();
 }

@@ -354,3 +354,18 @@ pasta, rode o script e cole o resultado no Firebase (Firestore → Regras → Pu
 funcionar no site novo, `projetozartoficial.github.io` precisa estar em Authentication → Settings →
 Authorized domains.
 
+## Segurança
+
+- **Permissões no servidor:** quem é mestre vem do campo `mestre` da mesa, conferido pelas regras do Firestore
+  (`firebase/regras-valx.rules`). Esconder um botão no site não é a proteção: as regras é que barram.
+- **Senha da mesa:** de 6 a 40 caracteres. Entrar é em dois passos (tentativa, depois membro): uma tentativa
+  a cada 5 s por pessoa e 30 por hora na mesa toda; a senha não fica no documento do membro.
+- **Lista de mesas:** só as públicas (`listada == true`) podem ser listadas; as privadas só abrem pelo código.
+- **XSS:** texto do banco passa por `esc()`; endereço de imagem por `escUrl()`, cor por `escCor()`, classe por
+  `escCls()` e número por `num()` (em `js/nucleo/utilitarios.js`). Além disso, o `build.sh` põe uma
+  Content-Security-Policy com o hash de cada `<script>`: script colado num campo não roda. Não use
+  `onclick="..."` no HTML: ligue os eventos em JS.
+- **Chaves:** a `apiKey` do Firebase é pública por natureza. A chave do Gemini é de cada jogador e fica só no
+  navegador dele. Nenhuma chave secreta vai para o repositório (veja o `.gitignore`).
+- **Testes:** `testes/seguranca-xss.py`, `testes/seguranca-mesa.py` e `testes/regras-firestore/` (emulador).
+
